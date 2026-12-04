@@ -6,9 +6,23 @@
 
 원작 데모: <https://jerryliu369.github.io/43gg/>
 
-[![43gg 대형 게임 로비](docs/images/hub.png)](https://sigco3111.github.io/43gg-ko/)
-
 한국어판 데모: <https://sigco3111.github.io/43gg-ko/>
+
+## 스크린샷
+
+한국어판 라이브 주소(GitHub Pages)에서 직접 캡처한 화면입니다.
+
+| 로비 (데스크톱) | 로비 (모바일 폭 390px) |
+| :--- | :--- |
+| ![로비](docs/images/ko-hub.png) | ![모바일 로비](docs/images/ko-hub-mobile.png) |
+
+| 경위철도: 목적지 승차권 고르기 | 경위철도 (모바일 폭) |
+| :--- | :--- |
+| ![경위철도 플레이 화면](docs/images/ko-meridian-play.png) | ![경위철도 모바일](docs/images/ko-meridian-mobile.png) |
+
+| 선기파진 시작 화면 | 천추혼의 시작 화면 |
+| :--- | :--- |
+| ![선기파진](docs/images/ko-xuanji.png) | ![천추혼의](docs/images/ko-astral.png) |
 
 ## 게임 목록
 
@@ -61,6 +75,25 @@ skills/kasidia-frontend-law/SKILL.md   프런트엔드 디자인 규범 (KFL)
 
 개발 규범은 [AGENTS.md](AGENTS.md)를 참고하세요 (중국어 원문).
 
+## 한국어판 작업 내용
+
+- 로비, 셸, 15개 게임의 화면 문구(버튼, 안내, 도움말, 튜토리얼, 결과 화면, 접근성 라벨)와 경위철도 지도 SVG를 한국어로 옮겼습니다.
+- 한글이 깨지지 않도록 글꼴 목록에 Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo 등을 추가했고, 예성의 구글 폰트는 Nanum Brush Script로 바꿨습니다.
+- 개발 문서(`docs/`, `AGENTS.md`, `CONTRIBUTING.md`, `kfl-spec.md`, `skills/`)와 코드 주석은 중국어 원문 그대로입니다.
+
+## 검증 상태
+
+확인함:
+- `npm run typecheck`, 단위 테스트 199건, `npm run apps:check`(빌드 포함) 통과.
+- 배포된 라이브 주소에서 로비와 여러 게임의 시작 화면이 한국어로 표시됨 (데스크톱 폭, 일부는 390px 모바일 폭). 경위철도는 시작 설정과 목적지 승차권 고르기 화면까지 확인.
+
+확인하지 못함:
+- 각 게임의 플레이 전 과정(승리/패배, 결과 화면, 도움말 모달 등)을 한국어 문구 기준으로 끝까지 확인하지는 못했습니다.
+- 실제 휴대폰 터치 조작, 소리 재생, 3D 효과(에이전트의 클라우드 브라우저는 소프트웨어 렌더링)는 확인하지 못했습니다.
+- 번역은 기계 번역 기반이라 어색한 표현이 남아 있을 수 있습니다.
+
 ## 라이선스와 출처
 
 원작 저장소의 MIT 라이선스를 그대로 따릅니다 ([LICENSE](LICENSE)). 원작: <https://github.com/JerryLiu369/43gg>
+
+한국어판에서 추가한 글꼴 참조: Noto Sans KR (SIL OFL 1.1, Google Fonts), Nanum Brush Script (SIL OFL 1.1, Google Fonts). 자세한 내용은 [CREDITS.md](CREDITS.md)를 참고하세요.

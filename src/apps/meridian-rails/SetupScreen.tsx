@@ -84,7 +84,7 @@ export function SetupScreen({
             <div className="min-w-0">
               <p className="text-xs font-semibold text-(--mer-brass-200)">끝내지 않은 싱글 대국이 감지되었습니다</p>
               <p className="mt-0.5 text-xs text-(--mer-paper-300)">
-                제 {savedMatch.state.turnNumber} 라운드 · {savedMatch.state.players.length} 명의 플레이어 · 지난 진행을 바로 이어갈 수 있습니다
+                제 {savedMatch.state.turnNumber} 라운드 · {savedMatch.state.players.length}명의 플레이어 · 지난 진행을 바로 이어갈 수 있습니다
               </p>
             </div>
             <Button onClick={onResume}>
@@ -118,7 +118,7 @@ export function SetupScreen({
                   <span className="flex items-center gap-1.5 text-xs font-semibold text-(--mer-paper-200)">
                     <Users className="size-3.5 text-(--mer-brass-300)" /> 컴퓨터 상대 수
                   </span>
-                  <span className="text-[11px] text-(--mer-paper-400)">총 {botCount + 1} 명의 플레이어</span>
+                  <span className="text-[11px] text-(--mer-paper-400)">총 {botCount + 1}명의 플레이어</span>
                 </div>
                 <div className="mt-2 grid grid-cols-4 gap-2">
                   {[1, 2, 3, 4].map((count) => (
@@ -134,7 +134,7 @@ export function SetupScreen({
                           : 'border-white/10 bg-white/[0.03] text-(--mer-paper-300) hover:border-white/25',
                       )}
                     >
-                      {count} 명의 컴퓨터
+                      {count}명의 컴퓨터
                     </button>
                   ))}
                 </div>
