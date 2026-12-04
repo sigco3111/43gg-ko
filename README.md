@@ -6,6 +6,10 @@
 
 원작 데모: <https://jerryliu369.github.io/43gg/>
 
+[![43gg 대형 게임 로비](docs/images/hub.png)](https://sigco3111.github.io/43gg-ko/)
+
+한국어판 데모: <https://sigco3111.github.io/43gg-ko/>
+
 ## 게임 목록
 
 | 게임 | 장르 | 소개 | 작자 / 모델 | 바로가기 |

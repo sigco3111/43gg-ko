@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 经纬铁道版图（生成文件）。海岸线、湖泊、河流与国界取自 Natural Earth 1:50m 公有领域矢量数据，按城市坐标做薄板样条形变后绘制；线路与城市来自 data/*.json。 -->
+<!-- 경위철도 지도 (생성 파일). 해안선, 호수, 강, 국경은 Natural Earth 1:50m 퍼블릭 도메인 벡터 데이터를 사용했습니다. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" id="mer-board-map" class="mer-board-map" role="group" aria-labelledby="board-title">
-  <title id="board-title">经纬铁道 · 欧陆线路图</title>
+  <title id="board-title">경위철도 · 유럽 노선도</title>
   <defs>
     <style><![CDATA[
       .mer-board-map { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
@@ -78,11 +78,11 @@
   <rect x="60" y="80" width="1594" height="920" fill="none" stroke="#3A4A55" stroke-width="1.5" />
   <g id="board-panel" class="board-panel">
     <rect x="1670" y="80" width="196" height="132" rx="6" class="panel-card" />
-    <text x="1768.0" y="138" class="panel-title">经纬铁道</text>
-    <text x="1768.0" y="168" class="panel-sub">欧陆线路图</text>
-    <text x="1768.0" y="190" class="panel-sub">47 城 · 101 段线路</text>
+    <text x="1768.0" y="138" class="panel-title">경위철도</text>
+    <text x="1768.0" y="168" class="panel-sub">유럽 노선도</text>
+    <text x="1768.0" y="190" class="panel-sub">47개 도시 · 101개 노선</text>
     <rect x="1670" y="228" width="196" height="258" rx="6" class="panel-card" />
-    <text x="1686" y="256" class="panel-heading">线路得分</text>
+    <text x="1686" y="256" class="panel-heading">노선 점수</text>
     <rect x="1686" y="280" width="12" height="12" rx="2.5" class="legend-car" />
     <text x="1850" y="292" class="panel-score">1</text>
     <rect x="1686" y="312" width="12" height="12" rx="2.5" class="legend-car" />
@@ -114,30 +114,30 @@
     <rect x="1784" y="440" width="12" height="12" rx="2.5" class="legend-car" />
     <text x="1850" y="452" class="panel-score">21</text>
     <rect x="1670" y="502" width="196" height="344" rx="6" class="panel-card" />
-    <text x="1686" y="530" class="panel-heading">图例</text>
+    <text x="1686" y="530" class="panel-heading">범례</text>
     <rect x="1688" y="556.5" width="40" height="15" rx="3" fill="#34383F" stroke="#15171A" />
     <rect x="1685.5" y="554" width="45" height="20" rx="4.5" class="tunnel-notch" />
-    <text x="1742" y="562" class="legend-label">隧道</text>
-    <text x="1742" y="577" class="legend-note">翻 3 张，同色要补</text>
+    <text x="1742" y="562" class="legend-label">터널</text>
+    <text x="1742" y="577" class="legend-note">3장 뒤집기, 같은 색 보충</text>
     <rect x="1688" y="612.5" width="40" height="15" rx="3" fill="#A7A39A" stroke="#6B675F" />
     <use href="#wild-mark" x="1701" y="613" width="14" height="14" />
-    <text x="1742" y="618" class="legend-label">渡轮</text>
-    <text x="1742" y="633" class="legend-note">每个星标 1 张万能牌</text>
+    <text x="1742" y="618" class="legend-label">여객선</text>
+    <text x="1742" y="633" class="legend-note">별 칸마다 와일드 카드 1장</text>
     <rect x="1688" y="660" width="40" height="13" rx="3" fill="#7D58B0" stroke="#4C3175" />
     <rect x="1688" y="678" width="40" height="13" rx="3" fill="#E57A2E" stroke="#994914" />
-    <text x="1742" y="674" class="legend-label">双线</text>
-    <text x="1742" y="689" class="legend-note">2–3 人只开一条</text>
+    <text x="1742" y="674" class="legend-label">복선</text>
+    <text x="1742" y="689" class="legend-note">2~3인은 한 줄만</text>
     <use href="#station-mark" x="1694" y="721" width="28" height="28" style="color:#B4472E" />
-    <text x="1742" y="734" class="legend-label">车站</text>
-    <text x="1742" y="749" class="legend-note">没用的每座 +4</text>
+    <text x="1742" y="734" class="legend-label">역</text>
+    <text x="1742" y="749" class="legend-note">안 쓴 역마다 +4</text>
     <rect x="1688" y="778" width="40" height="28" rx="4" class="bonus-badge" />
     <text x="1708" y="797" class="bonus-text">+10</text>
-    <text x="1742" y="790" class="legend-label">最长干线</text>
-    <text x="1742" y="805" class="legend-note">最长连续线路</text>
+    <text x="1742" y="790" class="legend-label">최장 간선</text>
+    <text x="1742" y="805" class="legend-note">가장 긴 연결 노선</text>
   </g>
   <g id="routes" class="routes-layer">
     <g id="route-amsterdam-brussels" class="board-route color-green" data-route-id="amsterdam_brussels" data-city1="amsterdam" data-city2="brussels" data-color="green" data-length="1">
-      <title>阿姆斯特丹 – 布鲁塞尔 · 绿 · 1 节 · 1 分</title>
+      <title>암스테르담 – 브뤼셀 · 초록 · 1칸 · 1점</title>
       <path class="route-hitbox" d="M 486.57 384.85 L 487.87 383.28 L 489.16 381.70 L 490.45 380.13 L 491.74 378.55 L 493.03 376.98 L 494.32 375.40 L 495.61 373.83 L 496.90 372.25 L 498.19 370.67 L 499.48 369.10 L 500.77 367.52 L 502.06 365.95 L 503.35 364.37 L 504.64 362.80 L 505.93 361.22 L 507.23 359.65 L 507.23 359.65" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(496.90 372.25) rotate(-50.67)">
@@ -147,7 +147,7 @@
       </g>
     </g>
     <g id="route-amsterdam-essen" class="board-route color-gray" data-route-id="amsterdam_essen" data-city1="amsterdam" data-city2="essen" data-color="gray" data-length="3">
-      <title>阿姆斯特丹 – 埃森 · 灰 · 3 节 · 4 分</title>
+      <title>암스테르담 – 에센 · 회색 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 524.32 330.73 L 526.25 325.05 L 528.15 319.36 L 530.10 313.68 L 532.18 308.05 L 534.48 302.51 L 537.13 297.13 L 540.33 292.05 L 544.27 287.54 L 549.15 284.09 L 554.76 282.00 L 560.67 281.01 L 566.66 280.82 L 572.65 281.22 L 578.59 282.07 L 584.47 283.28 L 590.28 284.77 L 596.02 286.51 L 601.70 288.44 L 607.32 290.57 L 612.85 292.88 L 618.22 295.56 L 623.35 298.66 L 628.28 302.08 L 633.04 305.74 L 637.66 309.57 L 642.16 313.54 L 646.60 317.58 L 650.99 321.67 L 655.37 325.77 L 659.77 329.86 L 659.77 329.86" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(538.91 305.69) rotate(-58.95)">
@@ -165,7 +165,7 @@
       </g>
     </g>
     <g id="route-amsterdam-frankfurt" class="board-route color-black" data-route-id="amsterdam_frankfurt" data-city1="amsterdam" data-city2="frankfurt" data-color="black" data-length="2">
-      <title>阿姆斯特丹 – 法兰克福 · 黑 · 2 节 · 2 分</title>
+      <title>암스테르담 – 프랑크푸르트 · 검정 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 534.06 352.07 L 537.91 353.26 L 541.76 354.44 L 545.62 355.62 L 549.47 356.80 L 553.31 358.00 L 557.15 359.24 L 560.97 360.53 L 564.76 361.88 L 568.53 363.30 L 572.26 364.82 L 575.95 366.45 L 579.58 368.19 L 583.15 370.06 L 586.64 372.08 L 590.03 374.26 L 593.31 376.60 L 596.48 379.08 L 599.55 381.70 L 602.50 384.44 L 605.35 387.28 L 608.12 390.21 L 610.81 393.21 L 613.43 396.28 L 615.99 399.39 L 618.50 402.54 L 620.97 405.73 L 623.40 408.94 L 623.40 408.94" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(559.57 361.37) rotate(20.24)">
@@ -179,7 +179,7 @@
       </g>
     </g>
     <g id="route-amsterdam-london" class="board-route color-gray is-ferry" data-route-id="amsterdam_london" data-city1="amsterdam" data-city2="london" data-color="gray" data-length="2">
-      <title>阿姆斯特丹 – 伦敦 · 灰 · 2 节 · 渡轮，需 2 张万能牌 · 2 分</title>
+      <title>암스테르담 – 런던 · 회색 · 2칸 · 여객선, 와일드 카드 2장 필요 · 2점</title>
       <path class="route-hitbox" d="M 349.70 348.78 L 355.75 348.71 L 361.80 348.63 L 367.86 348.56 L 373.91 348.48 L 379.96 348.41 L 386.01 348.33 L 392.06 348.25 L 398.12 348.18 L 404.17 348.10 L 410.22 348.02 L 416.27 347.94 L 422.32 347.86 L 428.38 347.78 L 434.43 347.70 L 440.48 347.62 L 446.53 347.53 L 452.59 347.45 L 458.64 347.36 L 464.69 347.28 L 470.74 347.19 L 476.79 347.10 L 482.85 347.01 L 488.90 346.92 L 494.95 346.84 L 501.00 346.75 L 501.00 346.75" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(387.52 348.30) rotate(-0.73)">
@@ -195,7 +195,7 @@
       </g>
     </g>
     <g id="route-ankara-istanbul" class="board-route color-purple is-tunnel" data-route-id="ankara_istanbul" data-city1="ankara" data-city2="istanbul" data-color="purple" data-length="2">
-      <title>安卡拉 – 伊斯坦布尔 · 紫 · 2 节 · 隧道 · 2 分</title>
+      <title>앙카라 – 이스탄불 · 보라 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 1349.25 846.17 L 1352.63 848.38 L 1356.01 850.60 L 1359.39 852.81 L 1362.77 855.02 L 1366.15 857.23 L 1369.54 859.43 L 1372.93 861.63 L 1376.32 863.82 L 1379.72 866.00 L 1383.13 868.18 L 1386.54 870.34 L 1389.96 872.49 L 1393.39 874.62 L 1396.83 876.74 L 1400.28 878.84 L 1403.73 880.94 L 1407.20 883.01 L 1410.67 885.08 L 1414.14 887.14 L 1417.62 889.19 L 1421.11 891.23 L 1424.60 893.27 L 1428.09 895.30 L 1431.58 897.33 L 1435.08 899.35 L 1438.57 901.38 L 1442.07 903.40 L 1445.57 905.42 L 1447.31 906.44" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1373.45 861.74) rotate(32.72)">
@@ -211,7 +211,7 @@
       </g>
     </g>
     <g id="route-ankara-erzurum" class="board-route color-yellow" data-route-id="ankara_erzurum" data-city1="ankara" data-city2="erzurum" data-color="yellow" data-length="3">
-      <title>安卡拉 – 埃尔祖鲁姆 · 黄 · 3 节 · 4 分</title>
+      <title>앙카라 – 에르주룸 · 노랑 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1478.62 918.52 L 1482.54 919.54 L 1486.46 920.57 L 1490.38 921.59 L 1494.30 922.58 L 1498.25 923.50 L 1502.21 924.35 L 1506.19 925.07 L 1510.20 925.65 L 1514.23 926.04 L 1518.27 926.20 L 1522.32 926.10 L 1526.34 925.67 L 1530.32 924.91 L 1534.20 923.77 L 1537.98 922.33 L 1541.64 920.60 L 1545.19 918.66 L 1548.65 916.54 L 1552.00 914.27 L 1555.27 911.89 L 1558.48 909.42 L 1561.64 906.88 L 1564.75 904.29 L 1567.84 901.67 L 1570.91 899.03 L 1573.97 896.39 L 1577.05 893.75 L 1578.60 892.45" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1496.73 922.47) rotate(12.06)">
@@ -229,7 +229,7 @@
       </g>
     </g>
     <g id="route-ankara-izmir" class="board-route color-red is-tunnel" data-route-id="ankara_izmir" data-city1="ankara" data-city2="izmir" data-color="red" data-length="3">
-      <title>安卡拉 – 伊兹密尔 · 红 · 3 节 · 隧道 · 4 分</title>
+      <title>앙카라 – 이즈미르 · 빨강 · 3칸 · 터널 · 4점</title>
       <path class="route-hitbox" d="M 1281.94 953.31 L 1287.93 953.86 L 1293.91 954.41 L 1299.89 954.95 L 1305.88 955.45 L 1311.87 955.91 L 1317.87 956.30 L 1323.87 956.61 L 1329.88 956.82 L 1335.89 956.93 L 1341.89 957.07 L 1347.90 957.27 L 1353.91 957.47 L 1359.91 957.61 L 1365.92 957.63 L 1371.93 957.45 L 1377.92 957.04 L 1383.89 956.29 L 1389.79 955.19 L 1395.61 953.70 L 1401.29 951.74 L 1406.82 949.39 L 1412.20 946.72 L 1417.46 943.81 L 1422.61 940.71 L 1427.68 937.49 L 1432.70 934.18 L 1437.68 930.82 L 1442.65 927.44 L 1447.63 924.08 L 1447.63 924.08" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1310.91 955.23) rotate(3.68)">
@@ -250,7 +250,7 @@
       </g>
     </g>
     <g id="route-athens-brindisi" class="board-route color-gray is-ferry" data-route-id="athens_brindisi" data-city1="athens" data-city2="brindisi" data-color="gray" data-length="4">
-      <title>雅典 – 布林迪西 · 灰 · 4 节 · 渡轮，需 1 张万能牌 · 7 分</title>
+      <title>아테네 – 브린디시 · 회색 · 4칸 · 여객선, 와일드 카드 1장 필요 · 7점</title>
       <path class="route-hitbox" d="M 909.92 819.07 L 916.55 823.63 L 923.18 828.21 L 929.75 832.87 L 936.23 837.66 L 942.55 842.64 L 948.68 847.87 L 954.48 853.46 L 959.74 859.55 L 964.26 866.21 L 968.24 873.21 L 971.99 880.34 L 975.86 887.40 L 980.23 894.17 L 985.45 900.29 L 991.62 905.46 L 998.24 910.04 L 1005.18 914.12 L 1012.39 917.71 L 1019.83 920.81 L 1027.46 923.39 L 1035.25 925.43 L 1043.17 926.89 L 1051.18 927.61 L 1059.23 927.43 L 1067.24 926.59 L 1075.18 925.26 L 1083.07 923.60 L 1086.99 922.70" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(931.96 835.76) rotate(37.35)">
@@ -273,7 +273,7 @@
       </g>
     </g>
     <g id="route-athens-sarajevo" class="board-route color-white" data-route-id="athens_sarajevo" data-city1="athens" data-city2="sarajevo" data-color="white" data-length="4">
-      <title>雅典 – 萨拉热窝 · 白 · 4 节 · 7 分</title>
+      <title>아테네 – 사라예보 · 흰색 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1044.18 757.88 L 1043.89 763.91 L 1043.60 769.94 L 1043.31 775.97 L 1043.02 781.99 L 1042.73 788.02 L 1042.42 794.05 L 1042.11 800.08 L 1041.78 806.10 L 1041.39 812.12 L 1040.84 818.13 L 1040.20 824.14 L 1039.52 830.13 L 1038.88 836.13 L 1038.38 842.15 L 1038.09 848.18 L 1038.13 854.21 L 1038.59 860.23 L 1039.15 866.23 L 1039.72 872.24 L 1040.48 878.23 L 1041.64 884.15 L 1043.43 889.91 L 1046.15 895.28 L 1050.00 899.91 L 1054.96 903.32 L 1060.50 905.68 L 1066.31 907.32 L 1072.23 908.49 L 1078.20 909.34 L 1084.20 909.99 L 1086.21 910.17" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1043.05 780.73) rotate(-87.18)">
@@ -295,7 +295,7 @@
       </g>
     </g>
     <g id="route-athens-izmir" class="board-route color-gray is-ferry" data-route-id="athens_izmir" data-city1="athens" data-city2="izmir" data-color="gray" data-length="2">
-      <title>雅典 – 伊兹密尔 · 灰 · 2 节 · 渡轮，需 1 张万能牌 · 2 分</title>
+      <title>아테네 – 이즈미르 · 회색 · 2칸 · 여객선, 와일드 카드 1장 필요 · 2점</title>
       <path class="route-hitbox" d="M 1141.98 913.26 L 1146.04 912.95 L 1150.10 912.63 L 1154.15 912.32 L 1158.21 912.05 L 1162.28 911.82 L 1166.34 911.68 L 1170.41 911.62 L 1174.48 911.69 L 1178.55 911.89 L 1182.60 912.25 L 1186.63 912.79 L 1190.64 913.52 L 1194.59 914.48 L 1198.49 915.63 L 1202.34 916.96 L 1206.12 918.46 L 1209.85 920.10 L 1213.52 921.85 L 1217.15 923.69 L 1220.73 925.62 L 1224.28 927.62 L 1227.79 929.67 L 1231.29 931.76 L 1234.76 933.88 L 1238.22 936.02 L 1241.68 938.16 L 1245.14 940.31 L 1245.14 940.31" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1169.30 913.80) rotate(1.56)">
@@ -310,7 +310,7 @@
       </g>
     </g>
     <g id="route-athens-sofia" class="board-route color-green" data-route-id="athens_sofia" data-city1="athens" data-city2="sofia" data-color="green" data-length="3">
-      <title>雅典 – 索非亚 · 绿 · 3 节 · 4 分</title>
+      <title>아테네 – 소피아 · 초록 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1141.92 763.53 L 1137.32 767.47 L 1132.70 771.38 L 1128.10 775.32 L 1123.57 779.33 L 1119.15 783.46 L 1114.89 787.76 L 1110.87 792.28 L 1107.20 797.09 L 1104.02 802.24 L 1101.51 807.74 L 1099.51 813.45 L 1097.99 819.31 L 1096.90 825.26 L 1096.23 831.27 L 1095.92 837.32 L 1095.97 843.37 L 1096.35 849.41 L 1097.06 855.42 L 1098.08 861.38 L 1099.63 867.23 L 1101.75 872.90 L 1104.29 878.39 L 1107.13 883.73 L 1110.17 888.96 L 1113.33 894.13 L 1116.51 899.28 L 1116.51 899.28" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1123.24 781.81) rotate(-44.69)">
@@ -328,7 +328,7 @@
       </g>
     </g>
     <g id="route-barcelona-madrid" class="board-route color-gray" data-route-id="barcelona_madrid" data-city1="barcelona" data-city2="madrid" data-color="gray" data-length="2">
-      <title>巴塞罗那 – 马德里 · 灰 · 2 节 · 2 分</title>
+      <title>바르셀로나 – 마드리드 · 회색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 200.88 851.17 L 204.86 851.65 L 208.85 852.14 L 212.84 852.62 L 216.83 853.11 L 220.81 853.59 L 224.80 854.07 L 228.79 854.54 L 232.78 855.01 L 236.77 855.46 L 240.76 855.90 L 244.76 856.33 L 248.76 856.74 L 252.75 857.13 L 256.75 857.50 L 260.76 857.84 L 264.76 858.16 L 268.77 858.44 L 272.78 858.70 L 276.79 858.92 L 280.80 859.11 L 284.81 859.27 L 288.83 859.40 L 292.84 859.51 L 296.86 859.59 L 300.87 859.66 L 304.89 859.71 L 308.91 859.74 L 312.92 859.77 L 316.94 859.78 L 320.96 859.80 L 324.98 859.81 L 328.99 859.82 L 331.00 859.83" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(233.31 854.74) rotate(6.25)">
@@ -342,7 +342,7 @@
       </g>
     </g>
     <g id="route-barcelona-marseille" class="board-route color-red" data-route-id="barcelona_marseille" data-city1="barcelona" data-city2="marseille" data-color="red" data-length="4">
-      <title>巴塞罗那 – 马赛 · 红 · 4 节 · 7 分</title>
+      <title>바르셀로나 – 마르세유 · 빨강 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 361.99 850.34 L 370.28 844.67 L 378.57 839.00 L 386.85 833.31 L 395.12 827.60 L 403.35 821.84 L 411.53 816.01 L 419.64 810.08 L 427.55 803.89 L 435.28 797.47 L 442.97 791.01 L 450.80 784.71 L 458.92 778.81 L 467.44 773.49 L 476.28 768.72 L 485.33 764.37 L 494.50 760.26 L 503.71 756.24 L 512.89 752.16 L 522.01 747.94 L 531.13 743.75 L 540.28 739.59 L 549.43 735.44 L 558.59 731.31 L 565.91 728.01" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(386.57 833.34) rotate(-34.69)">
@@ -364,7 +364,7 @@
       </g>
     </g>
     <g id="route-barcelona-pamplona" class="board-route color-white is-tunnel" data-route-id="barcelona_pamplona" data-city1="barcelona" data-city2="pamplona" data-color="white" data-length="2">
-      <title>巴塞罗那 – 潘普洛纳 · 白 · 2 节 · 隧道 · 2 分</title>
+      <title>바르셀로나 – 팜플로나 · 흰색 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 347.91 843.00 L 347.92 838.97 L 347.93 834.94 L 347.94 830.92 L 347.94 826.89 L 347.92 822.86 L 347.87 818.83 L 347.80 814.80 L 347.70 810.78 L 347.55 806.75 L 347.36 802.73 L 347.12 798.71 L 346.82 794.69 L 346.47 790.68 L 346.06 786.67 L 345.60 782.67 L 345.09 778.67 L 344.56 774.68 L 343.99 770.69 L 343.39 766.71 L 342.78 762.73 L 342.15 758.75 L 341.51 754.77 L 340.87 750.80 L 340.56 748.81" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(347.48 819.34) rotate(88.86)">
@@ -380,7 +380,7 @@
       </g>
     </g>
     <g id="route-berlin-gdansk" class="board-route color-blue" data-route-id="berlin_gdansk" data-city1="berlin" data-city2="gdansk" data-color="blue" data-length="4">
-      <title>柏林 – 格但斯克 · 蓝 · 4 节 · 7 分</title>
+      <title>베를린 – 그단스크 · 파랑 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 836.88 343.25 L 838.03 335.27 L 839.21 327.29 L 840.57 319.34 L 842.23 311.45 L 844.35 303.67 L 847.11 296.10 L 850.49 288.78 L 854.18 281.61 L 858.22 274.64 L 862.69 267.92 L 867.63 261.56 L 873.12 255.66 L 879.24 250.41 L 885.98 246.00 L 893.22 242.46 L 900.78 239.65 L 908.53 237.45 L 916.41 235.76 L 924.38 234.51 L 932.40 233.65 L 940.44 233.16 L 948.51 233.02 L 956.55 233.51 L 964.53 234.64 L 972.43 236.24 L 980.26 238.17 L 988.04 240.31 L 995.79 242.55 L 1003.54 244.78 L 1003.54 244.78" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(843.83 315.02) rotate(-75.75)">
@@ -402,7 +402,7 @@
       </g>
     </g>
     <g id="route-berlin-essen" class="board-route color-gray" data-route-id="berlin_essen" data-city1="berlin" data-city2="essen" data-color="gray" data-length="2">
-      <title>柏林 – 埃森 · 灰 · 2 节 · 2 分</title>
+      <title>베를린 – 에센 · 회색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 689.60 340.90 L 693.66 340.82 L 697.71 340.73 L 701.77 340.63 L 705.83 340.53 L 709.88 340.43 L 713.94 340.35 L 718.00 340.27 L 722.06 340.22 L 726.11 340.19 L 730.17 340.19 L 734.23 340.23 L 738.29 340.31 L 742.34 340.44 L 746.40 340.62 L 750.45 340.87 L 754.49 341.18 L 758.53 341.58 L 762.56 342.06 L 766.58 342.64 L 770.58 343.31 L 774.57 344.05 L 778.54 344.88 L 782.50 345.77 L 786.45 346.72 L 790.38 347.73 L 794.30 348.78 L 798.21 349.87 L 802.11 350.98 L 806.00 352.12 L 809.90 353.26 L 811.84 353.83" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(720.53 340.84) rotate(-0.06)">
@@ -416,7 +416,7 @@
       </g>
     </g>
     <g id="route-berlin-frankfurt-1" class="board-route color-purple is-double" data-route-id="berlin_frankfurt_1" data-city1="berlin" data-city2="frankfurt" data-color="purple" data-length="3">
-      <title>柏林 – 法兰克福 · 紫 · 3 节 · 4 分</title>
+      <title>베를린 – 프랑크푸르트 · 보라 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 661.34 426.73 L 667.11 425.05 L 672.86 423.38 L 678.60 421.70 L 684.31 420.00 L 690.00 418.28 L 695.65 416.53 L 701.27 414.72 L 706.84 412.86 L 712.38 410.91 L 717.97 408.89 L 723.55 406.84 L 729.09 404.75 L 734.59 402.62 L 740.05 400.42 L 745.47 398.17 L 750.85 395.84 L 756.18 393.43 L 761.49 390.93 L 766.72 388.37 L 771.87 385.71 L 777.00 382.93 L 782.12 380.05 L 787.22 377.10 L 792.32 374.08 L 797.41 371.02 L 802.51 367.92 L 807.63 364.79 L 809.33 363.75" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(687.06 418.81) rotate(-17.18)">
@@ -434,7 +434,7 @@
       </g>
     </g>
     <g id="route-berlin-frankfurt-2" class="board-route color-orange is-double" data-route-id="berlin_frankfurt_2" data-city1="berlin" data-city2="frankfurt" data-color="orange" data-length="3">
-      <title>柏林 – 法兰克福 · 橙 · 3 节 · 4 分</title>
+      <title>베를린 – 프랑크푸르트 · 주황 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 666.65 444.97 L 672.41 443.30 L 678.18 441.62 L 683.96 439.92 L 689.76 438.21 L 695.56 436.45 L 701.37 434.65 L 707.19 432.78 L 713.00 430.83 L 718.78 428.80 L 724.48 426.74 L 730.17 424.64 L 735.87 422.50 L 741.56 420.29 L 747.24 418.01 L 752.90 415.66 L 758.53 413.21 L 764.14 410.68 L 769.70 408.07 L 775.25 405.34 L 780.76 402.50 L 786.19 399.56 L 791.54 396.56 L 796.82 393.50 L 802.06 390.40 L 807.25 387.27 L 812.41 384.14 L 817.54 381.00 L 822.65 377.88 L 824.35 376.84" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(694.12 436.45) rotate(-17.31)">
@@ -452,7 +452,7 @@
       </g>
     </g>
     <g id="route-berlin-warsaw-1" class="board-route color-red is-double" data-route-id="berlin_warsaw_1" data-city1="berlin" data-city2="warsaw" data-color="red" data-length="4">
-      <title>柏林 – 华沙 · 红 · 4 节 · 7 分</title>
+      <title>베를린 – 바르샤바 · 빨강 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 849.27 347.94 L 857.17 346.66 L 865.08 345.37 L 873.01 344.10 L 880.95 342.86 L 888.92 341.64 L 896.91 340.48 L 904.86 339.37 L 912.79 338.26 L 920.75 337.16 L 928.74 336.09 L 936.77 335.08 L 944.84 334.16 L 952.96 333.35 L 961.12 332.68 L 969.20 332.13 L 977.29 331.66 L 985.42 331.30 L 993.58 331.05 L 1001.74 330.93 L 1009.92 330.97 L 1018.10 331.15 L 1026.31 331.49 L 1034.52 332.03 L 1042.66 332.74 L 1050.75 333.56 L 1058.79 334.47 L 1066.79 335.43 L 1074.75 336.41 L 1082.68 337.39 L 1084.66 337.63" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(878.53 343.43) rotate(-8.73)">
@@ -474,7 +474,7 @@
       </g>
     </g>
     <g id="route-berlin-warsaw-2" class="board-route color-gray is-double" data-route-id="berlin_warsaw_2" data-city1="berlin" data-city2="warsaw" data-color="gray" data-length="4">
-      <title>柏林 – 华沙 · 灰 · 4 节 · 7 分</title>
+      <title>베를린 – 바르샤바 · 회색 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 852.31 366.69 L 860.21 365.41 L 868.11 364.13 L 875.99 362.87 L 883.86 361.63 L 891.72 360.44 L 899.58 359.29 L 907.48 358.19 L 915.41 357.08 L 923.32 355.99 L 931.19 354.93 L 939.05 353.95 L 946.88 353.05 L 954.69 352.27 L 962.50 351.63 L 970.39 351.09 L 978.28 350.64 L 986.15 350.28 L 994.00 350.04 L 1001.84 349.93 L 1009.68 349.96 L 1017.51 350.14 L 1025.29 350.46 L 1033.05 350.98 L 1040.87 351.65 L 1048.71 352.45 L 1056.58 353.34 L 1064.48 354.29 L 1072.41 355.26 L 1080.37 356.25 L 1082.36 356.49" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(880.90 362.28) rotate(-8.75)">
@@ -496,7 +496,7 @@
       </g>
     </g>
     <g id="route-berlin-vienna" class="board-route color-black" data-route-id="berlin_vienna" data-city1="berlin" data-city2="vienna" data-color="black" data-length="3">
-      <title>柏林 – 维也纳 · 黑 · 3 节 · 4 分</title>
+      <title>베를린 – 빈 · 검정 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 838.81 376.31 L 840.43 382.15 L 842.06 387.99 L 843.72 393.83 L 845.43 399.65 L 847.24 405.44 L 849.17 411.19 L 851.26 416.89 L 853.54 422.51 L 856.06 428.03 L 858.76 433.46 L 861.63 438.80 L 864.65 444.07 L 867.81 449.25 L 871.07 454.36 L 874.43 459.41 L 877.84 464.43 L 881.30 469.41 L 884.78 474.38 L 888.34 479.29 L 891.99 484.14 L 895.73 488.92 L 899.51 493.66 L 903.34 498.36 L 907.20 503.04 L 911.08 507.71 L 914.95 512.38 L 916.25 513.93" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(847.00 401.61) rotate(71.88)">
@@ -514,7 +514,7 @@
       </g>
     </g>
     <g id="route-brest-dieppe" class="board-route color-white" data-route-id="brest_dieppe" data-city1="brest" data-city2="dieppe" data-color="white" data-length="2">
-      <title>布雷斯特 – 迪耶普 · 白 · 2 节 · 2 分</title>
+      <title>브레스트 – 디에프 · 흰색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 231.93 505.90 L 234.59 502.90 L 237.26 499.90 L 239.93 496.91 L 242.64 493.96 L 245.40 491.04 L 248.25 488.22 L 251.19 485.50 L 254.27 482.93 L 257.49 480.54 L 260.90 478.42 L 264.47 476.60 L 268.23 475.21 L 272.12 474.24 L 276.10 473.74 L 280.10 473.59 L 284.11 473.78 L 288.10 474.22 L 292.05 474.85 L 295.98 475.66 L 299.89 476.59 L 303.77 477.61 L 307.62 478.70 L 311.47 479.84 L 315.31 481.01 L 319.14 482.18 L 322.98 483.34 L 324.91 483.91" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(252.20 489.43) rotate(-38.33)">
@@ -528,7 +528,7 @@
       </g>
     </g>
     <g id="route-brest-pamplona" class="board-route color-yellow" data-route-id="brest_pamplona" data-city1="brest" data-city2="pamplona" data-color="yellow" data-length="4">
-      <title>布雷斯特 – 潘普洛纳 · 黄 · 4 节 · 7 分</title>
+      <title>브레스트 – 팜플로나 · 노랑 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 335.53 715.18 L 334.35 707.23 L 333.18 699.29 L 332.00 691.34 L 330.82 683.40 L 329.65 675.45 L 328.49 667.50 L 327.34 659.55 L 326.20 651.60 L 325.09 643.64 L 324.03 635.68 L 323.42 627.67 L 323.20 619.64 L 323.12 611.61 L 322.87 603.58 L 322.04 595.60 L 320.07 587.82 L 316.36 580.72 L 310.85 574.91 L 304.25 570.35 L 297.17 566.55 L 289.93 563.06 L 282.74 559.50 L 275.78 555.49 L 269.06 551.08 L 262.38 546.62 L 255.71 542.15 L 249.05 537.65 L 242.40 533.15 L 235.75 528.64 L 234.09 527.52" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(331.25 686.12) rotate(81.62)">
@@ -550,7 +550,7 @@
       </g>
     </g>
     <g id="route-brest-paris" class="board-route color-red" data-route-id="brest_paris" data-city1="brest" data-city2="paris" data-color="red" data-length="3">
-      <title>布雷斯特 – 巴黎 · 红 · 3 节 · 4 分</title>
+      <title>브레스트 – 파리 · 빨강 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 246.87 520.65 L 252.87 521.31 L 258.87 521.98 L 264.87 522.63 L 270.88 523.26 L 276.88 523.85 L 282.90 524.39 L 288.91 524.87 L 294.94 525.28 L 300.97 525.60 L 307.00 525.84 L 313.03 525.97 L 319.07 526.00 L 325.11 525.92 L 331.14 525.73 L 337.17 525.45 L 343.20 525.09 L 349.22 524.66 L 355.24 524.16 L 361.25 523.61 L 367.26 523.01 L 373.26 522.38 L 379.26 521.71 L 385.26 521.02 L 391.25 520.31 L 397.25 519.58 L 403.24 518.85 L 409.23 518.12 L 409.23 518.12" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(273.91 523.19) rotate(5.29)">
@@ -568,7 +568,7 @@
       </g>
     </g>
     <g id="route-brindisi-palermo" class="board-route color-gray is-ferry" data-route-id="brindisi_palermo" data-city1="brindisi" data-city2="palermo" data-color="gray" data-length="3">
-      <title>布林迪西 – 巴勒莫 · 灰 · 3 节 · 渡轮，需 1 张万能牌 · 4 分</title>
+      <title>브린디시 – 팔레르모 · 회색 · 3칸 · 여객선, 와일드 카드 1장 필요 · 4점</title>
       <path class="route-hitbox" d="M 875.99 933.70 L 879.26 931.31 L 882.47 928.84 L 885.61 926.28 L 888.66 923.62 L 891.58 920.81 L 894.35 917.86 L 896.92 914.72 L 899.30 911.45 L 901.56 908.09 L 903.70 904.65 L 905.71 901.13 L 907.57 897.53 L 909.28 893.86 L 910.80 890.10 L 912.12 886.27 L 913.22 882.38 L 914.09 878.42 L 914.70 874.42 L 915.03 870.38 L 915.05 866.33 L 914.69 862.30 L 913.96 858.32 L 912.94 854.40 L 911.70 850.54 L 910.28 846.75 L 908.73 843.00 L 907.08 839.31 L 905.35 835.64 L 903.58 832.00 L 901.77 828.37 L 900.86 826.56" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(890.31 919.15) rotate(-46.48)">
@@ -587,7 +587,7 @@
       </g>
     </g>
     <g id="route-brindisi-rome" class="board-route color-black" data-route-id="brindisi_rome" data-city1="brindisi" data-city2="rome" data-color="black" data-length="2">
-      <title>布林迪西 – 罗马 · 黑 · 2 节 · 2 分</title>
+      <title>브린디시 – 로마 · 검정 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 799.40 762.56 L 803.22 761.31 L 807.03 760.03 L 810.84 758.75 L 814.65 757.47 L 818.47 756.22 L 822.31 755.03 L 826.17 753.91 L 830.06 752.89 L 833.98 752.00 L 837.93 751.28 L 841.93 750.83 L 845.94 750.67 L 849.95 750.94 L 853.89 751.73 L 857.62 753.19 L 861.05 755.28 L 864.12 757.87 L 866.83 760.83 L 869.26 764.03 L 871.47 767.39 L 873.49 770.86 L 875.37 774.41 L 877.17 778.01 L 878.90 781.64 L 880.60 785.28 L 882.29 788.92 L 883.15 790.74" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(825.13 756.39) rotate(-13.10)">
@@ -601,7 +601,7 @@
       </g>
     </g>
     <g id="route-brussels-dieppe" class="board-route color-orange" data-route-id="brussels_dieppe" data-city1="brussels" data-city2="dieppe" data-color="orange" data-length="2">
-      <title>布鲁塞尔 – 迪耶普 · 橙 · 2 节 · 2 分</title>
+      <title>브뤼셀 – 디에프 · 주황 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 355.77 478.92 L 359.21 476.76 L 362.65 474.61 L 366.09 472.45 L 369.53 470.30 L 372.98 468.15 L 376.42 465.99 L 379.86 463.84 L 383.29 461.68 L 386.73 459.51 L 390.16 457.35 L 393.59 455.17 L 397.01 452.99 L 400.43 450.80 L 403.85 448.61 L 407.25 446.40 L 410.65 444.18 L 414.04 441.95 L 417.43 439.70 L 420.80 437.44 L 424.15 435.15 L 427.50 432.85 L 430.83 430.54 L 434.15 428.20 L 437.46 425.85 L 440.76 423.49 L 444.06 421.12 L 447.34 418.73 L 450.63 416.34 L 453.90 413.95 L 457.18 411.55 L 458.82 410.35" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(381.95 462.40) rotate(-32.27)">
@@ -615,7 +615,7 @@
       </g>
     </g>
     <g id="route-brussels-frankfurt" class="board-route color-white" data-route-id="brussels_frankfurt" data-city1="brussels" data-city2="frankfurt" data-color="white" data-length="2">
-      <title>布鲁塞尔 – 法兰克福 · 白 · 2 节 · 2 分</title>
+      <title>브뤼셀 – 프랑크푸르트 · 흰색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 492.73 396.45 L 496.73 395.95 L 500.73 395.41 L 504.73 394.86 L 508.73 394.29 L 512.73 393.73 L 516.73 393.19 L 520.73 392.67 L 524.74 392.19 L 528.75 391.76 L 532.77 391.39 L 536.80 391.10 L 540.83 390.89 L 544.86 390.79 L 548.90 390.81 L 552.93 390.97 L 556.96 391.27 L 560.96 391.75 L 564.95 392.41 L 568.89 393.28 L 572.78 394.36 L 576.60 395.65 L 580.36 397.11 L 584.06 398.74 L 587.69 400.50 L 591.25 402.39 L 594.76 404.39 L 598.22 406.47 L 601.63 408.64 L 604.99 410.87 L 608.32 413.15 L 611.62 415.47 L 614.91 417.82 L 614.91 417.82" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(524.84 393.65) rotate(-4.85)">
@@ -629,7 +629,7 @@
       </g>
     </g>
     <g id="route-brussels-paris-1" class="board-route color-purple is-double" data-route-id="brussels_paris_1" data-city1="brussels" data-city2="paris" data-color="purple" data-length="2">
-      <title>布鲁塞尔 – 巴黎 · 紫 · 2 节 · 2 分</title>
+      <title>브뤼셀 – 파리 · 보라 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 483.60 415.71 L 483.43 417.73 L 483.26 419.74 L 483.08 421.77 L 482.91 423.81 L 482.72 425.86 L 482.52 427.91 L 482.31 429.98 L 482.08 432.05 L 481.84 434.12 L 481.58 436.21 L 481.30 438.29 L 481.00 440.39 L 480.68 442.49 L 480.32 444.60 L 479.94 446.71 L 479.53 448.82 L 479.09 450.92 L 478.61 453.03 L 478.11 455.12 L 477.57 457.23 L 477.00 459.31 L 476.41 461.35 L 475.80 463.39 L 475.16 465.43 L 474.50 467.45 L 473.82 469.44 L 473.14 471.41 L 472.43 473.39 L 471.71 475.36 L 470.98 477.30 L 470.25 479.24 L 469.50 481.17 L 468.74 483.09 L 467.98 484.99 L 467.21 486.90 L 466.44 488.79 L 465.67 490.68 L 464.90 492.56 L 464.12 494.43 L 463.35 496.30 L 463.35 496.30" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(480.77 436.40) rotate(-81.91)">
@@ -643,7 +643,7 @@
       </g>
     </g>
     <g id="route-brussels-paris-2" class="board-route color-gray is-double" data-route-id="brussels_paris_2" data-city1="brussels" data-city2="paris" data-color="gray" data-length="2">
-      <title>布鲁塞尔 – 巴黎 · 灰 · 2 节 · 2 分</title>
+      <title>브뤼셀 – 파리 · 회색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 464.33 418.09 L 464.16 420.09 L 463.98 422.07 L 463.80 424.04 L 463.61 426.00 L 463.42 427.95 L 463.20 429.89 L 462.98 431.82 L 462.74 433.74 L 462.49 435.65 L 462.22 437.55 L 461.92 439.43 L 461.61 441.29 L 461.27 443.16 L 460.91 445.01 L 460.53 446.85 L 460.12 448.69 L 459.68 450.51 L 459.22 452.31 L 458.72 454.12 L 458.19 455.95 L 457.64 457.78 L 457.08 459.59 L 456.48 461.40 L 455.86 463.24 L 455.23 465.07 L 454.58 466.89 L 453.91 468.71 L 453.22 470.55 L 452.53 472.38 L 451.82 474.21 L 451.10 476.04 L 450.36 477.88 L 449.62 479.72 L 448.87 481.56 L 448.11 483.41 L 447.35 485.26 L 446.59 487.11 L 445.82 488.97 L 445.04 490.84 L 444.27 492.70 L 443.50 494.57 L 443.50 494.57" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(461.25 437.76) rotate(-80.65)">
@@ -657,7 +657,7 @@
       </g>
     </g>
     <g id="route-bucharest-budapest" class="board-route color-purple is-tunnel" data-route-id="bucharest_budapest" data-city1="bucharest" data-city2="budapest" data-color="purple" data-length="4">
-      <title>布加勒斯特 – 布达佩斯 · 紫 · 4 节 · 隧道 · 7 分</title>
+      <title>부쿠레슈티 – 부다페스트 · 보라 · 4칸 · 터널 · 7점</title>
       <path class="route-hitbox" d="M 1022.47 567.54 L 1030.07 570.10 L 1037.66 572.66 L 1045.25 575.24 L 1052.83 577.85 L 1060.39 580.51 L 1067.92 583.27 L 1075.41 586.12 L 1082.84 589.13 L 1090.21 592.29 L 1097.51 595.58 L 1104.77 598.99 L 1111.99 602.47 L 1119.20 605.98 L 1126.40 609.49 L 1133.63 612.95 L 1140.87 616.40 L 1148.07 619.92 L 1155.26 623.47 L 1162.45 627.00 L 1169.68 630.48 L 1176.95 633.85 L 1184.28 637.08 L 1191.69 640.15 L 1199.16 643.05 L 1206.68 645.84 L 1214.22 648.53 L 1221.79 651.17 L 1229.37 653.78 L 1236.96 656.38 L 1236.96 656.38" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1049.89 577.15) rotate(19.37)">
@@ -683,7 +683,7 @@
       </g>
     </g>
     <g id="route-bucharest-istanbul" class="board-route color-green" data-route-id="bucharest_istanbul" data-city1="bucharest" data-city2="istanbul" data-color="green" data-length="3">
-      <title>布加勒斯特 – 伊斯坦布尔 · 绿 · 3 节 · 4 分</title>
+      <title>부쿠레슈티 – 이스탄불 · 초록 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1260.02 677.48 L 1262.50 682.99 L 1264.99 688.50 L 1267.48 694.01 L 1269.98 699.51 L 1272.49 705.01 L 1275.01 710.51 L 1277.55 715.99 L 1280.11 721.47 L 1282.71 726.93 L 1285.33 732.38 L 1287.97 737.81 L 1290.62 743.24 L 1293.29 748.67 L 1295.95 754.10 L 1298.60 759.53 L 1301.23 764.97 L 1303.84 770.43 L 1306.43 775.89 L 1309.01 781.35 L 1311.59 786.82 L 1314.15 792.29 L 1316.72 797.77 L 1319.28 803.24 L 1321.83 808.72 L 1324.39 814.20 L 1326.95 819.68 L 1327.80 821.50" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1271.05 701.61) rotate(65.39)">
@@ -701,7 +701,7 @@
       </g>
     </g>
     <g id="route-bucharest-kyiv" class="board-route color-orange" data-route-id="bucharest_kyiv" data-city1="bucharest" data-city2="kyiv" data-color="orange" data-length="4">
-      <title>布加勒斯特 – 基辅 · 橙 · 4 节 · 7 分</title>
+      <title>부쿠레슈티 – 키이우 · 주황 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1256.33 645.33 L 1257.82 637.46 L 1259.33 629.60 L 1260.90 621.75 L 1262.59 613.93 L 1264.45 606.14 L 1266.55 598.42 L 1268.94 590.78 L 1271.63 583.24 L 1274.54 575.78 L 1277.58 568.38 L 1280.69 561.00 L 1283.77 553.61 L 1286.73 546.17 L 1289.56 538.68 L 1292.33 531.17 L 1295.11 523.66 L 1298.00 516.20 L 1301.06 508.80 L 1304.33 501.49 L 1307.84 494.30 L 1311.56 487.21 L 1315.43 480.20 L 1319.41 473.26 L 1323.47 466.35 L 1327.57 459.48 L 1331.71 452.63 L 1335.85 445.78 L 1338.95 440.64" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1262.43 618.26) rotate(-77.15)">
@@ -723,7 +723,7 @@
       </g>
     </g>
     <g id="route-bucharest-sevastopol" class="board-route color-black" data-route-id="bucharest_sevastopol" data-city1="bucharest" data-city2="sevastopol" data-color="black" data-length="4">
-      <title>布加勒斯特 – 塞瓦斯托波尔 · 黑 · 4 节 · 7 分</title>
+      <title>부쿠레슈티 – 세바스토폴 · 검정 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1266.13 651.20 L 1273.79 644.70 L 1281.49 638.24 L 1289.32 631.95 L 1297.39 625.95 L 1305.75 620.38 L 1314.29 615.10 L 1322.88 609.88 L 1331.61 604.90 L 1340.55 600.32 L 1349.80 596.39 L 1359.38 593.38 L 1369.27 591.64 L 1379.29 590.94 L 1389.33 591.08 L 1399.33 592.09 L 1409.18 594.05 L 1418.74 597.12 L 1427.78 601.48 L 1435.83 607.46 L 1442.62 614.85 L 1448.52 622.99 L 1453.84 631.51 L 1458.88 640.20 L 1463.86 648.93 L 1464.87 650.67" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1290.34 632.90) rotate(-36.87)">
@@ -745,7 +745,7 @@
       </g>
     </g>
     <g id="route-bucharest-sofia" class="board-route color-red is-tunnel" data-route-id="bucharest_sofia" data-city1="bucharest" data-city2="sofia" data-color="red" data-length="2">
-      <title>布加勒斯特 – 索非亚 · 红 · 2 节 · 隧道 · 2 分</title>
+      <title>부쿠레슈티 – 소피아 · 빨강 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 1247.22 677.98 L 1245.91 681.78 L 1244.60 685.57 L 1243.29 689.36 L 1241.97 693.14 L 1240.62 696.92 L 1239.23 700.68 L 1237.80 704.43 L 1236.30 708.14 L 1234.69 711.82 L 1232.94 715.42 L 1230.96 718.91 L 1228.74 722.25 L 1226.23 725.37 L 1223.22 728.01 L 1219.88 730.23 L 1216.37 732.16 L 1212.71 733.81 L 1208.99 735.30 L 1205.22 736.67 L 1201.42 737.95 L 1197.60 739.18 L 1193.77 740.36 L 1189.93 741.50 L 1186.08 742.62 L 1182.23 743.73 L 1178.37 744.83 L 1174.51 745.93 L 1170.66 747.04 L 1170.66 747.04" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1235.67 703.32) rotate(-65.08)">
@@ -761,7 +761,7 @@
       </g>
     </g>
     <g id="route-budapest-kyiv" class="board-route color-black is-tunnel" data-route-id="budapest_kyiv" data-city1="budapest" data-city2="kyiv" data-color="black" data-length="6">
-      <title>布达佩斯 – 基辅 · 黑 · 6 节 · 隧道 · 15 分</title>
+      <title>부다페스트 – 키이우 · 검정 · 6칸 · 터널 · 15점</title>
       <path class="route-hitbox" d="M 1016.72 548.50 L 1025.05 537.16 L 1033.66 526.04 L 1043.02 515.55 L 1053.53 506.22 L 1064.98 498.06 L 1077.01 490.78 L 1089.34 484.02 L 1101.77 477.44 L 1114.39 471.24 L 1127.22 465.47 L 1140.23 460.11 L 1153.39 455.17 L 1166.64 450.44 L 1180.01 446.08 L 1193.59 442.45 L 1207.42 439.91 L 1221.45 439.08 L 1235.50 439.55 L 1249.55 440.30 L 1263.61 440.39 L 1277.62 439.17 L 1291.52 437.09 L 1305.35 434.52 L 1319.13 431.70 L 1327.00 430.06" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1035.46 526.76) rotate(-48.91)">
@@ -797,7 +797,7 @@
       </g>
     </g>
     <g id="route-budapest-sarajevo" class="board-route color-red" data-route-id="budapest_sarajevo" data-city1="budapest" data-city2="sarajevo" data-color="red" data-length="3">
-      <title>布达佩斯 – 萨拉热窝 · 红 · 3 节 · 4 分</title>
+      <title>부다페스트 – 사라예보 · 빨강 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1011.00 578.37 L 1012.67 584.18 L 1014.34 589.99 L 1015.99 595.81 L 1017.61 601.64 L 1019.19 607.47 L 1020.71 613.33 L 1022.16 619.20 L 1023.51 625.09 L 1024.75 631.01 L 1025.89 636.95 L 1026.95 642.91 L 1027.94 648.87 L 1028.91 654.84 L 1029.87 660.81 L 1030.86 666.78 L 1031.90 672.74 L 1032.99 678.68 L 1034.11 684.63 L 1035.24 690.57 L 1036.38 696.51 L 1037.53 702.44 L 1038.68 708.38 L 1039.83 714.32 L 1040.99 720.25 L 1041.76 724.21" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1017.46 602.37) rotate(75.03)">
@@ -815,7 +815,7 @@
       </g>
     </g>
     <g id="route-budapest-vienna-1" class="board-route color-orange is-double" data-route-id="budapest_vienna_1" data-city1="budapest" data-city2="vienna" data-color="orange" data-length="1">
-      <title>布达佩斯 – 维也纳 · 橙 · 1 节 · 1 分</title>
+      <title>부다페스트 – 빈 · 주황 · 1칸 · 1점</title>
       <path class="route-hitbox" d="M 946.39 525.24 L 948.24 526.06 L 950.10 526.88 L 951.96 527.69 L 953.81 528.51 L 955.67 529.32 L 957.53 530.14 L 959.38 530.96 L 961.24 531.77 L 963.10 532.59 L 964.95 533.40 L 966.81 534.22 L 968.67 535.04 L 970.52 535.85 L 972.38 536.67 L 974.24 537.49 L 976.09 538.30 L 977.95 539.12 L 979.81 539.93 L 981.66 540.75 L 983.52 541.57 L 985.38 542.38 L 987.23 543.20 L 989.09 544.01 L 990.95 544.83 L 992.80 545.65 L 994.66 546.46 L 994.66 546.46" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(970.52 535.85) rotate(23.73)">
@@ -825,7 +825,7 @@
       </g>
     </g>
     <g id="route-budapest-vienna-2" class="board-route color-yellow is-double" data-route-id="budapest_vienna_2" data-city1="budapest" data-city2="vienna" data-color="yellow" data-length="1">
-      <title>布达佩斯 – 维也纳 · 黄 · 1 节 · 1 分</title>
+      <title>부다페스트 – 빈 · 노랑 · 1칸 · 1점</title>
       <path class="route-hitbox" d="M 938.74 542.64 L 940.60 543.45 L 942.45 544.27 L 944.31 545.09 L 946.17 545.90 L 948.02 546.72 L 949.88 547.53 L 951.74 548.35 L 953.59 549.17 L 955.45 549.98 L 957.31 550.80 L 959.16 551.61 L 961.02 552.43 L 962.88 553.25 L 964.73 554.06 L 966.59 554.88 L 968.45 555.70 L 970.30 556.51 L 972.16 557.33 L 974.02 558.14 L 975.87 558.96 L 977.73 559.78 L 979.59 560.59 L 981.44 561.41 L 983.30 562.22 L 985.16 563.04 L 987.01 563.86 L 987.01 563.86" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(962.88 553.25) rotate(23.73)">
@@ -835,7 +835,7 @@
       </g>
     </g>
     <g id="route-budapest-zagreb" class="board-route color-green" data-route-id="budapest_zagreb" data-city1="budapest" data-city2="zagreb" data-color="green" data-length="2">
-      <title>布达佩斯 – 萨格勒布 · 绿 · 2 节 · 2 分</title>
+      <title>부다페스트 – 자그레브 · 초록 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 996.62 575.90 L 994.38 579.22 L 992.15 582.55 L 989.90 585.87 L 987.64 589.17 L 985.34 592.45 L 982.99 595.70 L 980.58 598.90 L 978.11 602.05 L 975.56 605.14 L 972.93 608.16 L 970.19 611.09 L 967.37 613.93 L 964.44 616.66 L 961.42 619.29 L 958.33 621.85 L 955.17 624.31 L 951.96 626.70 L 948.71 629.04 L 945.42 631.32 L 942.09 633.56 L 938.74 635.76 L 935.38 637.94 L 932.00 640.09 L 928.62 642.23 L 925.23 644.37 L 921.85 646.52 L 920.16 647.59" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(980.33 596.77) rotate(-51.72)">
@@ -849,7 +849,7 @@
       </g>
     </g>
     <g id="route-cadiz-lisbon" class="board-route color-gray" data-route-id="cadiz_lisbon" data-city1="cadiz" data-city2="lisbon" data-color="gray" data-length="2">
-      <title>加的斯 – 里斯本 · 灰 · 2 节 · 2 分</title>
+      <title>카디스 – 리스본 · 회색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 79.37 897.75 L 80.70 901.59 L 82.03 905.44 L 83.38 909.28 L 84.80 913.09 L 86.31 916.87 L 87.96 920.59 L 89.79 924.22 L 91.84 927.74 L 94.14 931.09 L 96.76 934.20 L 99.69 937.02 L 102.94 939.46 L 106.45 941.52 L 110.14 943.22 L 113.95 944.65 L 117.85 945.81 L 121.80 946.77 L 125.79 947.57 L 129.80 948.25 L 133.83 948.81 L 137.87 949.29 L 141.92 949.71 L 145.97 950.09 L 150.02 950.46 L 154.08 950.81 L 158.13 951.18 L 162.18 951.58 L 162.18 951.58" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(93.26 920.59) rotate(57.73)">
@@ -863,7 +863,7 @@
       </g>
     </g>
     <g id="route-cadiz-madrid" class="board-route color-purple" data-route-id="cadiz_madrid" data-city1="cadiz" data-city2="madrid" data-color="purple" data-length="3">
-      <title>加的斯 – 马德里 · 紫 · 3 节 · 4 分</title>
+      <title>카디스 – 마드리드 · 보라 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 193.77 945.62 L 197.41 943.81 L 201.05 942.03 L 204.70 940.26 L 208.34 938.47 L 211.96 936.64 L 215.54 934.74 L 219.08 932.77 L 222.54 930.65 L 225.89 928.36 L 229.07 925.85 L 231.94 922.99 L 234.30 919.70 L 235.78 915.95 L 236.02 911.93 L 235.18 907.97 L 233.56 904.26 L 231.54 900.75 L 229.22 897.42 L 226.70 894.24 L 224.05 891.17 L 221.30 888.19 L 218.48 885.27 L 215.61 882.41 L 212.71 879.58 L 209.77 876.78 L 206.82 874.00 L 203.87 871.22 L 200.91 868.44 L 197.97 865.65 L 195.04 862.84 L 193.60 861.42" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(211.80 935.71) rotate(-29.03)">
@@ -881,7 +881,7 @@
       </g>
     </g>
     <g id="route-istanbul-sevastopol" class="board-route color-gray is-ferry" data-route-id="istanbul_sevastopol" data-city1="istanbul" data-city2="sevastopol" data-color="gray" data-length="4">
-      <title>伊斯坦布尔 – 塞瓦斯托波尔 · 灰 · 4 节 · 渡轮，需 2 张万能牌 · 7 分</title>
+      <title>이스탄불 – 세바스토폴 · 회색 · 4칸 · 여객선, 와일드 카드 2장 필요 · 7점</title>
       <path class="route-hitbox" d="M 1345.83 823.81 L 1350.68 817.39 L 1355.58 811.02 L 1360.75 804.85 L 1366.40 799.14 L 1372.83 794.33 L 1380.24 791.31 L 1388.24 791.41 L 1396.03 793.38 L 1403.63 796.00 L 1411.26 798.53 L 1419.14 800.05 L 1426.93 798.56 L 1433.08 793.45 L 1437.66 786.85 L 1441.25 779.66 L 1444.26 772.20 L 1446.95 764.62 L 1449.52 757.00 L 1452.13 749.39 L 1454.85 741.83 L 1457.34 734.18 L 1459.57 726.45 L 1461.60 718.67 L 1463.50 710.85 L 1465.30 703.02 L 1465.30 703.02" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1363.65 806.76) rotate(-42.95)">
@@ -905,7 +905,7 @@
       </g>
     </g>
     <g id="route-istanbul-izmir" class="board-route color-black is-tunnel" data-route-id="istanbul_izmir" data-city1="istanbul" data-city2="izmir" data-color="black" data-length="2">
-      <title>伊斯坦布尔 – 伊兹密尔 · 黑 · 2 节 · 隧道 · 2 分</title>
+      <title>이스탄불 – 이즈미르 · 검정 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 1324.71 850.43 L 1322.22 853.62 L 1319.74 856.82 L 1317.25 860.01 L 1314.78 863.22 L 1312.33 866.44 L 1309.90 869.67 L 1307.50 872.93 L 1305.14 876.22 L 1302.82 879.54 L 1300.55 882.89 L 1298.35 886.28 L 1296.20 889.71 L 1294.12 893.18 L 1292.10 896.69 L 1290.15 900.23 L 1288.24 903.80 L 1286.38 907.40 L 1284.56 911.01 L 1282.77 914.64 L 1281.01 918.28 L 1279.27 921.94 L 1277.54 925.60 L 1275.82 929.26 L 1274.11 932.93 L 1272.39 936.59 L 1272.39 936.59" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1309.83 870.87) rotate(-54.10)">
@@ -921,7 +921,7 @@
       </g>
     </g>
     <g id="route-istanbul-sofia" class="board-route color-gray" data-route-id="istanbul_sofia" data-city1="istanbul" data-city2="sofia" data-color="gray" data-length="3">
-      <title>伊斯坦布尔 – 索非亚 · 灰 · 3 节 · 4 分</title>
+      <title>이스탄불 – 소피아 · 회색 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1169.40 760.00 L 1174.75 762.86 L 1180.10 765.73 L 1185.45 768.59 L 1190.80 771.44 L 1196.16 774.29 L 1201.52 777.12 L 1206.90 779.93 L 1212.28 782.72 L 1217.68 785.50 L 1223.06 788.29 L 1228.45 791.08 L 1233.84 793.86 L 1239.24 796.62 L 1244.66 799.35 L 1250.09 802.05 L 1255.56 804.69 L 1261.05 807.27 L 1266.57 809.78 L 1272.12 812.22 L 1277.71 814.59 L 1283.32 816.89 L 1288.95 819.15 L 1294.60 821.37 L 1300.25 823.55 L 1305.92 825.72 L 1311.59 827.88 L 1317.26 830.04 L 1319.15 830.76" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1193.83 772.92) rotate(27.84)">
@@ -939,7 +939,7 @@
       </g>
     </g>
     <g id="route-gdansk-riga" class="board-route color-gray" data-route-id="gdansk_riga" data-city1="gdansk" data-city2="riga" data-color="gray" data-length="3">
-      <title>格但斯克 – 里加 · 灰 · 3 节 · 4 分</title>
+      <title>그단스크 – 리가 · 회색 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1025.36 232.87 L 1027.12 227.13 L 1028.89 221.40 L 1030.74 215.69 L 1032.70 210.02 L 1034.84 204.42 L 1037.20 198.90 L 1039.87 193.53 L 1042.87 188.33 L 1046.04 183.24 L 1049.36 178.24 L 1052.84 173.36 L 1056.52 168.62 L 1060.41 164.05 L 1064.53 159.69 L 1068.90 155.58 L 1073.49 151.72 L 1078.33 148.17 L 1083.41 144.98 L 1088.72 142.20 L 1094.21 139.77 L 1099.80 137.61 L 1105.48 135.66 L 1111.21 133.88 L 1116.97 132.21 L 1122.75 130.62 L 1128.55 129.07 L 1134.35 127.52 L 1140.14 125.95 L 1140.14 125.95" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1035.99 207.10) rotate(-67.16)">
@@ -957,7 +957,7 @@
       </g>
     </g>
     <g id="route-gdansk-warsaw" class="board-route color-white" data-route-id="gdansk_warsaw" data-city1="gdansk" data-city2="warsaw" data-color="white" data-length="2">
-      <title>格但斯克 – 华沙 · 白 · 2 节 · 2 分</title>
+      <title>그단스크 – 바르샤바 · 흰색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 1035.72 255.46 L 1039.55 256.83 L 1043.39 258.18 L 1047.23 259.54 L 1051.06 260.94 L 1054.86 262.40 L 1058.63 263.95 L 1062.34 265.63 L 1065.98 267.45 L 1069.51 269.47 L 1072.92 271.70 L 1076.12 274.22 L 1079.10 276.99 L 1081.74 280.09 L 1084.06 283.43 L 1086.03 287.00 L 1087.72 290.70 L 1089.15 294.51 L 1090.38 298.40 L 1091.45 302.33 L 1092.36 306.29 L 1093.17 310.29 L 1093.91 314.29 L 1094.59 318.31 L 1095.24 322.33 L 1095.88 326.35 L 1096.53 330.37 L 1096.87 332.38" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1059.36 267.73) rotate(28.05)">
@@ -971,7 +971,7 @@
       </g>
     </g>
     <g id="route-dieppe-london-1" class="board-route color-gray is-ferry is-double" data-route-id="dieppe_london_1" data-city1="dieppe" data-city2="london" data-color="gray" data-length="2">
-      <title>迪耶普 – 伦敦 · 灰 · 2 节 · 渡轮，需 1 张万能牌 · 2 分</title>
+      <title>디에프 – 런던 · 회색 · 2칸 · 여객선, 와일드 카드 1장 필요 · 2점</title>
       <path class="route-hitbox" d="M 331.31 471.32 L 331.18 467.26 L 331.05 463.22 L 330.92 459.18 L 330.79 455.14 L 330.65 451.11 L 330.50 447.08 L 330.34 443.06 L 330.17 439.04 L 329.99 435.03 L 329.79 431.02 L 329.58 427.02 L 329.34 423.03 L 329.09 419.03 L 328.82 415.03 L 328.53 411.03 L 328.22 407.02 L 327.91 403.01 L 327.58 399.00 L 327.24 394.98 L 326.89 390.97 L 326.54 386.95 L 326.18 382.92 L 325.81 378.89 L 325.45 374.86 L 325.08 370.83 L 324.72 366.79 L 324.72 366.79" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(330.23 445.15) rotate(87.60)">
@@ -986,7 +986,7 @@
       </g>
     </g>
     <g id="route-dieppe-london-2" class="board-route color-gray is-ferry is-double" data-route-id="dieppe_london_2" data-city1="dieppe" data-city2="london" data-color="gray" data-length="2">
-      <title>迪耶普 – 伦敦 · 灰 · 2 节 · 渡轮，需 1 张万能牌 · 2 分</title>
+      <title>디에프 – 런던 · 회색 · 2칸 · 여객선, 와일드 카드 1장 필요 · 2점</title>
       <path class="route-hitbox" d="M 350.30 470.71 L 350.17 466.66 L 350.04 462.61 L 349.91 458.55 L 349.78 454.50 L 349.63 450.43 L 349.49 446.36 L 349.33 442.29 L 349.16 438.21 L 348.97 434.13 L 348.77 430.05 L 348.55 425.96 L 348.31 421.87 L 348.05 417.78 L 347.77 413.70 L 347.48 409.62 L 347.17 405.55 L 346.85 401.48 L 346.51 397.42 L 346.17 393.37 L 345.82 389.31 L 345.46 385.27 L 345.10 381.22 L 344.74 377.18 L 344.37 373.15 L 344.01 369.11 L 343.64 365.08 L 343.64 365.08" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(349.21 444.26) rotate(87.59)">
@@ -1001,7 +1001,7 @@
       </g>
     </g>
     <g id="route-dieppe-paris" class="board-route color-gray" data-route-id="dieppe_paris" data-city1="dieppe" data-city2="paris" data-color="gray" data-length="1">
-      <title>迪耶普 – 巴黎 · 灰 · 1 节 · 1 分</title>
+      <title>디에프 – 파리 · 회색 · 1칸 · 1점</title>
       <path class="route-hitbox" d="M 357.90 492.10 L 359.89 492.60 L 361.89 493.09 L 363.88 493.59 L 365.88 494.08 L 367.87 494.58 L 369.87 495.08 L 371.86 495.57 L 373.86 496.07 L 375.85 496.56 L 377.85 497.06 L 379.84 497.56 L 381.84 498.05 L 383.83 498.55 L 385.83 499.04 L 387.82 499.54 L 389.82 500.04 L 391.81 500.53 L 393.81 501.03 L 395.80 501.52 L 397.80 502.02 L 399.79 502.51 L 401.79 503.01 L 403.78 503.51 L 405.78 504.00 L 407.77 504.50 L 409.77 504.99 L 411.76 505.49 L 413.76 505.99 L 415.75 506.48 L 417.75 506.98 L 419.74 507.47 L 421.74 507.97 L 421.74 507.97" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(389.82 500.04) rotate(13.96)">
@@ -1011,7 +1011,7 @@
       </g>
     </g>
     <g id="route-edinburgh-london-1" class="board-route color-purple is-double" data-route-id="edinburgh_london_1" data-city1="edinburgh" data-city2="london" data-color="purple" data-length="4">
-      <title>爱丁堡 – 伦敦 · 紫 · 4 节 · 7 分</title>
+      <title>에든버러 – 런던 · 보라 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 317.33 337.01 L 314.23 329.61 L 311.14 322.23 L 308.04 314.87 L 304.91 307.54 L 301.75 300.25 L 298.54 293.00 L 295.25 285.79 L 291.90 278.61 L 288.47 271.43 L 285.00 264.27 L 281.48 257.10 L 277.94 249.92 L 274.39 242.73 L 270.85 235.52 L 267.32 228.36 L 263.76 221.20 L 260.19 214.04 L 256.60 206.87 L 253.02 199.69 L 249.43 192.50 L 245.86 185.30 L 242.31 178.09 L 238.78 170.88 L 235.25 163.67 L 231.73 156.46 L 228.21 149.26 L 224.70 142.05 L 221.19 134.84 L 220.31 133.04" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(306.17 311.06) rotate(66.70)">
@@ -1033,7 +1033,7 @@
       </g>
     </g>
     <g id="route-edinburgh-london-2" class="board-route color-blue is-double" data-route-id="edinburgh_london_2" data-city1="edinburgh" data-city2="london" data-color="blue" data-length="4">
-      <title>爱丁堡 – 伦敦 · 蓝 · 4 节 · 7 分</title>
+      <title>에든버러 – 런던 · 파랑 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 334.85 329.67 L 331.76 322.28 L 328.66 314.87 L 325.53 307.46 L 322.37 300.04 L 319.15 292.62 L 315.87 285.21 L 312.50 277.83 L 309.08 270.49 L 305.59 263.19 L 302.07 255.93 L 298.53 248.71 L 294.98 241.51 L 291.43 234.32 L 287.90 227.14 L 284.34 219.93 L 280.77 212.73 L 277.18 205.54 L 273.60 198.37 L 270.02 191.21 L 266.45 184.04 L 262.90 176.88 L 259.36 169.71 L 255.84 162.52 L 252.32 155.33 L 248.80 148.13 L 245.29 140.93 L 241.78 133.73 L 238.27 126.52 L 237.39 124.72" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(323.65 303.60) rotate(66.70)">
@@ -1055,7 +1055,7 @@
       </g>
     </g>
     <g id="route-erzurum-sevastopol" class="board-route color-gray is-ferry" data-route-id="erzurum_sevastopol" data-city1="erzurum" data-city2="sevastopol" data-color="gray" data-length="4">
-      <title>埃尔祖鲁姆 – 塞瓦斯托波尔 · 灰 · 4 节 · 渡轮，需 2 张万能牌 · 7 分</title>
+      <title>에르주룸 – 세바스토폴 · 회색 · 4칸 · 여객선, 와일드 카드 2장 필요 · 7점</title>
       <path class="route-hitbox" d="M 1576.62 874.76 L 1569.24 871.55 L 1561.87 868.32 L 1554.57 864.94 L 1547.40 861.29 L 1540.45 857.23 L 1533.85 852.64 L 1527.71 847.44 L 1521.93 841.84 L 1516.47 835.93 L 1511.33 829.75 L 1506.51 823.30 L 1502.02 816.62 L 1497.89 809.72 L 1494.17 802.59 L 1490.92 795.23 L 1488.40 787.59 L 1486.67 779.73 L 1485.51 771.77 L 1484.72 763.76 L 1484.06 755.74 L 1483.35 747.73 L 1482.40 739.74 L 1481.36 731.76 L 1480.39 723.77 L 1479.47 715.78 L 1478.59 707.78 L 1478.16 703.78" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1553.14 862.35) rotate(28.19)">
@@ -1079,7 +1079,7 @@
       </g>
     </g>
     <g id="route-erzurum-sochi" class="board-route color-blue is-tunnel" data-route-id="erzurum_sochi" data-city1="erzurum" data-city2="sochi" data-color="blue" data-length="3">
-      <title>埃尔祖鲁姆 – 索契 · 蓝 · 3 节 · 隧道 · 4 分</title>
+      <title>에르주룸 – 소치 · 파랑 · 3칸 · 터널 · 4점</title>
       <path class="route-hitbox" d="M 1595.20 865.30 L 1596.34 859.39 L 1597.49 853.48 L 1598.62 847.57 L 1599.75 841.65 L 1600.86 835.73 L 1601.94 829.81 L 1602.99 823.88 L 1604.01 817.94 L 1604.99 812.00 L 1605.94 806.06 L 1606.87 800.11 L 1607.77 794.15 L 1608.65 788.19 L 1609.52 782.24 L 1610.39 776.28 L 1611.25 770.32 L 1612.13 764.36 L 1613.01 758.40 L 1613.90 752.45 L 1614.79 746.49 L 1615.67 740.53 L 1616.55 734.58 L 1617.43 728.62 L 1618.31 722.66 L 1619.18 716.71 L 1620.06 710.75 L 1620.94 704.79 L 1621.52 700.82" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1600.23 838.00) rotate(-79.59)">
@@ -1100,7 +1100,7 @@
       </g>
     </g>
     <g id="route-essen-frankfurt" class="board-route color-gray" data-route-id="essen_frankfurt" data-city1="essen" data-city2="frankfurt" data-color="gray" data-length="2">
-      <title>埃森 – 法兰克福 · 灰 · 2 节 · 2 分</title>
+      <title>에센 – 프랑크푸르트 · 회색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 668.48 357.49 L 667.99 359.46 L 667.50 361.42 L 667.01 363.38 L 666.52 365.34 L 666.03 367.30 L 665.54 369.27 L 665.05 371.23 L 664.56 373.19 L 664.07 375.15 L 663.58 377.11 L 663.09 379.08 L 662.60 381.04 L 662.11 383.00 L 661.62 384.96 L 661.13 386.93 L 660.64 388.89 L 660.15 390.85 L 659.66 392.81 L 659.17 394.77 L 658.68 396.74 L 658.19 398.70 L 657.70 400.66 L 657.21 402.62 L 656.72 404.59 L 656.23 406.55 L 655.74 408.51 L 655.25 410.47 L 654.76 412.43 L 654.27 414.40 L 653.78 416.36 L 653.29 418.32 L 652.80 420.28 L 652.31 422.24 L 651.82 424.21 L 651.82 424.21" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(664.32 374.17) rotate(-75.98)">
@@ -1114,7 +1114,7 @@
       </g>
     </g>
     <g id="route-copenhagen-essen-1" class="board-route color-gray is-ferry is-double" data-route-id="copenhagen_essen_1" data-city1="copenhagen" data-city2="essen" data-color="gray" data-length="3">
-      <title>哥本哈根 – 埃森 · 灰 · 3 节 · 渡轮，需 1 张万能牌 · 4 分</title>
+      <title>코펜하겐 – 에센 · 회색 · 3칸 · 여객선, 와일드 카드 1장 필요 · 4점</title>
       <path class="route-hitbox" d="M 673.17 321.52 L 675.24 318.07 L 677.31 314.62 L 679.37 311.18 L 681.43 307.73 L 683.49 304.29 L 685.54 300.84 L 687.59 297.40 L 689.63 293.95 L 691.66 290.51 L 693.67 287.06 L 695.67 283.61 L 697.68 280.14 L 699.68 276.65 L 701.69 273.17 L 703.68 269.70 L 705.66 266.23 L 707.62 262.77 L 709.55 259.30 L 711.46 255.84 L 713.35 252.36 L 715.20 248.87 L 717.03 245.37 L 718.83 241.87 L 720.60 238.34 L 722.35 234.79 L 724.08 231.21 L 725.80 227.62 L 727.51 224.02 L 729.21 220.40 L 730.91 216.78 L 732.61 213.14 L 734.31 209.50 L 735.16 207.67" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(684.22 302.94) rotate(-59.28)">
@@ -1133,7 +1133,7 @@
       </g>
     </g>
     <g id="route-copenhagen-essen-2" class="board-route color-gray is-ferry is-double" data-route-id="copenhagen_essen_2" data-city1="copenhagen" data-city2="essen" data-color="gray" data-length="3">
-      <title>哥本哈根 – 埃森 · 灰 · 3 节 · 渡轮，需 1 张万能牌 · 4 分</title>
+      <title>코펜하겐 – 에센 · 회색 · 3칸 · 여객선, 와일드 카드 1장 필요 · 4점</title>
       <path class="route-hitbox" d="M 689.47 331.29 L 691.53 327.84 L 693.60 324.39 L 695.67 320.94 L 697.74 317.48 L 699.81 314.02 L 701.87 310.56 L 703.93 307.08 L 705.99 303.61 L 708.04 300.12 L 710.09 296.62 L 712.12 293.12 L 714.14 289.62 L 716.15 286.14 L 718.16 282.64 L 720.17 279.14 L 722.18 275.62 L 724.18 272.08 L 726.17 268.52 L 728.14 264.95 L 730.08 261.35 L 732.01 257.74 L 733.90 254.11 L 735.78 250.46 L 737.61 246.80 L 739.42 243.13 L 741.20 239.46 L 742.95 235.80 L 744.69 232.14 L 746.41 228.48 L 748.13 224.82 L 749.83 221.17 L 751.53 217.52 L 752.38 215.70" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(700.68 312.42) rotate(-59.29)">
@@ -1152,7 +1152,7 @@
       </g>
     </g>
     <g id="route-frankfurt-munich" class="board-route color-green" data-route-id="frankfurt_munich" data-city1="frankfurt" data-city2="munich" data-color="green" data-length="2">
-      <title>法兰克福 – 慕尼黑 · 绿 · 2 节 · 2 分</title>
+      <title>프랑크푸르트 – 뮌헨 · 초록 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 652.63 456.96 L 653.59 460.89 L 654.54 464.83 L 655.51 468.76 L 656.52 472.69 L 657.61 476.59 L 658.83 480.45 L 660.21 484.26 L 661.81 487.98 L 663.68 491.58 L 665.94 494.93 L 668.62 497.97 L 671.75 500.52 L 675.30 502.46 L 679.12 503.82 L 683.06 504.73 L 687.08 505.23 L 691.12 505.48 L 695.17 505.51 L 699.22 505.36 L 703.26 505.11 L 707.30 504.77 L 711.33 504.36 L 715.36 503.93 L 719.39 503.49 L 723.42 503.05 L 725.43 502.86" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(662.87 479.98) rotate(65.15)">
@@ -1166,7 +1166,7 @@
       </g>
     </g>
     <g id="route-frankfurt-paris-1" class="board-route color-blue is-double" data-route-id="frankfurt_paris_1" data-city1="frankfurt" data-city2="paris" data-color="blue" data-length="3">
-      <title>法兰克福 – 巴黎 · 蓝 · 3 节 · 4 分</title>
+      <title>프랑크푸르트 – 파리 · 파랑 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 468.72 503.42 L 474.74 503.26 L 480.74 503.11 L 486.69 502.94 L 492.59 502.71 L 498.45 502.42 L 504.25 502.03 L 509.98 501.50 L 515.64 500.80 L 521.17 499.92 L 526.56 498.79 L 531.83 497.36 L 537.06 495.62 L 542.19 493.62 L 547.31 491.34 L 552.37 488.83 L 557.43 486.11 L 562.51 483.23 L 567.62 480.23 L 572.80 477.17 L 578.06 474.09 L 583.27 471.10 L 588.30 468.13 L 593.32 465.06 L 598.31 461.92 L 603.29 458.71 L 608.27 455.45 L 613.24 452.16 L 618.23 448.83 L 623.22 445.49 L 628.22 442.14 L 628.22 442.14" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(497.76 501.27) rotate(-4.42)">
@@ -1184,7 +1184,7 @@
       </g>
     </g>
     <g id="route-frankfurt-paris-2" class="board-route color-yellow is-double" data-route-id="frankfurt_paris_2" data-city1="frankfurt" data-city2="paris" data-color="yellow" data-length="3">
-      <title>法兰克福 – 巴黎 · 黄 · 3 节 · 4 分</title>
+      <title>프랑크푸르트 – 파리 · 노랑 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 465.26 522.53 L 471.23 522.36 L 477.23 522.21 L 483.27 522.05 L 489.35 521.86 L 495.46 521.60 L 501.63 521.26 L 507.83 520.79 L 514.08 520.16 L 520.39 519.32 L 526.74 518.19 L 533.12 516.72 L 539.41 514.89 L 545.53 512.75 L 551.52 510.29 L 557.34 507.60 L 562.98 504.72 L 568.46 501.71 L 573.79 498.64 L 579.02 495.56 L 584.16 492.52 L 589.28 489.56 L 594.56 486.51 L 599.86 483.34 L 605.08 480.12 L 610.23 476.85 L 615.34 473.54 L 620.41 470.20 L 625.45 466.86 L 630.46 463.51 L 635.45 460.17 L 638.77 457.95" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(496.75 520.38) rotate(-4.06)">
@@ -1202,7 +1202,7 @@
       </g>
     </g>
     <g id="route-kharkiv-kyiv" class="board-route color-red" data-route-id="kharkiv_kyiv" data-city1="kharkiv" data-city2="kyiv" data-color="red" data-length="4">
-      <title>哈尔科夫 – 基辅 · 红 · 4 节 · 7 分</title>
+      <title>하르키우 – 키이우 · 빨강 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1352.89 442.15 L 1355.10 449.89 L 1357.41 457.61 L 1360.05 465.22 L 1363.24 472.61 L 1367.26 479.58 L 1372.33 485.83 L 1378.19 491.35 L 1384.57 496.26 L 1391.33 500.64 L 1398.37 504.54 L 1405.63 508.04 L 1413.05 511.16 L 1420.61 513.94 L 1428.28 516.37 L 1436.10 518.33 L 1444.01 519.80 L 1452.00 520.83 L 1460.03 521.46 L 1468.08 521.72 L 1476.13 521.65 L 1484.18 521.28 L 1492.20 520.59 L 1500.17 519.40 L 1508.06 517.80 L 1515.88 515.88 L 1523.65 513.75 L 1531.37 511.47 L 1539.08 509.12 L 1546.78 506.76 L 1550.63 505.59" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1366.21 468.04) rotate(61.96)">
@@ -1224,7 +1224,7 @@
       </g>
     </g>
     <g id="route-kharkiv-moscow" class="board-route color-white" data-route-id="kharkiv_moscow" data-city1="kharkiv" data-city2="moscow" data-color="white" data-length="4">
-      <title>哈尔科夫 – 莫斯科 · 白 · 4 节 · 7 分</title>
+      <title>하르키우 – 모스크바 · 흰색 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1597.10 299.36 L 1601.53 306.04 L 1605.92 312.74 L 1610.20 319.51 L 1614.27 326.41 L 1618.03 333.49 L 1621.33 340.79 L 1624.23 348.26 L 1626.89 355.82 L 1629.24 363.48 L 1631.18 371.25 L 1632.61 379.13 L 1633.41 387.10 L 1633.45 395.11 L 1632.79 403.10 L 1631.53 411.01 L 1629.72 418.81 L 1627.36 426.47 L 1624.50 433.95 L 1621.15 441.23 L 1617.30 448.26 L 1612.82 454.89 L 1607.78 461.12 L 1602.35 467.01 L 1596.68 472.68 L 1590.87 478.19 L 1584.99 483.64 L 1582.05 486.36" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1610.32 322.30) rotate(60.34)">
@@ -1246,7 +1246,7 @@
       </g>
     </g>
     <g id="route-kharkiv-rostov" class="board-route color-black" data-route-id="kharkiv_rostov" data-city1="kharkiv" data-city2="rostov" data-color="black" data-length="2">
-      <title>哈尔科夫 – 罗斯托夫 · 黑 · 2 节 · 2 分</title>
+      <title>하르키우 – 로스토프 · 검정 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 1587.52 496.61 L 1591.39 495.59 L 1595.26 494.56 L 1599.13 493.54 L 1603.00 492.54 L 1606.89 491.57 L 1610.78 490.66 L 1614.70 489.83 L 1618.63 489.12 L 1622.60 488.58 L 1626.59 488.27 L 1630.58 488.35 L 1634.52 489.01 L 1638.14 490.67 L 1640.77 493.62 L 1642.14 497.36 L 1642.63 501.32 L 1642.56 505.32 L 1642.18 509.30 L 1641.56 513.26 L 1640.81 517.19 L 1639.95 521.09 L 1639.01 524.98 L 1638.02 528.86 L 1637.01 532.73 L 1635.99 536.60 L 1634.97 540.47 L 1633.98 544.35 L 1633.98 544.35" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1613.79 493.38) rotate(-6.38)">
@@ -1260,7 +1260,7 @@
       </g>
     </g>
     <g id="route-copenhagen-stockholm-1" class="board-route color-white is-double" data-route-id="copenhagen_stockholm_1" data-city1="copenhagen" data-city2="stockholm" data-color="white" data-length="3">
-      <title>哥本哈根 – 斯德哥尔摩 · 白 · 3 节 · 4 分</title>
+      <title>코펜하겐 – 스톡홀름 · 흰색 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 756.08 177.56 L 758.89 174.66 L 761.70 171.75 L 764.53 168.83 L 767.37 165.91 L 770.24 163.00 L 773.13 160.08 L 776.05 157.19 L 779.02 154.30 L 782.01 151.44 L 785.07 148.59 L 788.16 145.79 L 791.22 143.08 L 794.23 140.41 L 797.25 137.72 L 800.31 135.02 L 803.40 132.31 L 806.55 129.60 L 809.75 126.92 L 813.02 124.27 L 816.36 121.66 L 819.81 119.10 L 823.34 116.62 L 826.97 114.24 L 830.71 111.96 L 834.57 109.80 L 838.57 107.79 L 842.60 105.97 L 846.64 104.33 L 850.71 102.82 L 854.75 101.46 L 858.77 100.19 L 862.78 98.99 L 866.74 97.86 L 870.68 96.77 L 874.58 95.69 L 874.58 95.69" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(773.45 160.40) rotate(-44.55)">
@@ -1278,7 +1278,7 @@
       </g>
     </g>
     <g id="route-copenhagen-stockholm-2" class="board-route color-yellow is-double" data-route-id="copenhagen_stockholm_2" data-city1="copenhagen" data-city2="stockholm" data-color="yellow" data-length="3">
-      <title>哥本哈根 – 斯德哥尔摩 · 黄 · 3 节 · 4 分</title>
+      <title>코펜하겐 – 스톡홀름 · 노랑 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 769.74 190.77 L 772.55 187.86 L 775.36 184.96 L 778.16 182.07 L 780.95 179.20 L 783.75 176.35 L 786.56 173.52 L 789.38 170.73 L 792.21 167.97 L 795.06 165.25 L 797.92 162.59 L 800.82 159.96 L 803.81 157.31 L 806.85 154.61 L 809.87 151.93 L 812.87 149.27 L 815.86 146.65 L 818.85 144.08 L 821.84 141.57 L 824.85 139.13 L 827.88 136.77 L 830.93 134.51 L 834.01 132.34 L 837.14 130.29 L 840.31 128.36 L 843.50 126.57 L 846.72 124.95 L 850.07 123.44 L 853.51 122.04 L 857.03 120.74 L 860.65 119.52 L 864.34 118.35 L 868.08 117.24 L 871.89 116.15 L 875.74 115.08 L 879.64 114.01 L 879.64 114.01" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(785.86 174.75) rotate(-44.71)">
@@ -1296,7 +1296,7 @@
       </g>
     </g>
     <g id="route-kyiv-smolensk" class="board-route color-gray" data-route-id="kyiv_smolensk" data-city1="kyiv" data-city2="smolensk" data-color="gray" data-length="3">
-      <title>基辅 – 斯摩棱斯克 · 灰 · 3 节 · 4 分</title>
+      <title>키이우 – 스몰렌스크 · 회색 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1456.11 336.21 L 1458.22 341.84 L 1460.36 347.46 L 1462.49 353.09 L 1464.54 358.75 L 1466.42 364.47 L 1468.04 370.26 L 1469.27 376.15 L 1469.90 382.13 L 1469.64 388.13 L 1468.09 393.93 L 1465.38 399.29 L 1461.84 404.16 L 1457.77 408.59 L 1453.31 412.62 L 1448.55 416.31 L 1443.56 419.66 L 1438.37 422.71 L 1433.02 425.47 L 1427.53 427.93 L 1421.91 430.06 L 1416.14 431.78 L 1410.21 432.77 L 1404.21 433.13 L 1398.19 433.01 L 1392.19 432.52 L 1386.22 431.78 L 1380.27 430.87 L 1374.34 429.86 L 1368.41 428.83 L 1364.46 428.16" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1462.86 364.74) rotate(77.19)">
@@ -1314,7 +1314,7 @@
       </g>
     </g>
     <g id="route-kyiv-warsaw" class="board-route color-green" data-route-id="kyiv_warsaw" data-city1="kyiv" data-city2="warsaw" data-color="green" data-length="4">
-      <title>基辅 – 华沙 · 绿 · 4 节 · 7 分</title>
+      <title>키이우 – 바르샤바 · 초록 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1112.79 360.64 L 1118.49 366.27 L 1124.23 371.88 L 1130.10 377.34 L 1136.19 382.57 L 1142.58 387.40 L 1149.36 391.69 L 1156.43 395.46 L 1163.68 398.88 L 1171.11 401.92 L 1178.68 404.55 L 1186.40 406.73 L 1194.24 408.43 L 1202.16 409.62 L 1210.16 410.15 L 1218.15 409.57 L 1226.05 408.20 L 1233.86 406.37 L 1241.63 404.38 L 1249.42 402.47 L 1257.28 400.89 L 1265.24 399.92 L 1273.25 399.88 L 1281.20 400.89 L 1289.02 402.68 L 1296.68 405.02 L 1304.21 407.78 L 1311.64 410.81 L 1319.00 414.00 L 1326.33 417.25 L 1328.17 418.06" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1135.55 378.86) rotate(38.26)">
@@ -1336,7 +1336,7 @@
       </g>
     </g>
     <g id="route-kyiv-vilnius" class="board-route color-white" data-route-id="kyiv_vilnius" data-city1="kyiv" data-city2="vilnius" data-color="white" data-length="2">
-      <title>基辅 – 维尔纽斯 · 白 · 2 节 · 2 分</title>
+      <title>키이우 – 빌뉴스 · 흰색 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 1300.40 324.84 L 1303.84 326.94 L 1307.28 329.03 L 1310.73 331.12 L 1314.17 333.22 L 1317.59 335.35 L 1320.99 337.52 L 1324.35 339.74 L 1327.67 342.03 L 1330.92 344.40 L 1334.10 346.88 L 1337.17 349.49 L 1340.10 352.26 L 1342.84 355.21 L 1345.35 358.36 L 1347.54 361.74 L 1349.33 365.35 L 1350.67 369.14 L 1351.58 373.07 L 1352.10 377.06 L 1352.31 381.08 L 1352.25 385.11 L 1352.00 389.13 L 1351.59 393.14 L 1351.08 397.14 L 1350.50 401.13 L 1349.89 405.11 L 1349.28 409.10 L 1349.28 409.10" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1322.48 340.55) rotate(35.76)">
@@ -1350,7 +1350,7 @@
       </g>
     </g>
     <g id="route-lisbon-madrid" class="board-route color-yellow" data-route-id="lisbon_madrid" data-city1="lisbon" data-city2="madrid" data-color="yellow" data-length="3">
-      <title>里斯本 – 马德里 · 黄 · 3 节 · 4 分</title>
+      <title>리스본 – 마드리드 · 노랑 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 70.32 865.22 L 69.06 859.30 L 67.81 853.38 L 66.64 847.44 L 65.67 841.47 L 65.06 835.45 L 65.06 829.40 L 66.24 823.48 L 69.41 818.38 L 74.21 814.73 L 79.71 812.23 L 85.53 810.56 L 91.48 809.51 L 97.51 808.94 L 103.56 808.83 L 109.60 809.13 L 115.61 809.90 L 121.47 811.38 L 127.12 813.55 L 132.56 816.20 L 137.83 819.17 L 142.96 822.37 L 148.00 825.73 L 152.97 829.19 L 157.90 832.70 L 162.82 836.22 L 167.76 839.72 L 167.76 839.72" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(70.41 840.14) rotate(-88.76)">
@@ -1368,7 +1368,7 @@
       </g>
     </g>
     <g id="route-madrid-pamplona-1" class="board-route color-gray is-tunnel is-double" data-route-id="madrid_pamplona_1" data-city1="madrid" data-city2="pamplona" data-color="gray" data-length="3">
-      <title>马德里 – 潘普洛纳 · 灰 · 3 节 · 隧道 · 4 分</title>
+      <title>마드리드 – 팜플로나 · 회색 · 3칸 · 터널 · 4점</title>
       <path class="route-hitbox" d="M 187.28 830.28 L 191.54 825.99 L 195.81 821.69 L 200.09 817.40 L 204.39 813.10 L 208.71 808.81 L 213.07 804.54 L 217.46 800.28 L 221.89 796.06 L 226.18 791.95 L 230.43 787.78 L 234.72 783.53 L 239.08 779.23 L 243.56 774.92 L 248.19 770.66 L 253.01 766.49 L 258.03 762.47 L 263.24 758.64 L 268.64 755.05 L 274.15 751.72 L 279.72 748.64 L 285.31 745.75 L 290.92 743.01 L 296.52 740.39 L 302.11 737.85 L 307.68 735.38 L 313.21 732.93 L 318.71 730.49 L 318.71 730.49" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(207.07 810.76) rotate(-44.56)">
@@ -1389,7 +1389,7 @@
       </g>
     </g>
     <g id="route-madrid-pamplona-2" class="board-route color-blue is-tunnel is-double" data-route-id="madrid_pamplona_2" data-city1="madrid" data-city2="pamplona" data-color="blue" data-length="3">
-      <title>马德里 – 潘普洛纳 · 蓝 · 3 节 · 隧道 · 4 分</title>
+      <title>마드리드 – 팜플로나 · 파랑 · 3칸 · 터널 · 4점</title>
       <path class="route-hitbox" d="M 202.17 842.25 L 206.43 837.96 L 210.69 833.68 L 214.95 829.41 L 219.21 825.16 L 223.47 820.94 L 227.76 816.75 L 232.06 812.60 L 236.43 808.45 L 240.87 804.16 L 245.23 799.86 L 249.51 795.62 L 253.75 791.46 L 258.00 787.43 L 262.29 783.55 L 266.64 779.88 L 271.11 776.40 L 275.66 773.15 L 280.39 770.10 L 285.30 767.23 L 290.37 764.49 L 295.57 761.87 L 300.87 759.32 L 306.25 756.83 L 311.70 754.38 L 317.21 751.94 L 322.75 749.49 L 326.46 747.84" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(220.90 823.79) rotate(-44.55)">
@@ -1410,7 +1410,7 @@
       </g>
     </g>
     <g id="route-marseille-pamplona" class="board-route color-orange" data-route-id="marseille_pamplona" data-city1="marseille" data-city2="pamplona" data-color="orange" data-length="4">
-      <title>马赛 – 潘普洛纳 · 橙 · 4 节 · 7 分</title>
+      <title>마르세유 – 팜플로나 · 주황 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 354.63 735.50 L 364.34 738.12 L 374.05 740.74 L 383.84 743.08 L 393.76 744.71 L 403.80 744.95 L 413.51 742.54 L 420.94 735.92 L 425.82 727.15 L 429.57 717.82 L 433.19 708.43 L 437.56 699.38 L 444.04 691.78 L 453.29 687.98 L 463.27 686.93 L 473.31 687.51 L 483.25 689.02 L 493.11 691.03 L 502.92 693.23 L 512.74 695.41 L 522.44 698.10 L 531.97 701.31 L 541.38 704.87 L 550.70 708.64 L 559.99 712.50 L 565.57 714.80" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(384.81 739.37) rotate(6.78)">
@@ -1432,7 +1432,7 @@
       </g>
     </g>
     <g id="route-marseille-paris" class="board-route color-white" data-route-id="marseille_paris" data-city1="marseille" data-city2="paris" data-color="white" data-length="4">
-      <title>马赛 – 巴黎 · 白 · 4 节 · 7 分</title>
+      <title>마르세유 – 파리 · 흰색 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 450.51 553.74 L 451.38 561.72 L 452.43 569.68 L 453.74 577.61 L 455.46 585.45 L 457.73 593.16 L 460.71 600.61 L 464.48 607.70 L 468.84 614.44 L 473.74 620.81 L 479.08 626.80 L 484.79 632.45 L 490.80 637.78 L 497.02 642.85 L 503.53 647.55 L 510.61 651.33 L 518.02 654.43 L 525.56 657.19 L 533.12 659.92 L 540.57 662.91 L 547.74 666.53 L 554.26 671.19 L 559.75 677.04 L 564.25 683.69 L 568.01 690.78 L 571.29 698.11 L 574.38 705.53 L 574.38 705.53" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(456.16 579.07) rotate(76.88)">
@@ -1454,7 +1454,7 @@
       </g>
     </g>
     <g id="route-marseille-rome" class="board-route color-blue is-tunnel" data-route-id="marseille_rome" data-city1="marseille" data-city2="rome" data-color="blue" data-length="4">
-      <title>马赛 – 罗马 · 蓝 · 4 节 · 隧道 · 7 分</title>
+      <title>마르세유 – 로마 · 파랑 · 4칸 · 터널 · 7점</title>
       <path class="route-hitbox" d="M 598.08 717.74 L 608.04 716.14 L 617.99 714.53 L 627.90 712.68 L 637.71 710.34 L 647.29 707.21 L 656.38 702.88 L 664.17 696.52 L 670.68 688.82 L 676.60 680.66 L 682.50 672.49 L 689.26 665.03 L 698.49 662.19 L 706.40 668.18 L 712.03 676.54 L 716.85 685.39 L 721.46 694.36 L 726.25 703.23 L 731.62 711.76 L 737.93 719.63 L 744.60 727.18 L 751.47 734.56 L 758.47 741.82 L 765.54 749.02 L 771.20 754.77" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(627.12 710.75) rotate(-13.82)">
@@ -1480,7 +1480,7 @@
       </g>
     </g>
     <g id="route-marseille-zurich" class="board-route color-black is-tunnel" data-route-id="marseille_zurich" data-city1="marseille" data-city2="zurich" data-color="black" data-length="2">
-      <title>马赛 – 苏黎世 · 黑 · 2 节 · 隧道 · 2 分</title>
+      <title>마르세유 – 취리히 · 검정 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 628.75 609.64 L 627.18 613.33 L 625.62 617.01 L 624.05 620.69 L 622.49 624.37 L 620.92 628.05 L 619.36 631.73 L 617.79 635.41 L 616.23 639.09 L 614.66 642.78 L 613.10 646.46 L 611.53 650.14 L 609.97 653.82 L 608.40 657.50 L 606.83 661.18 L 605.27 664.86 L 603.70 668.54 L 602.14 672.22 L 600.57 675.91 L 599.01 679.59 L 597.44 683.27 L 595.88 686.95 L 594.31 690.63 L 592.75 694.31 L 591.18 697.99 L 589.62 701.67 L 588.05 705.36 L 588.05 705.36" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(618.57 633.57) rotate(-66.96)">
@@ -1496,7 +1496,7 @@
       </g>
     </g>
     <g id="route-moscow-petersburg" class="board-route color-yellow" data-route-id="moscow_petersburg" data-city1="moscow" data-city2="petersburg" data-color="yellow" data-length="4">
-      <title>莫斯科 – 圣彼得堡 · 黄 · 4 节 · 7 分</title>
+      <title>모스크바 – 상트페테르부르크 · 노랑 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1448.25 119.01 L 1455.98 121.24 L 1463.71 123.49 L 1471.41 125.82 L 1479.06 128.32 L 1486.63 131.07 L 1494.06 134.16 L 1501.31 137.65 L 1508.45 141.36 L 1515.49 145.27 L 1522.38 149.43 L 1529.09 153.88 L 1535.55 158.68 L 1541.72 163.84 L 1547.52 169.43 L 1552.92 175.39 L 1557.96 181.67 L 1562.65 188.21 L 1566.95 195.01 L 1570.87 202.04 L 1574.40 209.28 L 1577.51 216.70 L 1580.09 224.32 L 1581.99 232.14 L 1583.36 240.07 L 1584.35 248.06 L 1585.13 256.07 L 1585.80 264.09 L 1586.14 268.10" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1474.39 127.94) rotate(19.07)">
@@ -1518,7 +1518,7 @@
       </g>
     </g>
     <g id="route-moscow-smolensk" class="board-route color-green" data-route-id="moscow_smolensk" data-city1="moscow" data-city2="smolensk" data-color="green" data-length="2">
-      <title>莫斯科 – 斯摩棱斯克 · 绿 · 2 节 · 2 分</title>
+      <title>모스크바 – 스몰렌스크 · 초록 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 1574.62 295.47 L 1571.57 298.07 L 1568.52 300.68 L 1565.47 303.29 L 1562.40 305.86 L 1559.29 308.40 L 1556.13 310.87 L 1552.90 313.24 L 1549.60 315.51 L 1546.19 317.63 L 1542.70 319.59 L 1539.09 321.35 L 1535.38 322.85 L 1531.57 324.11 L 1527.67 325.04 L 1523.72 325.72 L 1519.74 326.18 L 1515.73 326.41 L 1511.73 326.47 L 1507.72 326.37 L 1503.71 326.16 L 1499.72 325.84 L 1495.73 325.44 L 1491.74 324.97 L 1487.77 324.45 L 1483.80 323.90 L 1479.83 323.33 L 1475.86 322.76 L 1471.89 322.20 L 1467.91 321.66 L 1467.91 321.66" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1550.38 310.91) rotate(-31.90)">
@@ -1532,7 +1532,7 @@
       </g>
     </g>
     <g id="route-munich-venice" class="board-route color-white is-tunnel" data-route-id="munich_venice" data-city1="munich" data-city2="venice" data-color="white" data-length="2">
-      <title>慕尼黑 – 威尼斯 · 白 · 2 节 · 隧道 · 2 分</title>
+      <title>뮌헨 – 베네치아 · 흰색 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 745.54 522.76 L 746.13 526.79 L 746.71 530.82 L 747.30 534.84 L 747.90 538.87 L 748.51 542.89 L 749.12 546.91 L 749.75 550.93 L 750.40 554.95 L 751.07 558.96 L 751.75 562.97 L 752.47 566.97 L 753.22 570.97 L 753.99 574.97 L 754.81 578.95 L 755.66 582.93 L 756.54 586.90 L 757.45 590.87 L 758.38 594.83 L 759.34 598.78 L 760.31 602.73 L 761.30 606.68 L 762.31 610.62 L 763.32 614.56 L 764.33 618.50 L 765.35 622.44 L 765.85 624.41" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(749.62 548.37) rotate(80.88)">
@@ -1548,7 +1548,7 @@
       </g>
     </g>
     <g id="route-munich-vienna" class="board-route color-gray" data-route-id="munich_vienna" data-city1="munich" data-city2="vienna" data-color="gray" data-length="3">
-      <title>慕尼黑 – 维也纳 · 灰 · 3 节 · 4 分</title>
+      <title>뮌헨 – 빈 · 회색 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 755.77 518.18 L 759.43 522.95 L 763.13 527.69 L 766.93 532.35 L 770.88 536.88 L 775.05 541.21 L 779.50 545.24 L 784.30 548.87 L 789.46 551.93 L 794.92 554.46 L 800.53 556.59 L 806.28 558.36 L 812.12 559.79 L 818.02 560.90 L 823.98 561.71 L 829.97 562.22 L 835.98 562.44 L 841.99 562.37 L 847.99 562.00 L 853.96 561.33 L 859.87 560.27 L 865.67 558.69 L 871.34 556.69 L 876.88 554.36 L 882.31 551.77 L 887.64 549.00 L 892.90 546.09 L 898.12 543.11 L 903.31 540.08 L 908.51 537.06 L 911.98 535.06" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(777.51 537.73) rotate(41.20)">
@@ -1566,7 +1566,7 @@
       </g>
     </g>
     <g id="route-munich-zurich" class="board-route color-gray is-tunnel" data-route-id="munich_zurich" data-city1="munich" data-city2="zurich" data-color="gray" data-length="2">
-      <title>慕尼黑 – 苏黎世 · 灰 · 2 节 · 隧道 · 2 分</title>
+      <title>뮌헨 – 취리히 · 회색 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 729.84 513.46 L 726.86 516.19 L 723.88 518.93 L 720.90 521.66 L 717.92 524.39 L 714.94 527.12 L 711.95 529.84 L 708.95 532.56 L 705.95 535.27 L 702.94 537.97 L 699.91 540.65 L 696.88 543.32 L 693.83 545.98 L 690.77 548.62 L 687.70 551.25 L 684.61 553.86 L 681.51 556.46 L 678.40 559.05 L 675.28 561.62 L 672.16 564.19 L 669.03 566.75 L 665.89 569.30 L 662.75 571.84 L 659.60 574.39 L 656.46 576.93 L 653.31 579.47 L 650.16 582.01 L 648.59 583.28" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(709.94 531.39) rotate(-42.00)">
@@ -1582,7 +1582,7 @@
       </g>
     </g>
     <g id="route-palermo-rome" class="board-route color-gray is-ferry" data-route-id="palermo_rome" data-city1="palermo" data-city2="rome" data-color="gray" data-length="4">
-      <title>巴勒莫 – 罗马 · 灰 · 4 节 · 渡轮，需 1 张万能牌 · 7 分</title>
+      <title>팔레르모 – 로마 · 회색 · 4칸 · 여객선, 와일드 카드 1장 필요 · 7점</title>
       <path class="route-hitbox" d="M 798.39 774.21 L 805.73 777.45 L 813.06 780.73 L 820.33 784.13 L 827.48 787.77 L 834.44 791.76 L 841.12 796.21 L 847.51 801.06 L 853.78 806.07 L 859.86 811.31 L 865.66 816.85 L 871.08 822.76 L 875.96 829.13 L 880.03 836.04 L 883.07 843.46 L 885.17 851.20 L 886.45 859.12 L 886.99 867.12 L 886.85 875.14 L 886.03 883.12 L 884.55 891.01 L 882.27 898.70 L 879.00 906.02 L 875.04 913.00 L 870.63 919.70 L 865.94 926.21 L 864.74 927.82" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(820.87 785.77) rotate(27.49)">
@@ -1605,7 +1605,7 @@
       </g>
     </g>
     <g id="route-izmir-palermo" class="board-route color-gray is-ferry" data-route-id="izmir_palermo" data-city1="izmir" data-city2="palermo" data-color="gray" data-length="6">
-      <title>伊兹密尔 – 巴勒莫 · 灰 · 6 节 · 渡轮，需 2 张万能牌 · 15 分</title>
+      <title>이즈미르 – 팔레르모 · 회색 · 6칸 · 여객선, 와일드 카드 2장 필요 · 15점</title>
       <path class="route-hitbox" d="M 864.90 953.97 L 878.89 952.68 L 892.90 951.80 L 906.95 951.53 L 920.99 951.66 L 935.03 951.94 L 949.08 952.15 L 963.12 952.39 L 977.17 952.67 L 991.21 952.93 L 1005.25 953.10 L 1019.30 953.16 L 1033.34 953.15 L 1047.39 953.11 L 1061.44 953.09 L 1075.48 953.13 L 1089.53 953.20 L 1103.57 953.28 L 1117.62 953.36 L 1131.66 953.45 L 1145.71 953.58 L 1159.75 953.70 L 1173.80 953.75 L 1187.84 953.67 L 1201.89 953.45 L 1215.93 953.14 L 1229.97 952.79 L 1242.01 952.47" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(896.29 952.76) rotate(-1.97)">
@@ -1637,7 +1637,7 @@
       </g>
     </g>
     <g id="route-pamplona-paris-1" class="board-route color-gray is-double" data-route-id="pamplona_paris_1" data-city1="pamplona" data-city2="paris" data-color="gray" data-length="4">
-      <title>潘普洛纳 – 巴黎 · 灰 · 4 节 · 7 分</title>
+      <title>팜플로나 – 파리 · 회색 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 345.32 706.22 L 350.09 699.85 L 354.74 693.49 L 359.22 687.11 L 363.46 680.68 L 367.43 674.14 L 371.20 667.39 L 374.78 660.51 L 378.19 653.51 L 381.47 646.39 L 384.64 639.17 L 387.74 631.86 L 390.70 624.65 L 393.41 617.40 L 395.98 609.98 L 398.49 602.42 L 401.04 594.75 L 403.71 587.02 L 406.57 579.26 L 409.64 571.60 L 412.82 564.07 L 416.08 556.62 L 419.40 549.23 L 422.75 541.89 L 426.12 534.58 L 429.49 527.30 L 429.49 527.30" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(359.08 685.59) rotate(-56.57)">
@@ -1659,7 +1659,7 @@
       </g>
     </g>
     <g id="route-pamplona-paris-2" class="board-route color-black is-double" data-route-id="pamplona_paris_2" data-city1="pamplona" data-city2="paris" data-color="black" data-length="4">
-      <title>潘普洛纳 – 巴黎 · 黑 · 4 节 · 7 分</title>
+      <title>팜플로나 – 파리 · 검정 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 355.68 724.04 L 359.30 719.24 L 362.94 714.40 L 366.58 709.51 L 370.19 704.55 L 373.76 699.50 L 377.25 694.35 L 380.64 689.05 L 383.89 683.64 L 386.95 678.20 L 389.88 672.70 L 392.70 667.16 L 395.39 661.59 L 397.98 655.99 L 400.48 650.39 L 402.90 644.78 L 405.28 639.18 L 407.64 633.49 L 409.90 627.65 L 412.01 621.81 L 414.00 616.00 L 415.92 610.24 L 417.81 604.54 L 419.70 598.90 L 421.63 593.33 L 423.63 587.85 L 425.74 582.42 L 427.98 576.98 L 430.29 571.53 L 432.67 566.09 L 435.09 560.65 L 437.55 555.21 L 438.38 553.39" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(369.46 704.60) rotate(-54.81)">
@@ -1681,7 +1681,7 @@
       </g>
     </g>
     <g id="route-paris-zurich" class="board-route color-orange is-tunnel" data-route-id="paris_zurich" data-city1="paris" data-city2="zurich" data-color="orange" data-length="3">
-      <title>巴黎 – 苏黎世 · 橙 · 3 节 · 隧道 · 4 分</title>
+      <title>파리 – 취리히 · 주황 · 3칸 · 터널 · 4점</title>
       <path class="route-hitbox" d="M 459.59 530.00 L 463.40 534.69 L 467.21 539.38 L 471.02 544.06 L 474.85 548.73 L 478.74 553.35 L 482.70 557.91 L 486.74 562.39 L 490.91 566.76 L 495.21 571.00 L 499.68 575.06 L 504.36 578.89 L 509.17 582.53 L 514.04 586.09 L 519.01 589.54 L 524.07 592.82 L 529.27 595.89 L 534.61 598.71 L 540.11 601.21 L 545.75 603.35 L 551.54 605.06 L 557.45 606.32 L 563.44 607.02 L 569.48 607.12 L 575.50 606.74 L 581.49 605.98 L 587.44 604.96 L 593.35 603.73 L 599.24 602.36 L 605.10 600.91 L 610.95 599.43 L 616.81 597.96 L 618.76 597.48" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(480.53 553.53) rotate(48.16)">
@@ -1702,7 +1702,7 @@
       </g>
     </g>
     <g id="route-petersburg-riga" class="board-route color-blue" data-route-id="petersburg_riga" data-city1="petersburg" data-city2="riga" data-color="blue" data-length="4">
-      <title>圣彼得堡 – 里加 · 蓝 · 4 节 · 7 分</title>
+      <title>상트페테르부르크 – 리가 · 파랑 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1173.39 121.59 L 1181.39 121.88 L 1189.39 122.18 L 1197.39 122.46 L 1205.39 122.72 L 1213.39 122.94 L 1221.39 123.12 L 1229.40 123.23 L 1237.40 123.28 L 1245.41 123.27 L 1253.41 123.21 L 1261.42 123.13 L 1269.42 123.04 L 1277.42 122.96 L 1285.43 122.91 L 1293.43 122.91 L 1301.44 123.01 L 1309.44 123.16 L 1317.45 123.31 L 1325.45 123.40 L 1333.45 123.38 L 1341.46 123.20 L 1349.45 122.86 L 1357.44 122.33 L 1365.42 121.65 L 1373.38 120.87 L 1381.34 120.00 L 1389.29 119.08 L 1397.24 118.12 L 1403.20 117.39" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1202.14 122.44) rotate(1.68)">
@@ -1724,7 +1724,7 @@
       </g>
     </g>
     <g id="route-petersburg-stockholm" class="board-route color-green is-tunnel" data-route-id="petersburg_stockholm" data-city1="petersburg" data-city2="stockholm" data-color="green" data-length="8">
-      <title>圣彼得堡 – 斯德哥尔摩 · 绿 · 8 节 · 隧道 · 21 分</title>
+      <title>상트페테르부르크 – 스톡홀름 · 초록 · 8칸 · 터널 · 21점</title>
       <path class="route-hitbox" d="M 910.33 98.44 L 930.23 96.47 L 950.15 94.64 L 970.10 93.25 L 990.09 92.59 L 1010.09 92.58 L 1030.09 92.84 L 1050.09 93 L 1070.10 93 L 1090.10 93 L 1110.10 93 L 1130.10 93 L 1150.10 93 L 1170.10 93 L 1190.11 93 L 1210.11 93 L 1230.11 93 L 1250.11 93 L 1270.11 93 L 1290.12 93 L 1310.11 92.72 L 1330.09 91.83 L 1350.09 92.09 L 1369.85 95.03 L 1389.15 100.25 L 1404.38 105.17" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(941.21 95.74) rotate(-4.94)">
@@ -1770,7 +1770,7 @@
       </g>
     </g>
     <g id="route-petersburg-vilnius" class="board-route color-gray" data-route-id="petersburg_vilnius" data-city1="petersburg" data-city2="vilnius" data-color="gray" data-length="4">
-      <title>圣彼得堡 – 维尔纽斯 · 灰 · 4 节 · 7 分</title>
+      <title>상트페테르부르크 – 빌뉴스 · 회색 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1423.07 128.46 L 1418.90 135.34 L 1414.72 142.22 L 1410.50 149.06 L 1406.19 155.85 L 1401.76 162.57 L 1397.17 169.17 L 1392.37 175.63 L 1387.38 181.94 L 1382.25 188.12 L 1377.00 194.22 L 1371.70 200.27 L 1366.38 206.30 L 1361.09 212.36 L 1355.86 218.48 L 1350.62 224.58 L 1345.34 230.64 L 1340.05 236.70 L 1334.80 242.79 L 1329.60 248.93 L 1324.51 255.16 L 1319.54 261.48 L 1314.70 267.91 L 1309.97 274.41 L 1305.32 280.97 L 1300.72 287.57 L 1296.15 294.19 L 1292.73 299.16" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1408.56 151.10) rotate(-57.23)">
@@ -1792,7 +1792,7 @@
       </g>
     </g>
     <g id="route-riga-vilnius" class="board-route color-orange" data-route-id="riga_vilnius" data-city1="riga" data-city2="vilnius" data-color="orange" data-length="4">
-      <title>里加 – 维尔纽斯 · 橙 · 4 节 · 7 分</title>
+      <title>리가 – 빌뉴스 · 주황 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1153.06 137.66 L 1151.22 145.47 L 1149.46 153.29 L 1147.96 161.16 L 1146.92 169.10 L 1146.62 177.11 L 1147.34 185.08 L 1148.90 192.94 L 1151.10 200.65 L 1153.86 208.17 L 1157.18 215.47 L 1161.04 222.49 L 1165.46 229.17 L 1170.45 235.44 L 1176.23 240.98 L 1182.73 245.66 L 1189.64 249.71 L 1196.76 253.40 L 1203.95 256.95 L 1211.09 260.58 L 1218.08 264.50 L 1224.80 268.87 L 1231.35 273.50 L 1237.81 278.23 L 1244.22 283.05 L 1250.58 287.93 L 1256.91 292.85 L 1263.22 297.79 L 1269.54 302.72 L 1269.54 302.72" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1150.53 165.30) rotate(-85.38)">
@@ -1814,7 +1814,7 @@
       </g>
     </g>
     <g id="route-rome-venice" class="board-route color-red" data-route-id="rome_venice" data-city1="rome" data-city2="venice" data-color="red" data-length="2">
-      <title>罗马 – 威尼斯 · 红 · 2 节 · 2 分</title>
+      <title>로마 – 베네치아 · 빨강 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 781.86 750.04 L 781.73 748.02 L 781.60 746.01 L 781.48 744.00 L 781.35 741.98 L 781.22 739.97 L 781.09 737.95 L 780.96 735.94 L 780.82 733.93 L 780.69 731.91 L 780.55 729.90 L 780.40 727.89 L 780.26 725.88 L 780.11 723.86 L 779.95 721.85 L 779.80 719.84 L 779.63 717.83 L 779.46 715.82 L 779.29 713.81 L 779.11 711.80 L 778.92 709.79 L 778.73 707.78 L 778.53 705.77 L 778.32 703.76 L 778.10 701.76 L 777.88 699.75 L 777.65 697.75 L 777.42 695.74 L 777.18 693.74 L 776.94 691.73 L 776.69 689.73 L 776.43 687.73 L 776.17 685.73 L 775.91 683.73 L 775.65 681.73 L 775.38 679.73 L 775.11 677.73 L 774.83 675.73 L 774.56 673.73 L 774.28 671.73 L 774.00 669.73 L 773.72 667.73 L 773.44 665.74 L 773.16 663.74 L 772.87 661.74 L 772.59 659.74 L 772.31 657.74 L 772.31 657.74" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(780.13 726.90) rotate(85.66)">
@@ -1828,7 +1828,7 @@
       </g>
     </g>
     <g id="route-rostov-sevastopol" class="board-route color-orange" data-route-id="rostov_sevastopol" data-city1="rostov" data-city2="sevastopol" data-color="orange" data-length="4">
-      <title>罗斯托夫 – 塞瓦斯托波尔 · 橙 · 4 节 · 7 分</title>
+      <title>로스토프 – 세바스토폴 · 주황 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1613.87 557.99 L 1605.95 556.44 L 1598.03 554.91 L 1590.09 553.46 L 1582.13 552.17 L 1574.13 551.12 L 1566.10 550.40 L 1558.04 549.96 L 1549.99 549.40 L 1541.95 548.81 L 1533.89 548.36 L 1525.83 548.21 L 1517.77 548.58 L 1509.82 549.91 L 1502.42 553.01 L 1497.15 558.97 L 1495.11 566.74 L 1494.72 574.79 L 1494.94 582.86 L 1495.19 590.92 L 1495.00 598.98 L 1493.80 606.95 L 1491.76 614.75 L 1489.39 622.46 L 1486.78 630.10 L 1484.02 637.68 L 1481.19 645.24 L 1479.78 649.01" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1587.49 553.92) rotate(8.59)">
@@ -1850,7 +1850,7 @@
       </g>
     </g>
     <g id="route-rostov-sochi" class="board-route color-green" data-route-id="rostov_sochi" data-city1="rostov" data-city2="sochi" data-color="green" data-length="2">
-      <title>罗斯托夫 – 索契 · 绿 · 2 节 · 2 分</title>
+      <title>로스토프 – 소치 · 초록 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 1630.31 578.00 L 1630.28 580.03 L 1630.26 582.05 L 1630.23 584.08 L 1630.20 586.11 L 1630.17 588.14 L 1630.14 590.17 L 1630.11 592.19 L 1630.08 594.22 L 1630.04 596.25 L 1630.00 598.28 L 1629.96 600.30 L 1629.91 602.33 L 1629.86 604.36 L 1629.80 606.39 L 1629.74 608.41 L 1629.67 610.44 L 1629.60 612.47 L 1629.52 614.49 L 1629.44 616.52 L 1629.34 618.55 L 1629.24 620.57 L 1629.13 622.60 L 1629.02 624.62 L 1628.90 626.65 L 1628.76 628.67 L 1628.63 630.69 L 1628.49 632.72 L 1628.34 634.74 L 1628.18 636.76 L 1628.03 638.78 L 1627.86 640.81 L 1627.70 642.83 L 1627.52 644.85 L 1627.35 646.87 L 1627.17 648.89 L 1626.99 650.91 L 1626.81 652.93 L 1626.63 654.95 L 1626.44 656.97 L 1626.26 658.99 L 1626.07 661.01 L 1625.88 663.03 L 1625.69 665.05 L 1625.51 667.07 L 1625.51 667.07" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1629.76 600.30) rotate(-88.53)">
@@ -1864,7 +1864,7 @@
       </g>
     </g>
     <g id="route-sarajevo-sofia" class="board-route color-orange is-tunnel" data-route-id="sarajevo_sofia" data-city1="sarajevo" data-city2="sofia" data-color="orange" data-length="2">
-      <title>萨拉热窝 – 索非亚 · 橙 · 2 节 · 隧道 · 2 分</title>
+      <title>사라예보 – 소피아 · 주황 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 1060.00 732.92 L 1063.50 730.83 L 1066.99 728.71 L 1070.48 726.60 L 1073.99 724.51 L 1077.51 722.45 L 1081.08 720.47 L 1084.70 718.59 L 1088.39 716.84 L 1092.16 715.28 L 1096.02 713.97 L 1099.99 713.01 L 1104.03 712.50 L 1108.10 712.62 L 1112.09 713.45 L 1115.89 714.93 L 1119.45 716.91 L 1122.78 719.28 L 1125.90 721.90 L 1128.88 724.69 L 1131.72 727.61 L 1134.49 730.61 L 1137.20 733.67 L 1139.88 736.74 L 1142.56 739.82 L 1142.56 739.82" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1081.88 722.29) rotate(-25.49)">
@@ -1880,7 +1880,7 @@
       </g>
     </g>
     <g id="route-sarajevo-zagreb" class="board-route color-yellow" data-route-id="sarajevo_zagreb" data-city1="sarajevo" data-city2="zagreb" data-color="yellow" data-length="3">
-      <title>萨拉热窝 – 萨格勒布 · 黄 · 3 节 · 4 分</title>
+      <title>사라예보 – 자그레브 · 노랑 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 920.55 665.79 L 923.98 667.87 L 927.41 669.94 L 930.85 672.02 L 934.28 674.09 L 937.71 676.17 L 941.15 678.24 L 944.58 680.32 L 948.01 682.39 L 951.45 684.46 L 954.88 686.53 L 958.32 688.60 L 961.75 690.67 L 965.19 692.74 L 968.63 694.81 L 972.07 696.88 L 975.50 698.94 L 978.94 701.01 L 982.38 703.08 L 985.81 705.15 L 989.25 707.22 L 992.68 709.29 L 996.12 711.36 L 999.55 713.44 L 1002.99 715.51 L 1006.42 717.58 L 1009.85 719.66 L 1013.29 721.73 L 1016.72 723.81 L 1020.15 725.88 L 1023.59 727.96 L 1027.02 730.03 L 1030.45 732.11 L 1030.45 732.11" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(938.86 676.85) rotate(31.13)">
@@ -1898,7 +1898,7 @@
       </g>
     </g>
     <g id="route-sevastopol-sochi" class="board-route color-gray is-ferry" data-route-id="sevastopol_sochi" data-city1="sevastopol" data-city2="sochi" data-color="gray" data-length="2">
-      <title>塞瓦斯托波尔 – 索契 · 灰 · 2 节 · 渡轮，需 1 张万能牌 · 2 分</title>
+      <title>세바스토폴 – 소치 · 회색 · 2칸 · 여객선, 와일드 카드 1장 필요 · 2점</title>
       <path class="route-hitbox" d="M 1607.00 683.80 L 1603.00 683.80 L 1599.00 683.81 L 1595.00 683.83 L 1591.00 683.84 L 1587.00 683.83 L 1583.00 683.81 L 1579.00 683.77 L 1575.00 683.69 L 1571.00 683.58 L 1567.00 683.42 L 1563.00 683.22 L 1559.01 682.96 L 1555.02 682.63 L 1551.04 682.24 L 1547.07 681.77 L 1543.11 681.21 L 1539.15 680.59 L 1535.21 679.89 L 1531.29 679.13 L 1527.37 678.32 L 1523.46 677.45 L 1519.56 676.55 L 1515.68 675.61 L 1511.79 674.64 L 1507.92 673.65 L 1504.05 672.64 L 1500.18 671.62 L 1496.31 670.60 L 1492.44 669.59 L 1490.50 669.08" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1577.52 682.96) rotate(1.75)">
@@ -1913,7 +1913,7 @@
       </g>
     </g>
     <g id="route-smolensk-vilnius" class="board-route color-purple" data-route-id="smolensk_vilnius" data-city1="smolensk" data-city2="vilnius" data-color="purple" data-length="3">
-      <title>斯摩棱斯克 – 维尔纽斯 · 紫 · 3 节 · 4 分</title>
+      <title>스몰렌스크 – 빌뉴스 · 보라 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1434.01 319.30 L 1430.01 319.14 L 1426.01 318.97 L 1422.01 318.81 L 1418.01 318.65 L 1414.01 318.48 L 1410.01 318.32 L 1406.01 318.15 L 1402.01 317.99 L 1398.01 317.82 L 1394.00 317.66 L 1390.00 317.49 L 1386.00 317.33 L 1382.00 317.17 L 1378.00 317.00 L 1374.00 316.84 L 1370.00 316.67 L 1366.00 316.51 L 1362.00 316.34 L 1358.00 316.18 L 1353.99 316.02 L 1349.99 315.85 L 1345.99 315.69 L 1341.99 315.52 L 1337.99 315.36 L 1333.99 315.19 L 1329.99 315.03 L 1325.99 314.87 L 1321.99 314.70 L 1317.99 314.54 L 1313.98 314.37 L 1309.98 314.21 L 1305.98 314.04 L 1303.98 313.96" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1412.34 318.41) rotate(2.35)">
@@ -1931,7 +1931,7 @@
       </g>
     </g>
     <g id="route-venice-zagreb" class="board-route color-purple" data-route-id="venice_zagreb" data-city1="venice" data-city2="zagreb" data-color="purple" data-length="2">
-      <title>威尼斯 – 萨格勒布 · 紫 · 2 节 · 2 分</title>
+      <title>베네치아 – 자그레브 · 보라 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 786.23 635.88 L 790.03 634.53 L 793.81 633.16 L 797.60 631.80 L 801.40 630.46 L 805.21 629.18 L 809.05 627.96 L 812.92 626.83 L 816.82 625.84 L 820.75 625.00 L 824.72 624.34 L 828.73 623.91 L 832.75 623.73 L 836.77 623.87 L 840.77 624.32 L 844.71 625.10 L 848.60 626.15 L 852.41 627.43 L 856.15 628.92 L 859.83 630.57 L 863.44 632.35 L 867.00 634.23 L 870.50 636.20 L 873.98 638.24 L 877.43 640.31 L 880.86 642.42 L 884.28 644.53 L 887.71 646.65 L 891.15 648.74 L 891.15 648.74" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(813.45 629.63) rotate(-12.42)">
@@ -1945,7 +1945,7 @@
       </g>
     </g>
     <g id="route-venice-zurich" class="board-route color-blue is-tunnel" data-route-id="venice_zurich" data-city1="venice" data-city2="zurich" data-color="blue" data-length="2">
-      <title>威尼斯 – 苏黎世 · 蓝 · 2 节 · 隧道 · 2 分</title>
+      <title>베네치아 – 취리히 · 파랑 · 2칸 · 터널 · 2점</title>
       <path class="route-hitbox" d="M 651.02 600.70 L 654.72 602.32 L 658.41 603.95 L 662.10 605.58 L 665.79 607.20 L 669.48 608.82 L 673.18 610.43 L 676.88 612.02 L 680.59 613.60 L 684.31 615.16 L 688.04 616.69 L 691.78 618.20 L 695.54 619.67 L 699.31 621.10 L 703.10 622.49 L 706.90 623.83 L 710.72 625.11 L 714.56 626.34 L 718.42 627.52 L 722.29 628.65 L 726.17 629.74 L 730.06 630.79 L 733.96 631.82 L 737.87 632.82 L 741.78 633.80 L 745.70 634.77 L 749.61 635.73 L 753.53 636.69 L 753.53 636.69" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(676.09 611.31) rotate(22.87)">
@@ -1961,7 +1961,7 @@
       </g>
     </g>
     <g id="route-vienna-warsaw" class="board-route color-purple" data-route-id="vienna_warsaw" data-city1="vienna" data-city2="warsaw" data-color="purple" data-length="4">
-      <title>维也纳 – 华沙 · 紫 · 4 节 · 7 分</title>
+      <title>빈 – 바르샤바 · 보라 · 4칸 · 7점</title>
       <path class="route-hitbox" d="M 1093.17 364.38 L 1089.86 371.71 L 1086.53 379.02 L 1083.10 386.28 L 1079.51 393.47 L 1075.67 400.53 L 1071.53 407.41 L 1067.08 414.10 L 1062.43 420.66 L 1057.59 427.07 L 1052.57 433.34 L 1047.37 439.46 L 1041.99 445.43 L 1036.44 451.24 L 1030.72 456.88 L 1024.78 462.29 L 1018.60 467.43 L 1012.25 472.35 L 1005.76 477.08 L 999.17 481.68 L 992.53 486.21 L 985.89 490.72 L 979.21 495.20 L 972.46 499.55 L 965.64 503.81 L 958.78 507.99 L 951.89 512.12 L 944.99 516.24 L 941.55 518.30" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1080.56 388.91) rotate(-62.57)">
@@ -1983,7 +1983,7 @@
       </g>
     </g>
     <g id="route-vilnius-warsaw" class="board-route color-yellow" data-route-id="vilnius_warsaw" data-city1="vilnius" data-city2="warsaw" data-color="yellow" data-length="3">
-      <title>维尔纽斯 – 华沙 · 黄 · 3 节 · 4 分</title>
+      <title>빌뉴스 – 바르샤바 · 노랑 · 3칸 · 4점</title>
       <path class="route-hitbox" d="M 1117.08 345.72 L 1122.97 344.56 L 1128.86 343.40 L 1134.75 342.25 L 1140.64 341.09 L 1146.54 339.93 L 1152.43 338.77 L 1158.32 337.61 L 1164.21 336.45 L 1170.10 335.30 L 1175.99 334.14 L 1181.88 332.98 L 1187.77 331.82 L 1193.66 330.66 L 1199.55 329.51 L 1205.45 328.35 L 1211.34 327.19 L 1217.23 326.03 L 1223.12 324.87 L 1229.01 323.71 L 1234.90 322.56 L 1240.79 321.40 L 1246.68 320.24 L 1252.57 319.08 L 1258.46 317.92 L 1264.36 316.77 L 1266.32 316.38" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(1141.95 340.83) rotate(-11.12)">
@@ -2001,7 +2001,7 @@
       </g>
     </g>
     <g id="route-vienna-zagreb" class="board-route color-red" data-route-id="vienna_zagreb" data-city1="vienna" data-city2="zagreb" data-color="red" data-length="2">
-      <title>维也纳 – 萨格勒布 · 红 · 2 节 · 2 分</title>
+      <title>빈 – 자그레브 · 빨강 · 2칸 · 2점</title>
       <path class="route-hitbox" d="M 922.75 543.56 L 921.70 547.50 L 920.64 551.45 L 919.59 555.39 L 918.57 559.34 L 917.56 563.30 L 916.60 567.27 L 915.67 571.24 L 914.80 575.23 L 913.98 579.23 L 913.22 583.24 L 912.53 587.26 L 911.91 591.29 L 911.35 595.34 L 910.84 599.39 L 910.38 603.44 L 909.96 607.50 L 909.58 611.57 L 909.23 615.63 L 908.90 619.70 L 908.58 623.77 L 908.28 627.84 L 907.98 631.92 L 907.69 635.99 L 907.39 640.06 L 907.39 640.06" stroke="transparent" stroke-width="26" fill="none" stroke-linecap="round" />
       <g class="route-slots" filter="url(#slot-shadow)">
         <g class="route-slot" transform="translate(917.22 567.40) rotate(-77.10)">
@@ -2017,474 +2017,474 @@
   </g>
   <g id="cities" class="cities-layer">
     <g id="city-amsterdam" class="city-node" data-city-id="amsterdam" transform="translate(518 346.50)">
-      <title>阿姆斯特丹 Amsterdam</title>
+      <title>암스테르담 Amsterdam</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-amsterdam" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-61.50" y="-15.40">阿姆斯特丹</text>
+      <text class="city-label" x="-61.50" y="-15.40">암스테르담</text>
     </g>
     <g id="city-ankara" class="city-node" data-city-id="ankara" transform="translate(1462 915)">
-      <title>安卡拉 Ankara</title>
+      <title>앙카라 Ankara</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-ankara" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-62.70" y="4.50">安卡拉</text>
+      <text class="city-label" x="-62.70" y="4.50">앙카라</text>
     </g>
     <g id="city-athens" class="city-node" data-city-id="athens" transform="translate(1125 914)">
-      <title>雅典 Athens</title>
+      <title>아테네 Athens</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-athens" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="44.30" y="-13.90">雅典</text>
+      <text class="city-label" x="44.30" y="-13.90">아테네</text>
     </g>
     <g id="city-barcelona" class="city-node" data-city-id="barcelona" transform="translate(348 860)">
-      <title>巴塞罗那 Barcelona</title>
+      <title>바르셀로나 Barcelona</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-barcelona" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="43.90" y="28.30">巴塞罗那</text>
+      <text class="city-label" x="43.90" y="28.30">바르셀로나</text>
     </g>
     <g id="city-berlin" class="city-node" data-city-id="berlin" transform="translate(834 360)">
-      <title>柏林 Berlin</title>
+      <title>베를린 Berlin</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-berlin" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-36.30" y="-31.70">柏林</text>
+      <text class="city-label" x="-36.30" y="-31.70">베를린</text>
     </g>
     <g id="city-brest" class="city-node" data-city-id="brest" transform="translate(220 518)">
-      <title>布雷斯特 Brest</title>
+      <title>브레스트 Brest</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-brest" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-24" y="-12.50">布雷斯特</text>
+      <text class="city-label" x="-24" y="-12.50">브레스트</text>
     </g>
     <g id="city-brindisi" class="city-node" data-city-id="brindisi" transform="translate(891.20 805.70)">
-      <title>布林迪西 Brindisi</title>
+      <title>브린디시 Brindisi</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-brindisi" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="48.60" y="-8.60">布林迪西</text>
+      <text class="city-label" x="48.60" y="-8.60">브린디시</text>
     </g>
     <g id="city-brussels" class="city-node" data-city-id="brussels" transform="translate(475.80 398)">
-      <title>布鲁塞尔 Brussels</title>
+      <title>브뤼셀 Brussels</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-brussels" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-41.30" y="-17.70">布鲁塞尔</text>
+      <text class="city-label" x="-41.30" y="-17.70">브뤼셀</text>
     </g>
     <g id="city-bucharest" class="city-node" data-city-id="bucharest" transform="translate(1253 662)">
-      <title>布加勒斯特 Bucharest</title>
+      <title>부쿠레슈티 Bucharest</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-bucharest" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="65.90" y="13.10">布加勒斯特</text>
+      <text class="city-label" x="65.90" y="13.10">부쿠레슈티</text>
     </g>
     <g id="city-budapest" class="city-node" data-city-id="budapest" transform="translate(1006.40 562)">
-      <title>布达佩斯 Budapest</title>
+      <title>부다페스트 Budapest</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-budapest" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="75.90" y="-9.70">布达佩斯</text>
+      <text class="city-label" x="75.90" y="-9.70">부다페스트</text>
     </g>
     <g id="city-cadiz" class="city-node" data-city-id="cadiz" transform="translate(179 954)">
-      <title>加的斯 Cadiz</title>
+      <title>카디스 Cadiz</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-cadiz" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-12" y="-15.50">加的斯</text>
+      <text class="city-label" x="-12" y="-15.50">카디스</text>
     </g>
     <g id="city-copenhagen" class="city-node" data-city-id="copenhagen" transform="translate(751 196.30)">
-      <title>哥本哈根 Copenhagen</title>
+      <title>코펜하겐 Copenhagen</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-copenhagen" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-68.20" y="-19.20">哥本哈根</text>
+      <text class="city-label" x="-68.20" y="-19.20">코펜하겐</text>
     </g>
     <g id="city-dieppe" class="city-node" data-city-id="dieppe" transform="translate(341.40 488)">
-      <title>迪耶普 Dieppe</title>
+      <title>디에프 Dieppe</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-dieppe" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-6" y="25.50">迪耶普</text>
+      <text class="city-label" x="-6" y="25.50">디에프</text>
     </g>
     <g id="city-edinburgh" class="city-node" data-city-id="edinburgh" transform="translate(221.40 113.60)">
-      <title>爱丁堡 Edinburgh</title>
+      <title>에든버러 Edinburgh</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-edinburgh" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-2.60" y="-15.90">爱丁堡</text>
+      <text class="city-label" x="-2.60" y="-15.90">에든버러</text>
     </g>
     <g id="city-erzurum" class="city-node" data-city-id="erzurum" transform="translate(1592 882)">
-      <title>埃尔祖鲁姆 Erzurum</title>
+      <title>에르주룸 Erzurum</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-erzurum" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="18" y="39.50">埃尔祖鲁姆</text>
+      <text class="city-label" x="18" y="39.50">에르주룸</text>
     </g>
     <g id="city-essen" class="city-node" data-city-id="essen" transform="translate(672.60 341)">
-      <title>埃森 Essen</title>
+      <title>에센 Essen</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-essen" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-33" y="7.50">埃森</text>
+      <text class="city-label" x="-33" y="7.50">에센</text>
     </g>
     <g id="city-frankfurt" class="city-node" data-city-id="frankfurt" transform="translate(647.70 440.70)">
-      <title>法兰克福 Frankfurt</title>
+      <title>프랑크푸르트 Frankfurt</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-frankfurt" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="72.70" y="30.50">法兰克福</text>
+      <text class="city-label" x="72.70" y="30.50">프랑크푸르트</text>
     </g>
     <g id="city-gdansk" class="city-node" data-city-id="gdansk" transform="translate(1020 249)">
-      <title>格但斯克 Gdansk</title>
+      <title>그단스크 Gdansk</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-gdansk" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-31.10" y="27.30">格但斯克</text>
+      <text class="city-label" x="-31.10" y="27.30">그단스크</text>
     </g>
     <g id="city-istanbul" class="city-node" data-city-id="istanbul" transform="translate(1335 836.90)">
-      <title>伊斯坦布尔 Istanbul</title>
+      <title>이스탄불 Istanbul</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-istanbul" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="93.90" y="2.40">伊斯坦布尔</text>
+      <text class="city-label" x="93.90" y="2.40">이스탄불</text>
     </g>
     <g id="city-izmir" class="city-node" data-city-id="izmir" transform="translate(1265 951.90)">
-      <title>伊兹密尔 Izmir</title>
+      <title>이즈미르 Izmir</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-izmir" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="60.10" y="-11.40">伊兹密尔</text>
+      <text class="city-label" x="60.10" y="-11.40">이즈미르</text>
     </g>
     <g id="city-kharkiv" class="city-node" data-city-id="kharkiv" transform="translate(1567 501)">
-      <title>哈尔科夫 Kharkiv</title>
+      <title>하르키우 Kharkiv</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-kharkiv" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-44.50" y="-15.90">哈尔科夫</text>
+      <text class="city-label" x="-44.50" y="-15.90">하르키우</text>
     </g>
     <g id="city-kyiv" class="city-node" data-city-id="kyiv" transform="translate(1347.60 426)">
-      <title>基辅 Kyiv</title>
+      <title>키이우 Kyiv</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-kyiv" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="35.70" y="-15.70">基辅</text>
+      <text class="city-label" x="35.70" y="-15.70">키이우</text>
     </g>
     <g id="city-lisbon" class="city-node" data-city-id="lisbon" transform="translate(73 882)">
-      <title>里斯本 Lisbon</title>
+      <title>리스본 Lisbon</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-lisbon" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="49.60" y="5.30">里斯本</text>
+      <text class="city-label" x="49.60" y="5.30">리스본</text>
     </g>
     <g id="city-london" class="city-node" data-city-id="london" transform="translate(332.70 349)">
-      <title>伦敦 London</title>
+      <title>런던 London</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-london" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-53.50" y="-1">伦敦</text>
+      <text class="city-label" x="-53.50" y="-1">런던</text>
     </g>
     <g id="city-madrid" class="city-node" data-city-id="madrid" transform="translate(182 849)">
-      <title>马德里 Madrid</title>
+      <title>마드리드 Madrid</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-madrid" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-47.80" y="12.10">马德里</text>
+      <text class="city-label" x="-47.80" y="12.10">마드리드</text>
     </g>
     <g id="city-marseille" class="city-node" data-city-id="marseille" transform="translate(581.40 721)">
-      <title>马赛 Marseille</title>
+      <title>마르세유 Marseille</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-marseille" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="41.10" y="30.10">马赛</text>
+      <text class="city-label" x="41.10" y="30.10">마르세유</text>
     </g>
     <g id="city-moscow" class="city-node" data-city-id="moscow" transform="translate(1588 285)">
-      <title>莫斯科 Moscow</title>
+      <title>모스크바 Moscow</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-moscow" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-54.50" y="-4.70">莫斯科</text>
+      <text class="city-label" x="-54.50" y="-4.70">모스크바</text>
     </g>
     <g id="city-munich" class="city-node" data-city-id="munich" transform="translate(742.40 502)">
-      <title>慕尼黑 Munich</title>
+      <title>뮌헨 Munich</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-munich" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="58.40" y="0.30">慕尼黑</text>
+      <text class="city-label" x="58.40" y="0.30">뮌헨</text>
     </g>
     <g id="city-palermo" class="city-node" data-city-id="palermo" transform="translate(844 956)">
-      <title>巴勒莫 Palermo</title>
+      <title>팔레르모 Palermo</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-palermo" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-58.50" y="3.10">巴勒莫</text>
+      <text class="city-label" x="-58.50" y="3.10">팔레르모</text>
     </g>
     <g id="city-pamplona" class="city-node" data-city-id="pamplona" transform="translate(338 732)">
-      <title>潘普洛纳 Pamplona</title>
+      <title>팜플로나 Pamplona</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-pamplona" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-65.60" y="-16.30">潘普洛纳</text>
+      <text class="city-label" x="-65.60" y="-16.30">팜플로나</text>
     </g>
     <g id="city-paris" class="city-node" data-city-id="paris" transform="translate(446 514)">
-      <title>巴黎 Paris</title>
+      <title>파리 Paris</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-paris" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-35.40" y="-29.90">巴黎</text>
+      <text class="city-label" x="-35.40" y="-29.90">파리</text>
     </g>
     <g id="city-petersburg" class="city-node" data-city-id="petersburg" transform="translate(1432 114)">
-      <title>圣彼得堡 St Petersburg</title>
+      <title>상트페테르부르크 St Petersburg</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-petersburg" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="57.90" y="-11.70">圣彼得堡</text>
+      <text class="city-label" x="57.90" y="-11.70">상트페테르부르크</text>
     </g>
     <g id="city-riga" class="city-node" data-city-id="riga" transform="translate(1156.40 121)">
-      <title>里加 Riga</title>
+      <title>리가 Riga</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-riga" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="38.20" y="29.30">里加</text>
+      <text class="city-label" x="38.20" y="29.30">리가</text>
     </g>
     <g id="city-rome" class="city-node" data-city-id="rome" transform="translate(783 767)">
-      <title>罗马 Rome</title>
+      <title>로마 Rome</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-rome" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-38.40" y="20">罗马</text>
+      <text class="city-label" x="-38.40" y="20">로마</text>
     </g>
     <g id="city-rostov" class="city-node" data-city-id="rostov" transform="translate(1630.60 561)">
-      <title>罗斯托夫 Rostov</title>
+      <title>로스토프 Rostov</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-rostov" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-48.20" y="23.90">罗斯托夫</text>
+      <text class="city-label" x="-48.20" y="23.90">로스토프</text>
     </g>
     <g id="city-sarajevo" class="city-node" data-city-id="sarajevo" transform="translate(1045 740.90)">
-      <title>萨拉热窝 Sarajevo</title>
+      <title>사라예보 Sarajevo</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-sarajevo" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-42" y="11.50">萨拉热窝</text>
+      <text class="city-label" x="-42" y="11.50">사라예보</text>
     </g>
     <g id="city-sevastopol" class="city-node" data-city-id="sevastopol" transform="translate(1474 665)">
-      <title>塞瓦斯托波尔 Sevastopol</title>
+      <title>세바스토폴 Sevastopol</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-sevastopol" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-62.20" y="23.70">塞瓦斯托波尔</text>
+      <text class="city-label" x="-62.20" y="23.70">세바스토폴</text>
     </g>
     <g id="city-smolensk" class="city-node" data-city-id="smolensk" transform="translate(1451 320)">
-      <title>斯摩棱斯克 Smolensk</title>
+      <title>스몰렌스크 Smolensk</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-smolensk" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-3" y="-12.50">斯摩棱斯克</text>
+      <text class="city-label" x="-3" y="-12.50">스몰렌스크</text>
     </g>
     <g id="city-sochi" class="city-node" data-city-id="sochi" transform="translate(1624 684)">
-      <title>索契 Sochi</title>
+      <title>소치 Sochi</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-sochi" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-44.60" y="28.90">索契</text>
+      <text class="city-label" x="-44.60" y="28.90">소치</text>
     </g>
     <g id="city-sofia" class="city-node" data-city-id="sofia" transform="translate(1154.40 752)">
-      <title>索非亚 Sofia</title>
+      <title>소피아 Sofia</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-sofia" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="7.70" y="40.40">索非亚</text>
+      <text class="city-label" x="7.70" y="40.40">소피아</text>
     </g>
     <g id="city-stockholm" class="city-node" data-city-id="stockholm" transform="translate(893.40 100)">
-      <title>斯德哥尔摩 Stockholm</title>
+      <title>스톡홀름 Stockholm</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-stockholm" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="46" y="28.50">斯德哥尔摩</text>
+      <text class="city-label" x="46" y="28.50">스톡홀름</text>
     </g>
     <g id="city-venice" class="city-node" data-city-id="venice" transform="translate(770 640.90)">
-      <title>威尼斯 Venice</title>
+      <title>베네치아 Venice</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-venice" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="52.30" y="19.20">威尼斯</text>
+      <text class="city-label" x="52.30" y="19.20">베네치아</text>
     </g>
     <g id="city-vienna" class="city-node" data-city-id="vienna" transform="translate(927 527.10)">
-      <title>维也纳 Vienna</title>
+      <title>빈 Vienna</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-vienna" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-45" y="-0.50">维也纳</text>
+      <text class="city-label" x="-45" y="-0.50">빈</text>
     </g>
     <g id="city-vilnius" class="city-node" data-city-id="vilnius" transform="translate(1283 313.10)">
-      <title>维尔纽斯 Vilnius</title>
+      <title>빌뉴스 Vilnius</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-vilnius" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-18" y="32.50">维尔纽斯</text>
+      <text class="city-label" x="-18" y="32.50">빌뉴스</text>
     </g>
     <g id="city-warsaw" class="city-node" data-city-id="warsaw" transform="translate(1100.40 349)">
-      <title>华沙 Warsaw</title>
+      <title>바르샤바 Warsaw</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-warsaw" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="76.90" y="13">华沙</text>
+      <text class="city-label" x="76.90" y="13">바르샤바</text>
     </g>
     <g id="city-zagreb" class="city-node" data-city-id="zagreb" transform="translate(906 657)">
-      <title>萨格勒布 Zagreb</title>
+      <title>자그레브 Zagreb</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-zagreb" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-18" y="26.50">萨格勒布</text>
+      <text class="city-label" x="-18" y="26.50">자그레브</text>
     </g>
     <g id="city-zurich" class="city-node" data-city-id="zurich" transform="translate(635.40 594)">
-      <title>苏黎世 Zurich</title>
+      <title>취리히 Zurich</title>
       <circle class="city-interaction-hitbox" r="18" fill="transparent" />
       <g class="city-pin" filter="url(#pin-shadow)">
         <circle class="city-pin-outer" r="10" fill="#FFFFFF" stroke="#1E2328" stroke-width="2" />
         <circle class="city-pin-inner" r="4.2" fill="#1E2328" />
       </g>
       <g id="station-zurich" class="city-station-slot" style="display: none;"><use href="#station-mark" x="-14" y="-26" width="28" height="28" /></g>
-      <text class="city-label" x="-34.10" y="-15.70">苏黎世</text>
+      <text class="city-label" x="-34.10" y="-15.70">취리히</text>
     </g>
   </g>
 </svg>
