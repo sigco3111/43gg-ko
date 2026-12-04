@@ -1,6 +1,6 @@
 {
-  "name": "43gg 大游戏",
-  "description": "43gg 大游戏：免安装、点开即玩的网页精品大游戏合集，桌面和手机都能玩，进度自动保存在本地。",
+  "name": "43gg 대형 게임",
+  "description": "43gg 대형 게임: 설치 없이 바로 즐기는 웹 명작 게임 모음. 데스크톱과 모바일 모두 지원하며 진행 상황은 브라우저에 자동 저장됩니다.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

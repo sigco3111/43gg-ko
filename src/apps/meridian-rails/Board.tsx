@@ -138,7 +138,7 @@ export function Board({
       if (route) {
         group.setAttribute(
           'aria-label',
-          `${routeTitle(route)}，${ROUTE_COLOR_NAME[route.color]}，${route.length} 格，${route.points} 分，${routeTypeLabel(route)}${claimed ? '，已被占领' : ''}`,
+          `${routeTitle(route)}，${ROUTE_COLOR_NAME[route.color]}，${route.length} 칸,${route.points} 점,${routeTypeLabel(route)}${claimed ? ', 이미 점령됨' : ''}`,
         );
       }
     }
@@ -157,7 +157,7 @@ export function Board({
       group.setAttribute('role', 'button');
       group.setAttribute(
         'aria-label',
-        `${city?.nameZh ?? id}${city?.name ? ` (${city.name})` : ''}${color ? '，已有车站' : stationMode && selectableCityIds.has(id) ? '，可以建造车站' : ''}`,
+        `${city?.nameZh ?? id}${city?.name ? ` (${city.name})` : ''}${color ? ', 이미 역 있음' : stationMode && selectableCityIds.has(id) ? ', 역을 지을 수 있음' : ''}`,
       );
     }
 
@@ -183,7 +183,7 @@ export function Board({
 
   return (
     <div className="relative h-full w-full">
-      <div ref={hostRef} className="board-host h-full w-full" aria-label="欧陆线路版图" />
+      <div ref={hostRef} className="board-host h-full w-full" aria-label="유럽 노선 지도" />
     </div>
   );
 }

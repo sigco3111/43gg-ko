@@ -761,9 +761,9 @@ export class XuanjiIsometricRenderer {
       ctx.strokeRect(center.x - 19, center.y - 16, 38, 14);
 
       ctx.fillStyle = '#FDE68A';
-      ctx.font = '700 10px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
+      ctx.font = '700 10px "Plus Jakarta Sans", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('▲涌穴', center.x, center.y - 6);
+      ctx.fillText('▲솟는 구멍', center.x, center.y - 6);
     }
 
     // Reachable Movement Overlay (Jade Diamond)
@@ -1038,9 +1038,9 @@ export class XuanjiIsometricRenderer {
     // Waterlogged / Disabled indicator
     if (unit.waterlogged || unit.shocked) {
       ctx.fillStyle = '#38BDF8';
-      ctx.font = '700 10px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
+      ctx.font = '700 10px "Plus Jakarta Sans", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('熄火', ux, uy + 13);
+      ctx.fillText('시동 꺼짐', ux, uy + 13);
     }
 
     // Segmented HP Bar above construct
@@ -1155,7 +1155,7 @@ export class XuanjiIsometricRenderer {
               ? '#67E8F9'
               : '#FDE68A';
 
-      ctx.font = '700 11px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
+      ctx.font = '700 11px "Plus Jakarta Sans", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
       const textW = ctx.measureText(eff.badgeText).width + 12;
       const bx = pt.x - textW * 0.5;
       const by = pt.y - 34;
@@ -1248,7 +1248,7 @@ export class XuanjiIsometricRenderer {
       const alpha = Math.max(0, 1 - b.life / b.maxLife);
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = '700 13px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
+      ctx.font = '700 13px "Plus Jakarta Sans", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#09090B';
       ctx.fillText(b.text, b.x + 1, b.y + 1);

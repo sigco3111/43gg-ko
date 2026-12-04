@@ -4,7 +4,7 @@
   <title id="board-title">经纬铁道 · 欧陆线路图</title>
   <defs>
     <style><![CDATA[
-      .mer-board-map { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
+      .mer-board-map { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
       .grat-label { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; fill: #9DB0B8; text-anchor: middle; }
       .grat-left { text-anchor: end; }
       .route-slot-rect { stroke-width: 1.1; }

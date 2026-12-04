@@ -63,17 +63,17 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
               id="ef-handbook-title"
               className="text-base font-bold text-[#FAF5EE]"
             >
-              锻造手册 · 玩法与符钉图鉴
+              단련 설명서 · 플레이 방법과 못 도감
             </h2>
             <p className="text-xs text-[#C7B8AC] mt-0.5">
-              物理弹射攒连击，半空鼓风控球，落底齐射破敌
+              물리 튕기기로 콤보를 쌓고, 공중에서 송풍으로 공을 조종하며, 바닥에 떨어지면 일제 사격으로 적을 쓰러뜨립니다
             </p>
           </div>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label="关闭锻造手册"
+            aria-label="단련 설명서 닫기"
             className="w-8 h-8 flex items-center justify-center rounded-md bg-[#28201C] hover:bg-[#3A2E28] border border-[#4D3D34] focus:outline-none focus-visible:border-[#F59E0B] text-[#E6DAD0] cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -84,21 +84,21 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
           {/* Controls */}
           <section>
             <h3 className="text-xs font-bold text-[#F59E0B] mb-2">
-              核心操作（桌面键鼠 + 手机触屏）
+              핵심 조작 (데스크톱 키보드·마우스 + 모바일 터치)
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#E6DAD0]">
               <div className="p-3 rounded-lg bg-[#221B18] border border-[#382C26]">
-                <div className="font-semibold text-[#FAF5EE]">瞄准与发射</div>
+                <div className="font-semibold text-[#FAF5EE]">조준과 발사</div>
                 <p className="mt-1 text-[#C7B8AC] leading-relaxed">
-                  桌面移动鼠标查看抛物线与首次反弹预测，左键发射；触屏在炉膛内拖动瞄准，松手或点底部「发射」出球。点击上方敌军可切换锁定目标。
+                  데스크톱은 마우스를 움직여 포물선과 첫 반사 예측을 보고 좌클릭으로 발사합니다. 터치는 화로 안에서 드래그로 조준하고 손을 떼거나 아래 「발사」를 눌러 공을 내보냅니다. 위쪽 적군을 누르면 고정 대상이 바뀝니다.
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-[#221B18] border border-[#382C26]">
                 <div className="font-semibold text-[#2DD4BF]">
-                  鼓风磁冲（半空控球）
+                  송풍 자기 충격 (공중 공 컨트롤)
                 </div>
                 <p className="mt-1 text-[#C7B8AC] leading-relaxed">
-                  铁球飞行中按 <kbd className="px-1 py-0.5 rounded bg-[#14100E] border border-[#4D3D34] font-mono">Space</kbd> / 右键或点击底部「鼓风磁冲」，立即引爆气浪将铁球托举回高价值符钉区并震响周遭符钉。
+                  쇠공이 날아가는 동안 <kbd className="px-1 py-0.5 rounded bg-[#14100E] border border-[#4D3D34] font-mono">Space</kbd> / 우클릭 또는 아래 「송풍 자기 충격」을 누르면 즉시 기류를 터뜨려 쇠공을 고가치 못 구역으로 띄우고 주변 못을 울립니다.
                 </p>
               </div>
             </div>
@@ -107,7 +107,7 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
           {/* Peg legend */}
           <section>
             <h3 className="text-xs font-bold text-[#F59E0B] mb-2">
-              七类炉壁符钉与承火金盂
+              일곱 종류의 화로 벽 못과 불꽃 금동이
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {PEG_ORDER.map((kind) => {
@@ -136,14 +136,14 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
               })}
             </div>
             <p className="mt-2 text-xs text-[#D6C7B9]">
-              炉底游走的「承火金盂」接住落球时，本发齐射伤害额外 +35% 并铸造 +6 炉心护盾。
+              화로 바닥을 오가는 「불꽃 금동이」가 떨어지는 공을 받으면 이번 발 일제 사격 피해가 추가로 +35%, 화로 중심 보호막이 +6 생깁니다.
             </p>
           </section>
 
           {/* Orbs */}
           <section>
             <h3 className="text-xs font-bold text-[#F59E0B] mb-2">
-              八种可锻造弹丸
+              단련할 수 있는 여덟 가지 탄환
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {ORB_LIST.map((orb) => (
@@ -180,14 +180,14 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
             }}
             className="px-3 py-1.5 rounded-md bg-[#28201C] hover:bg-[#382C26] border border-[#4D3D34] focus:outline-none focus-visible:border-[#F59E0B] text-xs font-medium text-[#FAF5EE] cursor-pointer"
           >
-            重温实战指引
+            실전 가이드 다시 보기
           </button>
           <button
             type="button"
             onClick={onClose}
             className="px-4 py-1.5 rounded-md bg-[#E85D26] hover:bg-[#C2410C] text-xs font-semibold text-white cursor-pointer"
           >
-            回到熔炉
+            용광로로 돌아가기
           </button>
         </div>
       </div>

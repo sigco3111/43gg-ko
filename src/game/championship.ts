@@ -22,7 +22,7 @@ const AI_RALLY_CREWS: AiCrewProfile[] = [
   {
     driverId: 'ai_rov',
     driverCode: 'ROV',
-    driverName: 'K. 罗万佩拉 (Rovanperä)',
+    driverName: 'K. 로반페라 (Rovanperä)',
     nationality: 'FIN',
     carName: 'GR Yaris Rally1',
     paceRatio: 0.965,
@@ -31,7 +31,7 @@ const AI_RALLY_CREWS: AiCrewProfile[] = [
   {
     driverId: 'ai_neu',
     driverCode: 'NEU',
-    driverName: 'T. 诺伊维尔 (Neuville)',
+    driverName: 'T. 뇌빌 (Neuville)',
     nationality: 'BEL',
     carName: 'i20 N Rally1',
     paceRatio: 0.975,
@@ -40,7 +40,7 @@ const AI_RALLY_CREWS: AiCrewProfile[] = [
   {
     driverId: 'ai_ogi',
     driverCode: 'OGI',
-    driverName: 'S. 奥吉尔 (Ogier)',
+    driverName: 'S. 오지에 (Ogier)',
     nationality: 'FRA',
     carName: 'GR Yaris Rally1',
     paceRatio: 0.982,
@@ -49,7 +49,7 @@ const AI_RALLY_CREWS: AiCrewProfile[] = [
   {
     driverId: 'ai_tan',
     driverCode: 'TAN',
-    driverName: 'O. 塔纳克 (Tänak)',
+    driverName: 'O. 타낙 (Tänak)',
     nationality: 'EST',
     carName: 'i20 N Rally1',
     paceRatio: 0.992,
@@ -58,7 +58,7 @@ const AI_RALLY_CREWS: AiCrewProfile[] = [
   {
     driverId: 'ai_eva',
     driverCode: 'EVA',
-    driverName: 'E. 埃文斯 (Evans)',
+    driverName: 'E. 에번스 (Evans)',
     nationality: 'GBR',
     carName: 'GR Yaris Rally1',
     paceRatio: 1.008,
@@ -67,7 +67,7 @@ const AI_RALLY_CREWS: AiCrewProfile[] = [
   {
     driverId: 'ai_kat',
     driverCode: 'KAT',
-    driverName: '胜田贵元 (Katsuta)',
+    driverName: '카츠타 다카모토 (Katsuta)',
     nationality: 'JPN',
     carName: 'GR Yaris Rally1',
     paceRatio: 1.028,
@@ -76,7 +76,7 @@ const AI_RALLY_CREWS: AiCrewProfile[] = [
   {
     driverId: 'ai_lin',
     driverCode: 'LIN',
-    driverName: '林致远 (Lin Z.Y.)',
+    driverName: '린즈위안 (Lin Z.Y.)',
     nationality: 'CHN',
     carName: 'Puma Rally1 Hybrid',
     paceRatio: 1.045,
@@ -114,7 +114,7 @@ export function createNewChampionship(
   const playerEntry: ChampionshipStandingEntry = {
     driverId: 'player',
     driverCode: 'YOU',
-    driverName: '你 · 厂队一号车组 (Player)',
+    driverName: '당신 · 워크스 팀 1호 크루 (Player)',
     nationality: 'WRC',
     carName: `Chrono ${drivetrain} Prototype`,
     isPlayer: true,

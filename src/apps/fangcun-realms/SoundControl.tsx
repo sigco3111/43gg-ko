@@ -14,8 +14,8 @@ export function SoundControl() {
           sound.play('toggle');
         }}
         className="grid size-7 place-items-center rounded-full text-amber-200 hover:bg-white/10 cursor-pointer"
-        aria-label={muted ? '取消静音' : '静音'}
-        title={muted ? '取消静音' : '静音'}
+        aria-label={muted ? '음소거 해제' : '음소거'}
+        title={muted ? '음소거 해제' : '음소거'}
       >
         {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
       </button>
@@ -26,7 +26,7 @@ export function SoundControl() {
         step={0.05}
         value={muted ? 0 : volume}
         onChange={(e) => sound.setVolume(Number(e.target.value))}
-        aria-label="音量"
+        aria-label="음량"
         className="hidden sm:block w-16 accent-amber-400 cursor-pointer"
       />
     </div>

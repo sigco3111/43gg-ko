@@ -8,19 +8,19 @@ export const MER_GUIDE_STEPS: readonly MerGuideStep[] = ['ticket', 'draw', 'clai
 
 export const MER_GUIDE_TEXT: Readonly<Record<MerGuideStep, { title: string; body: string; demo: string }>> = {
   ticket: {
-    title: '先看车票',
-    body: '点一张车票，版图会用蓝色标出连通两城最省车厢的线路，这就是你这局的目标。',
-    demo: '帮我点一张',
+    title: '먼저 승차권 보기',
+    body: '승차권을 하나 누르면 지도에 두 도시를 가장 적은 객차로 잇는 노선이 파란색으로 표시됩니다. 이것이 이번 판의 목표입니다.',
+    demo: '하나 대신 눌러 줘',
   },
   draw: {
-    title: '摸车厢卡',
-    body: '轮到你时点明牌或牌堆，一回合拿 2 张。尽量攒目标线路需要的颜色。',
-    demo: '帮我摸一张',
+    title: '객차 카드 뽑기',
+    body: '당신 차례에 공개 카드나 더미를 눌러 한 턴에 2장을 가져가세요. 목표 노선에 필요한 색을 최대한 모으세요.',
+    demo: '한 장 대신 뽑아 줘',
   },
   claim: {
-    title: '占一条线路',
-    body: '同色牌够了，版图上能占的线路会发亮：点它、选好付哪些牌、确认，马上得分。',
-    demo: '帮我挑一条',
+    title: '노선 하나 점령',
+    body: '같은 색 카드가 충분하면 지도에서 점령할 수 있는 노선이 빛납니다. 노선을 누르고, 어떤 카드로 낼지 고르고, 확정하면 바로 점수를 얻습니다.',
+    demo: '하나 대신 골라 줘',
   },
 };
 

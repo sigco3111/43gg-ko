@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E6%9B%B3%E6%98%9F%E6%9C%88%E5%87%BA%E7%86%84&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap');
 
 .cf-root {
   --cf-ink: #0d0a1f;
@@ -10,7 +10,7 @@
   --cf-dim: #bdb2d6;
   --cf-seal: #d4482c;
   --cf-serif: 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
-  --cf-brush: 'Ma Shan Zheng', 'Noto Serif SC', 'Noto Serif CJK SC', 'STKaiti', serif;
+  --cf-brush: 'Nanum Brush Script', 'Noto Serif SC', 'Noto Serif CJK SC', 'STKaiti', serif;
   position: absolute;
   inset: 0;
   overflow: hidden;

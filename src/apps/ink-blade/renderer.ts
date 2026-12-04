@@ -732,7 +732,7 @@ export class InkBladeCanvasRenderer {
       const alpha = Math.min(1, (c.life / c.maxLife) * 1.4);
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = '700 14px "Noto Sans SC", "Plus Jakarta Sans", sans-serif';
+      ctx.font = '700 14px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", "Plus Jakarta Sans", sans-serif';
       ctx.strokeStyle = '#FAF8F4';
       ctx.lineWidth = 3.5;
       ctx.strokeText(c.text, c.x, c.y);

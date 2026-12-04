@@ -10,19 +10,19 @@ export const FC_GUIDE_STEPS: readonly FcGuideStep[] = ['tile', 'figure', 'score'
 
 export const FC_GUIDE_TEXT: Readonly<Record<FcGuideStep, { title: string; body: string; demo: string }>> = {
   tile: {
-    title: '放下地块',
-    body: '点版图上的虚线方格预览摆法，旋转到四边都接得上，再点「确认放置」。',
-    demo: '帮我摆一块',
+    title: '타일 놓기',
+    body: '지도의 점선 칸을 눌러 놓는 방식을 미리 보고, 네 변이 맞도록 돌린 뒤 「놓기 확정」을 누르세요.',
+    demo: '한 장 대신 놓아 줘',
   },
   figure: {
-    title: '派一位随从',
-    body: '刚放的地块上会出现圆点：点一个把随从派进城池、驿道、寺院或田野；不想派就选「这回合不派人」。',
-    demo: '帮我选个位置',
+    title: '수하 한 명 보내기',
+    body: '방금 놓은 타일에 점이 나타납니다. 하나를 눌러 수하를 성, 역참길, 사찰 또는 밭에 보내고, 보내고 싶지 않으면 「이번 턴 보내지 않기」를 고르세요.',
+    demo: '위치 골라 줘',
   },
   score: {
-    title: '拿到第一笔分',
-    body: '城池围合、驿道两头封口、寺院四周铺满时，占多数的一方得分，随从也会回到手里。',
-    demo: '找一块能得分的',
+    title: '첫 점수 얻기',
+    body: '성이 닫히거나, 역참길 양 끝이 막히거나, 사찰 주변이 채워지면 다수를 차지한 쪽이 점수를 얻고 수하도 손으로 돌아옵니다.',
+    demo: '점수가 나는 타일 찾기',
   },
 };
 

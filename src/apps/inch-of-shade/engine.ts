@@ -39,7 +39,7 @@ const PHASE_COUNT = PHASES.length;
 export function parseLevel(def: LevelDef): ParsedLevel {
   const height = def.map.length;
   const width = def.map[0]?.length ?? 0;
-  if (width === 0 || height === 0) throw new Error(`关卡 ${def.id} 地图为空`);
+  if (width === 0 || height === 0) throw new Error(`스테이지 ${def.id} 지도가 비어 있습니다`);
 
   const n = width * height;
   const tiles: TileKind[] = new Array(n).fill('floor');
@@ -51,7 +51,7 @@ export function parseLevel(def: LevelDef): ParsedLevel {
 
   for (let y = 0; y < height; y++) {
     const row = def.map[y];
-    if (row.length !== width) throw new Error(`关卡 ${def.id} 第 ${y + 1} 行宽度不一致`);
+    if (row.length !== width) throw new Error(`스테이지 ${def.id} 제 ${y + 1} 행 너비가 일정하지 않습니다`);
     for (let x = 0; x < width; x++) {
       const ch = row[x];
       const idx = y * width + x;
@@ -67,19 +67,19 @@ export function parseLevel(def: LevelDef): ParsedLevel {
         movableKinds.push(MOVABLE_CHARS[ch]);
         initialMovables.push(idx);
       } else if (ch === 'C' || ch === 'c') {
-        if (catStart >= 0) throw new Error(`关卡 ${def.id} 有多只猫`);
+        if (catStart >= 0) throw new Error(`스테이지 ${def.id} 고양이가 여러 마리입니다`);
         catStart = idx;
         if (ch === 'c') tiles[idx] = 'eave';
       } else if (ch === 'F') {
-        if (goal >= 0) throw new Error(`关卡 ${def.id} 有多个终点`);
+        if (goal >= 0) throw new Error(`스테이지 ${def.id} 도착점이 여러 개입니다`);
         goal = idx;
       } else {
-        throw new Error(`关卡 ${def.id} 出现未知字符「${ch}」`);
+        throw new Error(`스테이지 ${def.id} 알 수 없는 문자가 나타났습니다 「${ch}」`);
       }
     }
   }
-  if (catStart < 0) throw new Error(`关卡 ${def.id} 缺少猫`);
-  if (goal < 0) throw new Error(`关卡 ${def.id} 缺少鱼干架`);
+  if (catStart < 0) throw new Error(`스테이지 ${def.id} 고양이가 없습니다`);
+  if (goal < 0) throw new Error(`스테이지 ${def.id} 말린 생선 선반이 없습니다`);
 
   const cloudShade: Uint8Array[] = [];
   const staticShade: Uint8Array[] = [];

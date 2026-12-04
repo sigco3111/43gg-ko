@@ -74,13 +74,13 @@ export function formatRallyTime(sec: number): string {
 }
 
 const SURFACE_LABELS_ZH: Record<string, string> = {
-  gravel: '砂石 (Gravel)',
-  tarmac: '柏油 (Tarmac)',
-  tarmac_dirty: '脏柏油 (Dirty Tarmac)',
-  snow: '压实雪道 (Snow)',
-  ice: '镜面暗冰 (Black Ice)',
-  water_puddle: '涉水积水 (Water)',
-  offtrack: '赛道外草坡 (Off-Track)',
+  gravel: '자갈 (Gravel)',
+  tarmac: '아스팔트 (Tarmac)',
+  tarmac_dirty: '더러운 아스팔트 (Dirty Tarmac)',
+  snow: '다져진 눈길 (Snow)',
+  ice: '거울 같은 블랙 아이스 (Black Ice)',
+  water_puddle: '물웅덩이 (Water)',
+  offtrack: '코스 밖 풀밭 (Off-Track)',
 };
 
 export interface ResetStageOptions {
@@ -414,7 +414,7 @@ export class RallySimulationEngine {
             ? 2
             : 3,
       type: 'off_track',
-      label: `赛段救援复位 (+${penSec.toFixed(1)}s 罚时)`,
+      label: `스테이지 구조 복귀 (+${penSec.toFixed(1)}s 페널티)`,
       timeLossEstSec: penSec,
     });
     this.prevCarState = cloneCarState(this.currCarState);
@@ -552,10 +552,10 @@ export class RallySimulationEngine {
             this.currCarState.forwardSpeedMs = launchSpeed;
             this.currCarState.turboBoostBar = 1.65;
             this.currCarState.backfireTrigger = 0.34;
-            this.launchBannerText = 'GO! · 完美涡轮弹射起步 (PERFECT LAUNCH)';
+            this.launchBannerText = 'GO! · 완벽한 터보 런치 (PERFECT LAUNCH)';
             this.launchBannerTone = 'emerald';
           } else {
-            this.launchBannerText = 'GO! · 赛段计时开始';
+            this.launchBannerText = 'GO! · 스테이지 타이머 시작';
             this.launchBannerTone = 'amber';
           }
           this.launchBannerTimerSec = 1.35;

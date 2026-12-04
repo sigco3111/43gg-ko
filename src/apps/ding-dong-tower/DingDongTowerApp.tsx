@@ -121,8 +121,8 @@ function syncHud(
   text('hearts', '♥'.repeat(Math.max(0, s.hearts)) + '♡'.repeat(Math.max(0, s.maxHearts - s.hearts)));
   text('comboText', s.combo > 1 ? `×${s.combo}` : '×2');
   style('combo', 'opacity', s.combo > 1 ? '1' : '0');
-  text('day', s.tutorial ? '带教' : `第 ${s.day} 天`);
-  text('clock', s.tutorial ? '不走时钟' : clockLabel(s.clock, s.dayLen));
+  text('day', s.tutorial ? '튜토리얼' : `제 ${s.day} 일차`);
+  text('clock', s.tutorial ? '시계 멈춤 없음' : clockLabel(s.clock, s.dayLen));
   const progress = s.tutorial ? 0 : Math.min(1, s.clock / Math.max(1, s.dayLen));
   style('progress', 'width', `${Math.round(progress * 100)}%`);
   for (const car of s.cars) {
@@ -272,7 +272,7 @@ const DingDongTowerApp: React.FC = () => {
         settled: false,
       });
       if (!autopilot) storeCheckpoint(makeCheckpoint(state));
-      showBanner(`第 ${state.day} 天`, resume ? '接着营业' : '开门营业', 'day');
+      showBanner(`제 ${state.day} 일차`, resume ? '계속 영업' : '영업 시작', 'day');
     },
     [bootSession, showBanner, storeCheckpoint],
   );
@@ -322,12 +322,12 @@ const DingDongTowerApp: React.FC = () => {
       if (sess.screen !== 'title') audioRef.current?.play(events);
       for (const e of events) {
         if (e.type === 'banner') {
-          if (e.kind === 'day') showBanner(`第 ${e.day} 天`, '开门营业', 'day');
+          if (e.kind === 'day') showBanner(`제 ${e.day} 일차`, '영업 시작', 'day');
           else if (e.kind === 'event') {
             const def = DAY_EVENTS.find((d) => d.id === e.eventId);
             if (def) showBanner(def.name, def.blurb, 'event');
           } else {
-            showBanner('撑过了一整周', '这栋楼被你管得服服帖帖', 'cleared');
+            showBanner('한 주를 버텨 냈습니다', '이 건물은 당신 손안에서 얌전해졌습니다', 'cleared');
           }
         } else if (e.type === 'dayEnd' && sess.screen === 'run') {
           setDayStats({ ...s.dayStats });
@@ -630,7 +630,7 @@ const DingDongTowerApp: React.FC = () => {
             <Coins className="ddt-icon" />
             <span ref={hudRef('tips')}>0</span>
           </div>
-          <div className="ddt-chip ddt-chip-hearts" aria-label="信誉">
+          <div className="ddt-chip ddt-chip-hearts" aria-label="평판">
             <span ref={hudRef('hearts')}>♥♥♥♥♥</span>
           </div>
           <div className="ddt-chip ddt-chip-combo" ref={hudRef('combo')}>
@@ -641,7 +641,7 @@ const DingDongTowerApp: React.FC = () => {
 
         <div className="ddt-hud-mid">
           <div className="ddt-clock">
-            <span ref={hudRef('day')}>第 1 天</span>
+            <span ref={hudRef('day')}>1일차</span>
             <span className="ddt-dot">·</span>
             <span ref={hudRef('clock')}>08:00</span>
           </div>
@@ -651,14 +651,14 @@ const DingDongTowerApp: React.FC = () => {
         </div>
 
         <div className="ddt-hud-right">
-          <button type="button" className="ddt-btn-icon" onClick={openHelp} aria-label="玩法速查">
+          <button type="button" className="ddt-btn-icon" onClick={openHelp} aria-label="플레이 빠른 안내">
             <HelpCircle className="ddt-icon" />
           </button>
           <button
             type="button"
             className="ddt-btn-icon"
             onClick={toggleMute}
-            aria-label={muted ? '打开声音' : '静音'}
+            aria-label={muted ? '소리 켜기' : '음소거'}
           >
             {muted ? <VolumeX className="ddt-icon" /> : <Volume2 className="ddt-icon" />}
           </button>
@@ -666,7 +666,7 @@ const DingDongTowerApp: React.FC = () => {
             type="button"
             className="ddt-btn-icon"
             onClick={() => showOverlay(overlay === 'pause' ? 'none' : 'pause')}
-            aria-label={overlay === 'pause' ? '继续' : '暂停'}
+            aria-label={overlay === 'pause' ? '계속' : '일시정지'}
           >
             {overlay === 'pause' ? <Play className="ddt-icon" /> : <Pause className="ddt-icon" />}
           </button>
@@ -690,7 +690,7 @@ const DingDongTowerApp: React.FC = () => {
               onClick={() => {
                 pickRef.current.selected = i;
               }}
-              aria-label={`选择 ${i + 1} 号电梯`}
+              aria-label={`선택 ${i + 1} 호 엘리베이터`}
             >
               <span className="ddt-car-num">{i + 1}</span>
               <span className="ddt-car-fill" ref={hudRef(`carFill${i}`)} />
@@ -700,7 +700,7 @@ const DingDongTowerApp: React.FC = () => {
             </button>
           ))}
           <span className="ddt-cars-hint">
-            {touch ? '拖电梯，或点楼层' : '拖电梯 · 点楼层 · 1–4 选梯 · ↑↓ 派梯 · 回车救急'}
+            {touch ? '엘리베이터를 끌거나 층을 누르세요' : '엘리베이터 끌기 · 층 누르기 · 1~4 엘리베이터 선택 · ↑↓ 배차 · 엔터로 긴급 호출'}
           </span>
         </div>
       )}
@@ -709,7 +709,7 @@ const DingDongTowerApp: React.FC = () => {
         <div className="ddt-tutorial">
           <div className="ddt-tutorial-head">
             <span className="ddt-step-badge">
-              {tutorialDone ? '带教完成' : `带教 ${tutorialStep + 1} / ${TUTORIAL_STEPS.length}`}
+              {tutorialDone ? '튜토리얼 완료' : `튜토리얼 ${tutorialStep + 1} / ${TUTORIAL_STEPS.length}`}
             </span>
             <div className="ddt-step-dots">
               {TUTORIAL_STEPS.map((_, i) => (
@@ -722,24 +722,24 @@ const DingDongTowerApp: React.FC = () => {
                 className="ddt-link"
                 onClick={() => startRun(difficulty, null)}
               >
-                跳过带教
+                튜토리얼 건너뛰기
               </button>
             )}
           </div>
           {tutorialDone ? (
             <>
-              <h3>可以正式开门了</h3>
-              <p>你已经会派梯、会看耐心、认得四种客人。真正的客流马上就来。</p>
+              <h3>이제 정식으로 문을 열 수 있습니다</h3>
+              <p>배차하고, 인내심을 살피고, 네 종류의 손님을 알아보게 되었습니다. 진짜 손님이 곧 밀려옵니다.</p>
               <div className="ddt-row">
                 <button
                   type="button"
                   className="ddt-btn ddt-btn-primary"
                   onClick={() => startRun(difficulty, null)}
                 >
-                  开始营业
+                  영업 시작
                 </button>
                 <button type="button" className="ddt-btn" onClick={startDemo}>
-                  回标题
+                  타이틀로
                 </button>
               </div>
             </>
@@ -756,13 +756,13 @@ const DingDongTowerApp: React.FC = () => {
       {screen === 'title' && (
         <div className="ddt-title">
           <div className="ddt-title-card">
-            <p className="ddt-kicker">电梯调度肉鸽</p>
-            <h1>叮咚大厦</h1>
+            <p className="ddt-kicker">엘리베이터 배차 로그라이크</p>
+            <h1>딩동 빌딩</h1>
             <p className="ddt-lede">
-              一栋楼、几部电梯、七天营业。谁等急了，就先派哪部梯。撑过一周算通关，之后是无尽营业。
+              건물 하나, 엘리베이터 몇 대, 이레간의 영업. 누가 먼저 지치면 그쪽에 엘리베이터를 먼저 보내세요. 한 주를 버티면 클리어, 이후는 무한 영업입니다.
             </p>
 
-            <div className="ddt-diff" role="radiogroup" aria-label="营业难度">
+            <div className="ddt-diff" role="radiogroup" aria-label="영업 난이도">
               {DIFFICULTY_ORDER.map((id) => {
                 const def = DIFFICULTY_DEFS[id];
                 return (
@@ -780,7 +780,7 @@ const DingDongTowerApp: React.FC = () => {
                     <strong>{def.name}</strong>
                     <span>{def.blurb}</span>
                     <em>
-                      {def.cars} 部电梯起 · {def.hearts} 颗信誉心
+                      {def.cars} 대 엘리베이터로 시작 · {def.hearts} 개의 평판 하트
                     </em>
                   </button>
                 );
@@ -794,7 +794,7 @@ const DingDongTowerApp: React.FC = () => {
                 onClick={() => startRun(difficulty, null)}
               >
                 <Sparkles className="ddt-icon" />
-                开始营业
+                영업 시작
               </button>
               {checkpoint && (
                 <button
@@ -802,77 +802,77 @@ const DingDongTowerApp: React.FC = () => {
                   className="ddt-btn"
                   onClick={() => startRun(checkpoint.difficulty, checkpoint)}
                 >
-                  继续第 {checkpoint.day} 天
+                  이어하기 제 {checkpoint.day} 일차
                 </button>
               )}
               <button type="button" className="ddt-btn" onClick={startTutorial}>
-                新手带教
+                신입 튜토리얼
               </button>
               <button type="button" className="ddt-btn" onClick={openHelp}>
-                玩法速查
+                플레이 빠른 안내
               </button>
             </div>
 
             <p className="ddt-records">
               {meta.runs > 0
-                ? `最高小费 ${meta.bestTips} · 最远第 ${meta.bestDay} 天 · 累计送达 ${meta.totalDelivered} 人`
-                : '第一次开门？先走一遍四步带教，两分钟上手。'}
+                ? `최고 팁 ${meta.bestTips} · 최대 도달 제 ${meta.bestDay} 일차 · 누적 배달 ${meta.totalDelivered} 명`
+                : '처음 문을 여시나요? 먼저 4단계 튜토리얼을 한 번 해 보세요. 2분이면 익숙해집니다.'}
             </p>
           </div>
         </div>
       )}
 
-      <Modal open={overlay === 'pause'} label="暂停" onClose={() => showOverlay('none')}>
-        <h2>暂停营业</h2>
-        <p className="ddt-sub">电梯停在半空，客人也不会多等一秒。</p>
+      <Modal open={overlay === 'pause'} label="일시정지" onClose={() => showOverlay('none')}>
+        <h2>영업 일시정지</h2>
+        <p className="ddt-sub">엘리베이터는 공중에 멈춰 있고, 손님도 1초 더 기다리지 않습니다.</p>
         <div className="ddt-col">
           <button type="button" className="ddt-btn ddt-btn-primary" onClick={() => showOverlay('none')}>
-            继续营业
+            영업 계속
           </button>
           <button type="button" className="ddt-btn" onClick={toggleMute}>
-            {muted ? '打开声音' : '静音'}
+            {muted ? '소리 켜기' : '음소거'}
           </button>
           <button type="button" className="ddt-btn" onClick={() => startRun(difficulty, null)}>
             <RotateCcw className="ddt-icon" />
-            重新开张
+            재개업
           </button>
           <button type="button" className="ddt-btn" onClick={startDemo}>
-            回标题
+            타이틀로
           </button>
         </div>
       </Modal>
 
       <Modal
         open={overlay === 'summary'}
-        label="今日结算"
+        label="오늘의 정산"
         className="ddt-dialog-wide"
         onClose={() => undefined}
       >
-        <h2>第 {activeDay} 天收工</h2>
+        <h2>제 {activeDay} 일차 영업 종료</h2>
         {dayStats && (
           <div className="ddt-stats">
             <div>
-              <span>送达</span>
+              <span>배달</span>
               <strong>{dayStats.delivered}</strong>
             </div>
             <div>
-              <span>气走</span>
+              <span>화나서 떠남</span>
               <strong>{dayStats.stormed}</strong>
             </div>
             <div>
-              <span>小费</span>
+              <span>팁</span>
               <strong>{dayStats.tips}</strong>
             </div>
             <div>
-              <span>最高连击</span>
+              <span>최고 콤보</span>
               <strong>×{dayStats.bestCombo}</strong>
             </div>
           </div>
         )}
         {dayStats && dayStats.stormed === 0 && dayStats.delivered > 0 && (
-          <p className="ddt-perfect">完美一天：没人气走，奖金已入账，信誉补回一颗。</p>
+          <p className="ddt-perfect">완벽한 하루: 화나서 떠난 사람이 없어 보너스를 받았고 평판 하트도 하나 채웠습니다.</p>
         )}
-        <h3>挑一项升级，明天照常开门</h3>
+        <h3>업그레이드 하나를 고르면 내일도 평소처럼 문을 엽니다</h3>
         <div className="ddt-offers">
           {offers.map((id) => (
             <button key={id} type="button" className="ddt-offer" onClick={() => chooseUpgrade(id)}>
@@ -882,18 +882,18 @@ const DingDongTowerApp: React.FC = () => {
           ))}
         </div>
         <button type="button" className="ddt-btn ddt-btn-ghost" onClick={skipPick}>
-          什么都不加，直接开门
+          아무것도 더하지 않고 바로 문을 엽니다
         </button>
       </Modal>
 
-      <Modal open={overlay === 'cleared'} label="通关" onClose={() => showOverlay('none')}>
+      <Modal open={overlay === 'cleared'} label="클리어" onClose={() => showOverlay('none')}>
         <h2>
-          <Trophy className="ddt-icon" /> 撑过了一整周
+          <Trophy className="ddt-icon" /> 한 주를 버텨 냈습니다
         </h2>
-        <p className="ddt-sub">第七天收工，信誉还在。接下来的日子没有终点，客流只会更凶。</p>
+        <p className="ddt-sub">7일차 영업 종료, 평판은 그대로입니다. 앞으로의 날들엔 끝이 없고, 손님은 더 사나워지기만 합니다.</p>
         <div className="ddt-col">
           <button type="button" className="ddt-btn ddt-btn-primary" onClick={() => showOverlay('none')}>
-            接着营业（无尽）
+            계속 영업 (무한)
           </button>
           <button
             type="button"
@@ -904,57 +904,57 @@ const DingDongTowerApp: React.FC = () => {
               startDemo();
             }}
           >
-            收工结算，回标题
+            영업 종료 정산, 타이틀로
           </button>
         </div>
       </Modal>
 
-      <Modal open={overlay === 'gameover'} label="停业" onClose={() => undefined}>
-        <h2>{endStats?.victory ? '通关后停业' : '信誉归零，停业'}</h2>
+      <Modal open={overlay === 'gameover'} label="폐업" onClose={() => undefined}>
+        <h2>{endStats?.victory ? '클리어 후 폐업' : '평판 0, 폐업'}</h2>
         {endStats && (
           <div className="ddt-stats">
             <div>
-              <span>撑到</span>
-              <strong>第 {endStats.day} 天</strong>
+              <span>버틴 날:</span>
+              <strong>제 {endStats.day} 일차</strong>
             </div>
             <div>
-              <span>小费</span>
+              <span>팁</span>
               <strong>{endStats.tips}</strong>
             </div>
             <div>
-              <span>送达</span>
+              <span>배달</span>
               <strong>{endStats.delivered}</strong>
             </div>
             <div>
-              <span>最高连击</span>
+              <span>최고 콤보</span>
               <strong>×{endStats.bestCombo}</strong>
             </div>
           </div>
         )}
         <div className="ddt-col">
           <button type="button" className="ddt-btn ddt-btn-primary" onClick={() => startRun(difficulty, null)}>
-            再开一局
+            한 판 더
           </button>
           <button type="button" className="ddt-btn" onClick={startDemo}>
-            回标题
+            타이틀로
           </button>
         </div>
       </Modal>
 
-      <Modal open={overlay === 'help'} label="玩法速查" className="ddt-dialog-wide" onClose={closeHelp}>
-        <h2>玩法速查</h2>
+      <Modal open={overlay === 'help'} label="플레이 빠른 안내" className="ddt-dialog-wide" onClose={closeHelp}>
+        <h2>플레이 빠른 안내</h2>
         <div className="ddt-help">
           <section>
-            <h3>怎么派梯</h3>
+            <h3>배차 방법</h3>
             <ul>
-              <li>按住电梯上下拖，拖到有人的楼层松手。</li>
-              <li>或者直接点楼层：离得最近、载得下的那部电梯会自己去。</li>
-              <li>键盘：1–4 选电梯，↑↓ 上下派一层，回车派去接最着急的客人。</li>
-              <li>客人上了车就不用管，电梯会自己把他们送到。</li>
+              <li>엘리베이터를 누른 채 위아래로 끌어 손님이 있는 층에서 놓으세요.</li>
+              <li>아니면 층을 바로 누르세요. 가장 가깝고 태울 수 있는 엘리베이터가 알아서 갑니다.</li>
+              <li>키보드: 1~4 엘리베이터 선택, ↑↓ 한 층씩 배차, 엔터로 가장 급한 손님에게 보냅니다.</li>
+              <li>손님이 타고 나면 신경 쓰지 않아도 됩니다. 엘리베이터가 알아서 내려 줍니다.</li>
             </ul>
           </section>
           <section>
-            <h3>四种客人</h3>
+            <h3>네 종류의 손님</h3>
             <ul>
               {PASSENGER_KINDS.map((k) => (
                 <li key={k}>
@@ -964,17 +964,17 @@ const DingDongTowerApp: React.FC = () => {
             </ul>
           </section>
           <section>
-            <h3>钱和信誉</h3>
+            <h3>돈과 평판</h3>
             <ul>
-              <li>送得越快小费越多；连续送达有连击加成，同乘一梯的人越多红包越厚。</li>
-              <li>头顶的圈是耐心，圈空了客人气走，扣信誉心；归零就停业。</li>
-              <li>一整天没人气走：额外奖金，还补回一颗信誉心。</li>
-              <li>每天收工挑一项升级；撑过第七天算通关，之后是无尽营业。</li>
+              <li>빨리 데려다줄수록 팁이 많아집니다. 연속 배달에는 콤보 보너스가 붙고, 한 엘리베이터에 탄 사람이 많을수록 보너스가 두둑합니다.</li>
+              <li>머리 위 원은 인내심입니다. 원이 비면 손님이 화나서 떠나고 평판 하트가 깎이며, 0이 되면 폐업입니다.</li>
+              <li>하루 종일 화나서 떠난 사람이 없으면 추가 보너스와 함께 평판 하트가 하나 채워집니다.</li>
+              <li>매일 영업이 끝나면 업그레이드를 하나 고릅니다. 7일차를 버티면 클리어, 이후는 무한 영업입니다.</li>
             </ul>
           </section>
         </div>
         <button type="button" className="ddt-btn ddt-btn-primary" onClick={closeHelp}>
-          知道了
+          알겠어요
         </button>
       </Modal>
     </div>

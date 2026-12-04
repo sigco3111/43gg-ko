@@ -39,10 +39,10 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
       <section className="mm-manual" role="dialog" aria-modal="true" aria-labelledby="mm-manual-title">
         <header className="mm-manual-header">
           <div>
-            <p className="mm-kicker">观月手册</p>
-            <h2 id="mm-manual-title">让每一束光都有归处</h2>
+            <p className="mm-kicker">달맞이 설명서</p>
+            <h2 id="mm-manual-title">모든 빛줄기에 돌아갈 곳을 만드세요</h2>
           </div>
-          <button ref={closeRef} type="button" className="mm-icon-button" onClick={onClose} aria-label="关闭手册" title="关闭手册">
+          <button ref={closeRef} type="button" className="mm-icon-button" onClick={onClose} aria-label="설명서 닫기" title="설명서 닫기">
             <X size={19} />
           </button>
         </header>
@@ -50,39 +50,39 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
         <div className="mm-manual-grid">
           <article>
             <MousePointer2 size={20} />
-            <h3>先选镜，再决定动作</h3>
-            <p>点选银镜后，可以旋转九十度或进入移动模式。鼠标悬停会预演光路；触屏首次轻点预演，再次轻点或按确认执行。</p>
+            <h3>먼저 거울을 고른 뒤 동작을 정하세요</h3>
+            <p>은거울을 선택하면 90도 회전하거나 이동 모드로 들어갈 수 있습니다. 마우스를 올리면 빛길을 미리 보고, 터치는 처음 가볍게 누르면 미리보기, 다시 누르거나 확정 실행을 누르면 적용됩니다.</p>
           </article>
           <article>
             <RotateCw size={20} />
-            <h3>两种镜面</h3>
-            <p>斜线方向决定反射去向。选中银镜后使用「旋转」，每次操作消耗一步；撤销不消耗步数。</p>
+            <h3>두 가지 거울면</h3>
+            <p>사선 방향이 반사 방향을 정합니다. 은거울을 선택하고 「회전」을 쓰면 한 번에 한 단계를 소모하며, 취소는 단계를 소모하지 않습니다.</p>
           </article>
           <article>
             <Move size={20} />
-            <h3>逐格移位</h3>
-            <p>带虚线底座的银镜可以移到相邻空格。石台、花铃、光源、月环与其他镜面都不能被占用。</p>
+            <h3>한 칸씩 이동</h3>
+            <p>점선 받침이 있는 은거울은 인접한 빈 칸으로 옮길 수 있습니다. 석대, 꽃방울, 광원, 달 고리, 다른 거울이 있는 칸은 쓸 수 없습니다.</p>
           </article>
           <article>
             <Split size={20} />
-            <h3>分光与跃迁</h3>
-            <p>三角晶簇把来光分成左右两束。光束进入月环后，会从另一枚月环按原方向继续传播。</p>
+            <h3>분광과 도약</h3>
+            <p>삼각 수정 무리는 들어온 빛을 좌우 두 줄기로 나눕니다. 빛이 달 고리에 들어가면 다른 달 고리에서 원래 방향으로 계속 나아갑니다.</p>
           </article>
           <article>
             <Flower2 size={20} />
-            <h3>花色就是光色</h3>
-            <p>花铃只接受与自身相同颜色的光。复合色花铃需要多束光共同抵达，缺少任何一种颜色都不会开放。</p>
+            <h3>꽃 색이 곧 빛 색</h3>
+            <p>꽃방울은 자기와 같은 색의 빛만 받습니다. 복합색 꽃방울은 여러 빛이 함께 닿아야 하며, 한 색이라도 빠지면 피지 않습니다.</p>
           </article>
           <article>
             <Grid2X2 size={20} />
-            <h3>步数与难度</h3>
-            <p>三星对应最优步数。轻松模式步数宽裕且有三次提示，标准模式有一次提示，宗师模式只给最优步数。</p>
+            <h3>단계와 난이도</h3>
+            <p>별 세 개는 최적 단계에 대응합니다. 쉬움 모드는 단계가 넉넉하고 힌트가 세 번, 표준 모드는 힌트 한 번, 마스터 모드는 최적 단계만 줍니다.</p>
           </article>
         </div>
 
         <footer className="mm-manual-footer">
-          <span>键盘：方向键移动焦点，回车选择，R 旋转，M 移动，Ctrl / ⌘ + Z 撤销，Esc 暂停。</span>
-          <button type="button" className="mm-primary-button" onClick={onClose}>回到夜庭</button>
+          <span>키보드: 방향키로 포커스 이동, 엔터로 선택, R 회전, M 이동, Ctrl / ⌘ + Z 취소, Esc 일시정지.</span>
+          <button type="button" className="mm-primary-button" onClick={onClose}>밤 정원으로 돌아가기</button>
         </footer>
       </section>
     </div>

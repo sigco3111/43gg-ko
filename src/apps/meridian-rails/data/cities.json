@@ -2,7 +2,7 @@
  {
   "id": "amsterdam",
   "name": "Amsterdam",
-  "name_zh": "阿姆斯特丹",
+  "name_zh": "암스테르담",
   "lat": 52.37,
   "lon": 4.9,
   "board_x": 518.0,
@@ -13,7 +13,7 @@
  {
   "id": "ankara",
   "name": "Ankara",
-  "name_zh": "安卡拉",
+  "name_zh": "앙카라",
   "lat": 39.93,
   "lon": 32.86,
   "board_x": 1462.0,
@@ -24,7 +24,7 @@
  {
   "id": "athens",
   "name": "Athens",
-  "name_zh": "雅典",
+  "name_zh": "아테네",
   "lat": 37.98,
   "lon": 23.73,
   "board_x": 1125.0,
@@ -35,7 +35,7 @@
  {
   "id": "barcelona",
   "name": "Barcelona",
-  "name_zh": "巴塞罗那",
+  "name_zh": "바르셀로나",
   "lat": 41.39,
   "lon": 2.17,
   "board_x": 348.0,
@@ -46,7 +46,7 @@
  {
   "id": "berlin",
   "name": "Berlin",
-  "name_zh": "柏林",
+  "name_zh": "베를린",
   "lat": 52.52,
   "lon": 13.4,
   "board_x": 834.0,
@@ -57,7 +57,7 @@
  {
   "id": "brest",
   "name": "Brest",
-  "name_zh": "布雷斯特",
+  "name_zh": "브레스트",
   "lat": 48.39,
   "lon": -4.49,
   "board_x": 220.0,
@@ -68,7 +68,7 @@
  {
   "id": "brindisi",
   "name": "Brindisi",
-  "name_zh": "布林迪西",
+  "name_zh": "브린디시",
   "lat": 40.63,
   "lon": 17.94,
   "board_x": 891.2,
@@ -79,7 +79,7 @@
  {
   "id": "brussels",
   "name": "Brussels",
-  "name_zh": "布鲁塞尔",
+  "name_zh": "브뤼셀",
   "lat": 50.85,
   "lon": 4.35,
   "board_x": 475.8,
@@ -90,7 +90,7 @@
  {
   "id": "bucharest",
   "name": "Bucharest",
-  "name_zh": "布加勒斯特",
+  "name_zh": "부쿠레슈티",
   "lat": 44.43,
   "lon": 26.1,
   "board_x": 1253.0,
@@ -101,7 +101,7 @@
  {
   "id": "budapest",
   "name": "Budapest",
-  "name_zh": "布达佩斯",
+  "name_zh": "부다페스트",
   "lat": 47.5,
   "lon": 19.04,
   "board_x": 1006.4,
@@ -112,7 +112,7 @@
  {
   "id": "cadiz",
   "name": "Cadiz",
-  "name_zh": "加的斯",
+  "name_zh": "카디스",
   "lat": 36.53,
   "lon": -6.29,
   "board_x": 179.0,
@@ -123,7 +123,7 @@
  {
   "id": "copenhagen",
   "name": "Copenhagen",
-  "name_zh": "哥本哈根",
+  "name_zh": "코펜하겐",
   "lat": 55.68,
   "lon": 12.57,
   "board_x": 751.0,
@@ -134,7 +134,7 @@
  {
   "id": "dieppe",
   "name": "Dieppe",
-  "name_zh": "迪耶普",
+  "name_zh": "디에프",
   "lat": 49.92,
   "lon": 1.08,
   "board_x": 341.4,
@@ -145,7 +145,7 @@
  {
   "id": "edinburgh",
   "name": "Edinburgh",
-  "name_zh": "爱丁堡",
+  "name_zh": "에든버러",
   "lat": 55.95,
   "lon": -3.19,
   "board_x": 221.4,
@@ -156,7 +156,7 @@
  {
   "id": "erzurum",
   "name": "Erzurum",
-  "name_zh": "埃尔祖鲁姆",
+  "name_zh": "에르주룸",
   "lat": 39.9,
   "lon": 41.27,
   "board_x": 1592.0,
@@ -167,7 +167,7 @@
  {
   "id": "essen",
   "name": "Essen",
-  "name_zh": "埃森",
+  "name_zh": "에센",
   "lat": 51.46,
   "lon": 7.01,
   "board_x": 672.6,
@@ -178,7 +178,7 @@
  {
   "id": "frankfurt",
   "name": "Frankfurt",
-  "name_zh": "法兰克福",
+  "name_zh": "프랑크푸르트",
   "lat": 50.11,
   "lon": 8.68,
   "board_x": 647.7,
@@ -189,7 +189,7 @@
  {
   "id": "gdansk",
   "name": "Gdansk",
-  "name_zh": "格但斯克",
+  "name_zh": "그단스크",
   "lat": 54.35,
   "lon": 18.65,
   "board_x": 1020.0,
@@ -200,7 +200,7 @@
  {
   "id": "istanbul",
   "name": "Istanbul",
-  "name_zh": "伊斯坦布尔",
+  "name_zh": "이스탄불",
   "lat": 41.01,
   "lon": 28.98,
   "board_x": 1335.0,
@@ -211,7 +211,7 @@
  {
   "id": "izmir",
   "name": "Izmir",
-  "name_zh": "伊兹密尔",
+  "name_zh": "이즈미르",
   "lat": 38.42,
   "lon": 27.14,
   "board_x": 1265.0,
@@ -222,7 +222,7 @@
  {
   "id": "kharkiv",
   "name": "Kharkiv",
-  "name_zh": "哈尔科夫",
+  "name_zh": "하르키우",
   "lat": 49.99,
   "lon": 36.23,
   "board_x": 1567.0,
@@ -233,7 +233,7 @@
  {
   "id": "kyiv",
   "name": "Kyiv",
-  "name_zh": "基辅",
+  "name_zh": "키이우",
   "lat": 50.45,
   "lon": 30.52,
   "board_x": 1347.6,
@@ -244,7 +244,7 @@
  {
   "id": "lisbon",
   "name": "Lisbon",
-  "name_zh": "里斯本",
+  "name_zh": "리스본",
   "lat": 38.72,
   "lon": -9.14,
   "board_x": 73.0,
@@ -255,7 +255,7 @@
  {
   "id": "london",
   "name": "London",
-  "name_zh": "伦敦",
+  "name_zh": "런던",
   "lat": 51.51,
   "lon": -0.13,
   "board_x": 332.7,
@@ -266,7 +266,7 @@
  {
   "id": "madrid",
   "name": "Madrid",
-  "name_zh": "马德里",
+  "name_zh": "마드리드",
   "lat": 40.42,
   "lon": -3.7,
   "board_x": 182.0,
@@ -277,7 +277,7 @@
  {
   "id": "marseille",
   "name": "Marseille",
-  "name_zh": "马赛",
+  "name_zh": "마르세유",
   "lat": 43.3,
   "lon": 5.37,
   "board_x": 581.4,
@@ -288,7 +288,7 @@
  {
   "id": "moscow",
   "name": "Moscow",
-  "name_zh": "莫斯科",
+  "name_zh": "모스크바",
   "lat": 55.76,
   "lon": 37.62,
   "board_x": 1588.0,
@@ -299,7 +299,7 @@
  {
   "id": "munich",
   "name": "Munich",
-  "name_zh": "慕尼黑",
+  "name_zh": "뮌헨",
   "lat": 48.14,
   "lon": 11.58,
   "board_x": 742.4,
@@ -310,7 +310,7 @@
  {
   "id": "palermo",
   "name": "Palermo",
-  "name_zh": "巴勒莫",
+  "name_zh": "팔레르모",
   "lat": 38.12,
   "lon": 13.36,
   "board_x": 844.0,
@@ -321,7 +321,7 @@
  {
   "id": "pamplona",
   "name": "Pamplona",
-  "name_zh": "潘普洛纳",
+  "name_zh": "팜플로나",
   "lat": 42.81,
   "lon": -1.65,
   "board_x": 338.0,
@@ -332,7 +332,7 @@
  {
   "id": "paris",
   "name": "Paris",
-  "name_zh": "巴黎",
+  "name_zh": "파리",
   "lat": 48.86,
   "lon": 2.35,
   "board_x": 446.0,
@@ -343,7 +343,7 @@
  {
   "id": "petersburg",
   "name": "St Petersburg",
-  "name_zh": "圣彼得堡",
+  "name_zh": "상트페테르부르크",
   "lat": 59.93,
   "lon": 30.34,
   "board_x": 1432.0,
@@ -354,7 +354,7 @@
  {
   "id": "riga",
   "name": "Riga",
-  "name_zh": "里加",
+  "name_zh": "리가",
   "lat": 56.95,
   "lon": 24.11,
   "board_x": 1156.4,
@@ -365,7 +365,7 @@
  {
   "id": "rome",
   "name": "Rome",
-  "name_zh": "罗马",
+  "name_zh": "로마",
   "lat": 41.9,
   "lon": 12.5,
   "board_x": 783.0,
@@ -376,7 +376,7 @@
  {
   "id": "rostov",
   "name": "Rostov",
-  "name_zh": "罗斯托夫",
+  "name_zh": "로스토프",
   "lat": 47.24,
   "lon": 39.71,
   "board_x": 1630.6,
@@ -387,7 +387,7 @@
  {
   "id": "sarajevo",
   "name": "Sarajevo",
-  "name_zh": "萨拉热窝",
+  "name_zh": "사라예보",
   "lat": 43.86,
   "lon": 18.41,
   "board_x": 1045.0,
@@ -398,7 +398,7 @@
  {
   "id": "sevastopol",
   "name": "Sevastopol",
-  "name_zh": "塞瓦斯托波尔",
+  "name_zh": "세바스토폴",
   "lat": 44.62,
   "lon": 33.52,
   "board_x": 1474.0,
@@ -409,7 +409,7 @@
  {
   "id": "smolensk",
   "name": "Smolensk",
-  "name_zh": "斯摩棱斯克",
+  "name_zh": "스몰렌스크",
   "lat": 54.78,
   "lon": 32.04,
   "board_x": 1451.0,
@@ -420,7 +420,7 @@
  {
   "id": "sochi",
   "name": "Sochi",
-  "name_zh": "索契",
+  "name_zh": "소치",
   "lat": 43.6,
   "lon": 39.73,
   "board_x": 1624.0,
@@ -431,7 +431,7 @@
  {
   "id": "sofia",
   "name": "Sofia",
-  "name_zh": "索非亚",
+  "name_zh": "소피아",
   "lat": 42.7,
   "lon": 23.32,
   "board_x": 1154.4,
@@ -442,7 +442,7 @@
  {
   "id": "stockholm",
   "name": "Stockholm",
-  "name_zh": "斯德哥尔摩",
+  "name_zh": "스톡홀름",
   "lat": 59.33,
   "lon": 18.07,
   "board_x": 893.4,
@@ -453,7 +453,7 @@
  {
   "id": "venice",
   "name": "Venice",
-  "name_zh": "威尼斯",
+  "name_zh": "베네치아",
   "lat": 45.44,
   "lon": 12.32,
   "board_x": 770.0,
@@ -464,7 +464,7 @@
  {
   "id": "vienna",
   "name": "Vienna",
-  "name_zh": "维也纳",
+  "name_zh": "빈",
   "lat": 48.21,
   "lon": 16.37,
   "board_x": 927.0,
@@ -475,7 +475,7 @@
  {
   "id": "vilnius",
   "name": "Vilnius",
-  "name_zh": "维尔纽斯",
+  "name_zh": "빌뉴스",
   "lat": 54.69,
   "lon": 25.28,
   "board_x": 1283.0,
@@ -486,7 +486,7 @@
  {
   "id": "warsaw",
   "name": "Warsaw",
-  "name_zh": "华沙",
+  "name_zh": "바르샤바",
   "lat": 52.23,
   "lon": 21.01,
   "board_x": 1100.4,
@@ -497,7 +497,7 @@
  {
   "id": "zagreb",
   "name": "Zagreb",
-  "name_zh": "萨格勒布",
+  "name_zh": "자그레브",
   "lat": 45.81,
   "lon": 15.98,
   "board_x": 906.0,
@@ -508,7 +508,7 @@
  {
   "id": "zurich",
   "name": "Zurich",
-  "name_zh": "苏黎世",
+  "name_zh": "취리히",
   "lat": 47.37,
   "lon": 8.54,
   "board_x": 635.4,

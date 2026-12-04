@@ -4,8 +4,8 @@ import { GOLD, GOLD_DEEP, INK, NIGHT, SERIF, circle, glow, paint, poly, rrect } 
 import type { Layout } from './layout.ts';
 
 const LANTERN_X = [0.1, 0.24, 0.38, 0.62, 0.76, 0.9];
-const COUPLET_LEFT = '一通鼓响风云起';
-const COUPLET_RIGHT = '四件家伙定乾坤';
+const COUPLET_LEFT = '한 번 북이 울리자 풍운이 일다';
+const COUPLET_RIGHT = '네 가지 악기가 천하를 정하다';
 
 export interface StageMood {
   time: number;

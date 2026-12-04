@@ -30,16 +30,16 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
         <div className="px-6 py-4 border-b border-[#382E26] flex items-center justify-between gap-4">
           <div>
             <h2 id="xuanji-codex-title" className="text-lg font-bold tracking-tight text-[#FEF3C7]">
-              璇玑兵法与神机图谱
+              선기 병법과 신기 도감
             </h2>
             <p className="text-xs text-[#A8A29E] mt-0.5">
-              全明牌弹道预演 · 借力打力 · 旋转罗盘扭转乾坤
+              전체 공개 탄도 미리보기 · 힘 빌려 치기 · 회전 나침반으로 판세 뒤집기
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="关闭战术典籍"
+            aria-label="전술 서적 닫기"
             className="p-1.5 rounded bg-[#26201B] hover:bg-[#382E26] border border-[#5C4D3C] text-[#E7E0D0] focus:outline-none focus-visible:border-[#F59E0B] cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -50,10 +50,10 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
         <div className="px-6 py-2.5 bg-[#1C1814] border-b border-[#382E26] flex items-center gap-2">
           {(
             [
-              ['tactics', '破阵法则与地形'],
-              ['mechs', '三尊青铜神机'],
-              ['enemies', '蚀铁荒兽图鉴'],
-              ['relics', '奇门秘宝铭文'],
+              ['tactics', '파진 법칙과 지형'],
+              ['mechs', '청동 신기 셋'],
+              ['enemies', '식철 황수 도감'],
+              ['relics', '기문 비보 명문'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -79,25 +79,25 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded bg-[#1F1A15] border border-[#44382C]">
                   <h3 className="text-sm font-bold text-[#FBBF24] mb-1.5">
-                    璇玑移星（内环旋转 90°）
+                    선기 이성 (내환 90° 회전)
                   </h3>
                   <p className="text-xs text-[#D6D0C4]">
-                    棋盘中央 3×3 区域为「青铜璇玑环」。点击顺旋或逆旋按钮，环上所有敌我单位会随齿轮同步旋转 90°，且荒兽已锁定的攻击朝向也会一并偏转，常可一举化解多路攻城危机或令敌军自相残杀。
+                    판 한가운데 3×3 구역은 「청동 선기환」입니다. 시계·반시계 회전 버튼을 누르면 환 위의 모든 적과 아군 유닛이 톱니와 함께 90° 돌고, 황수가 이미 정한 공격 방향도 함께 꺾여 여러 갈래 공성 위기를 한꺼번에 풀거나 적군끼리 서로 해치게 할 수 있습니다.
                   </p>
                 </div>
                 <div className="p-4 rounded bg-[#1F1A15] border border-[#44382C]">
                   <h3 className="text-sm font-bold text-[#34D399] mb-1.5">
-                    碰撞连击与借刀杀人
+                    충돌 연타와 차도살인
                   </h3>
                   <p className="text-xs text-[#D6D0C4]">
-                    将荒兽推撞至山体、城垣或其他单位时，双方均承受额外碰撞伤害。若将荒兽推入其他荒兽的红色攻击预示格内，敌方回合结算时将直接误伤友军！
+                    황수를 산이나 성벽, 다른 유닛에 밀어 부딪히면 양쪽 모두 추가 충돌 피해를 입습니다. 황수를 다른 황수의 붉은 공격 예고 칸으로 밀어 넣으면 적 턴 정산 때 같은 편이 직접 피해를 입습니다!
                   </p>
                 </div>
               </div>
 
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#A8A29E] mb-3">
-                  立体沙盘地形机制
+                  입체 모래판 지형 장치
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {Object.entries(TERRAIN_META).map(([key, meta]) => (
@@ -143,16 +143,16 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                         </div>
                       </div>
                       <div className="text-xs font-mono-num text-[#D6D0C4]">
-                        耐久 {m.maxHp} · 移动 {m.moveRange} 格
-                        {m.flying ? ' · 浮空' : ''}
-                        {m.armor > 0 ? ` · 重甲减伤 ${m.armor}` : ''}
+                        내구 {m.maxHp} · 이동 {m.moveRange} 칸
+                        {m.flying ? ' · 공중' : ''}
+                        {m.armor > 0 ? ` · 중갑 피해 감소 ${m.armor}` : ''}
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       <div className="p-3 rounded bg-[#161310] border border-[#382E26]">
                         <div className="text-xs font-bold text-[#34D399]">
-                          主武器 [Q]：{m.primaryWeapon.name}
+                          주무기 [Q]:{m.primaryWeapon.name}
                         </div>
                         <p className="text-xs text-[#A8A29E] mt-1">
                           {m.primaryWeapon.detailDesc}
@@ -160,7 +160,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                       </div>
                       <div className="p-3 rounded bg-[#161310] border border-[#382E26]">
                         <div className="text-xs font-bold text-[#FBBF24]">
-                          副武器 [E]：{m.secondaryWeapon.name}
+                          보조무기 [E]:{m.secondaryWeapon.name}
                         </div>
                         <p className="text-xs text-[#A8A29E] mt-1">
                           {m.secondaryWeapon.detailDesc}
@@ -185,7 +185,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                       {e.name}
                     </span>
                     <span className="text-xs font-mono-num text-[#A8A29E]">
-                      HP {e.maxHp} · 伤害 {e.damage}
+                      HP {e.maxHp} · 피해 {e.damage}
                     </span>
                   </div>
                   <div className="text-xs text-[#FBBF24]">{e.subtitle}</div>
@@ -218,13 +218,13 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
 
         {/* Footer */}
         <div className="px-6 py-3.5 bg-[#1C1814] border-t border-[#382E26] flex items-center justify-between text-xs text-[#A8A29E]">
-          <span>快捷键：[1/2/3] 切换神机 · [Q/E] 武器瞄准 · [R/T] 旋转璇玑 · [H] 司南推演提示</span>
+          <span>단축키: [1/2/3] 신기 전환 · [Q/E] 무기 조준 · [R/T] 선기 회전 · [H] 나침 추론 힌트</span>
           <button
             type="button"
             onClick={onClose}
             className="px-4 py-1.5 rounded bg-[#D97706] hover:bg-[#B45309] text-white font-semibold cursor-pointer"
           >
-            知晓兵法
+            병법 숙지
           </button>
         </div>
       </div>

@@ -320,7 +320,7 @@ export function drawGate(ctx: Ctx, time: number, glows: Glow[], dim: number, let
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   // The name plaque is for the title view; in play it would fight the wave heading above it.
-  if (lettered) ctx.fillText('观星台', 0, y - 143);
+  if (lettered) ctx.fillText('관성대', 0, y - 143);
   else {
     ctx.beginPath();
     ctx.arc(0, y - 144, 8, 0.7, 5.6);

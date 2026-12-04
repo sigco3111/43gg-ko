@@ -40,8 +40,8 @@ function loadInitialViewMode(): CatalogViewMode {
 }
 
 const SORT_MODE_OPTIONS: ReadonlyArray<{ id: CatalogSortMode; label: string; hint: string }> = [
-  { id: 'shuffle', label: '随机', hint: '每天为你重新随机排列一次' },
-  { id: 'newest', label: '最新', hint: '按上架时间从新到旧排列' },
+  { id: 'shuffle', label: '무작위', hint: '매일 새로 무작위로 섞어 보여줍니다' },
+  { id: 'newest', label: '최신', hint: '등록 시간 기준 최신순으로 정렬합니다' },
 ];
 
 function getBrowserStorage(): Storage | null {
@@ -942,7 +942,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
       counts.set(app.category, (counts.get(app.category) ?? 0) + 1);
     }
     const items: Array<{ id: CategoryFilter; label: string; count: number }> = [
-      { id: 'all', label: '全部', count: apps.length },
+      { id: 'all', label: '전체', count: apps.length },
     ];
     for (const cat of APP_CATEGORY_ORDER) {
       const count = counts.get(cat) ?? 0;
@@ -1027,11 +1027,11 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
           >
             <span className="font-display text-[22px] leading-none tracking-tight">43</span>
             <span className="font-display text-[20px] leading-none text-[#C2410C]">gg</span>
-            <span className="ml-1 text-sm font-bold text-[#1C1917]">大游戏</span>
+            <span className="ml-1 text-sm font-bold text-[#1C1917]">대형 게임</span>
           </button>
 
           <nav
-            aria-label="桌面游戏分类导航"
+            aria-label="데스크톱 게임 분류 내비게이션"
             className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#EFECE5] max-w-full overflow-x-auto"
           >
             {dynamicCategories.map((item) => {
@@ -1065,7 +1065,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#1C1917] hover:bg-[#C2410C] border border-transparent focus:outline-none focus-visible:bg-[#C2410C] text-xs font-semibold text-[#FAF8F4] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Play className="w-3 h-3 fill-current" aria-hidden="true" />
-              <span>{lastPlayedApp ? `继续 · ${lastPlayedApp.title}` : '随机开一局'}</span>
+              <span>{lastPlayedApp ? `이어하기 · ${lastPlayedApp.title}` : '무작위로 한 판 시작'}</span>
             </button>
           </div>
         </div>
@@ -1077,17 +1077,17 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <h1 className="text-xl sm:text-[26px] font-bold tracking-tight text-[#1C1917] leading-snug [text-wrap:balance]">
-                免安装点开即玩的独立大游戏大厅
+                설치 없이 바로 즐기는 독립 대형 게임 로비
               </h1>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#57534E]">
-                桌面和手机都能玩，进度自动保存在本地浏览器。也欢迎
+                데스크톱과 모바일 모두 지원하며 진행 상황은 브라우저에 자동 저장됩니다. 여러분의 게임 투고도 환영합니다:
                 <a
                   href={CONTRIBUTING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ml-0.5 font-medium text-[#1C1917] underline decoration-[#D6D0C4] underline-offset-[3px] hover:text-[#C2410C] hover:decoration-[#C2410C] focus:outline-none focus-visible:text-[#C2410C] focus-visible:decoration-[#C2410C] transition-colors"
                 >
-                  投稿你的游戏
+                  내 게임 투고하기
                 </a>
                 。
               </p>
@@ -1106,8 +1106,8 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                   data-testid="hub-search-input"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="搜索游戏或玩法"
-                  aria-label="搜索游戏名称或玩法"
+                  placeholder="게임 또는 플레이 방식 검색"
+                  aria-label="게임 이름 또는 플레이 방식 검색"
                   aria-keyshortcuts="/"
                   className="w-full h-9 pl-8 pr-8 rounded-lg bg-white border border-[#E4DFD5] hover:border-[#CFC7B8] focus:outline-none focus:border-[#C2410C] text-xs text-[#1C1917] placeholder:text-[#A8A29E] transition-colors"
                 />
@@ -1126,8 +1126,8 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                       setSearchQuery('');
                       searchInputRef.current?.focus();
                     }}
-                    aria-label="清空搜索词"
-                    title="清空搜索词"
+                    aria-label="검색어 지우기"
+                    title="검색어 지우기"
                     className="w-6 h-6 flex items-center justify-center rounded text-[#78716C] hover:text-[#1C1917] focus:outline-none focus-visible:text-[#C2410C] absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1137,7 +1137,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
 
               <div
                 role="group"
-                aria-label="排列顺序"
+                aria-label="정렬 순서"
                 className="inline-flex items-center gap-0.5 p-1 rounded-lg bg-[#EFECE5] shrink-0"
               >
                 {SORT_MODE_OPTIONS.map((option) => {
@@ -1164,14 +1164,14 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
 
               <div
                 role="group"
-                aria-label="目录排列视图"
+                aria-label="목록 보기"
                 className="inline-flex items-center gap-0.5 p-1 rounded-lg bg-[#EFECE5] shrink-0"
               >
                 <button
                   type="button"
                   data-testid="view-mode-grid"
-                  aria-label="卡片网格视图"
-                  title="卡片网格视图"
+                  aria-label="카드 격자 보기"
+                  title="카드 격자 보기"
                   aria-pressed={viewMode === 'grid'}
                   onClick={() => handleSelectViewMode('grid')}
                   className={`w-7 h-7 flex items-center justify-center rounded-md border transition-colors cursor-pointer focus:outline-none focus-visible:border-[#C2410C] ${
@@ -1185,8 +1185,8 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                 <button
                   type="button"
                   data-testid="view-mode-list"
-                  aria-label="紧凑列表视图"
-                  title="紧凑列表视图"
+                  aria-label="간단 목록 보기"
+                  title="간단 목록 보기"
                   aria-pressed={viewMode === 'list'}
                   onClick={() => handleSelectViewMode('list')}
                   className={`w-7 h-7 flex items-center justify-center rounded-md border transition-colors cursor-pointer focus:outline-none focus-visible:border-[#C2410C] ${
@@ -1204,7 +1204,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
           {/* Mobile & Narrow-Viewport Category Filter Strip */}
           <div
             role="group"
-            aria-label="移动游戏分类筛选"
+            aria-label="모바일 게임 분류 필터"
             className="md:hidden mt-4 flex items-center gap-1 p-1 rounded-lg bg-[#EFECE5] overflow-x-auto"
           >
             {dynamicCategories.map((item) => {
@@ -1234,26 +1234,26 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
         {/* Empty Search / Filter Result State */}
         {filteredApps.length === 0 ? (
           <section
-            aria-label="空筛选提示"
+            aria-label="빈 필터 안내"
             className="py-16 px-6 bg-white border border-[#E4DFD5] rounded-xl text-center"
           >
             <p className="text-sm font-semibold text-[#1C1917]">
-              没有找到匹配当前筛选条件的游戏
+              현재 필터 조건에 맞는 게임이 없습니다
             </p>
             <p className="mt-1 text-xs text-[#78716C]">
-              可以尝试更换关键词，或切回全部分类查看所有已收录作品。
+              다른 키워드를 시도하거나 전체 분류로 돌아가 등록된 모든 작품을 확인하세요.
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
               className="mt-4 inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#F2EFE9] hover:bg-[#E7E2D8] border border-[#D6D0C4] focus:outline-none focus-visible:border-[#C2410C] text-xs font-semibold text-[#1C1917] transition-colors cursor-pointer"
             >
-              显示全部游戏 ({apps.length})
+              전체 게임 보기 ({apps.length})
             </button>
           </section>
         ) : viewMode === 'grid' ? (
           /* Uniform Modular Auto-Scaling Grid: Scales seamlessly from 1 to 50+ games */
-          <section aria-label="游戏作品网格">
+          <section aria-label="게임 작품 격자">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredApps.map((app) => {
                 const progressText = hubSnapshot.progressByAppId[app.id] ?? null;
@@ -1303,9 +1303,9 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                           </p>
 
                           <p className="mt-2 text-[11px] text-[#78716C] truncate">
-                            作者 <span className="text-[#57534E]">{app.author}</span>
+                            제작 <span className="text-[#57534E]">{app.author}</span>
                             <span aria-hidden="true"> · </span>
-                            模型 <span className="text-[#57534E]">{app.model}</span>
+                            모델 <span className="text-[#57534E]">{app.model}</span>
                           </p>
                         </div>
 
@@ -1322,10 +1322,10 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
 
                           <span className="font-medium text-[#57534E] group-hover:text-[#1C1917] transition-colors shrink-0">
                             {isLastPlayed
-                              ? '上次游玩'
+                              ? '마지막 플레이'
                               : progressText
-                                ? '继续挑战'
-                                : '开始游戏'}
+                                ? '도전 이어가기'
+                                : '게임 시작'}
                           </span>
                         </div>
                       </div>
@@ -1338,7 +1338,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
         ) : (
           /* High-Density Swiss Index List View: Ideal as catalog grows to dozens of games */
           <section
-            aria-label="游戏作品列表"
+            aria-label="게임 작품 목록"
             className="bg-white border border-[#E4DFD5] rounded-xl divide-y divide-[#EFECE5] overflow-hidden"
           >
             {filteredApps.map((app) => {
@@ -1371,7 +1371,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                           {app.description}
                         </p>
                         <p className="mt-0.5 text-[11px] text-[#78716C] truncate">
-                          作者 {app.author} · 模型 {app.model}
+                          제작 {app.author} · 모델 {app.model}
                         </p>
                       </div>
                     </div>
@@ -1383,7 +1383,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                         </span>
                       )}
                       <span className="text-xs font-medium text-[#57534E] group-hover:text-[#1C1917] whitespace-nowrap">
-                        {isLastPlayed ? '继续上次' : '开始'}
+                        {isLastPlayed ? '이어하기' : '시작'}
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
@@ -1401,17 +1401,17 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
       <footer className="w-full border-t border-[#E4DFD5]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#78716C] tabular-nums">
           <span>
-            当前收录 {apps.length} 款作品
-            {savedAppsCount > 0 ? ` · 本机已存 ${savedAppsCount} 款进度` : ''}
+            현재 등록 {apps.length} 개 작품
+            {savedAppsCount > 0 ? ` · 이 기기에 저장된 진행 ${savedAppsCount} 개` : ''}
           </span>
-          <nav aria-label="项目链接" className="flex items-center gap-4">
+          <nav aria-label="프로젝트 링크" className="flex items-center gap-4">
             <a
               href={CONTRIBUTING_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#1C1917] focus:outline-none focus-visible:text-[#C2410C] transition-colors"
             >
-              投稿指南
+              투고 가이드
             </a>
             <a
               href={REPO_URL}
@@ -1419,7 +1419,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
               rel="noopener noreferrer"
               className="hover:text-[#1C1917] focus:outline-none focus-visible:text-[#C2410C] transition-colors"
             >
-              GitHub 源码
+              GitHub 소스
             </a>
           </nav>
         </div>

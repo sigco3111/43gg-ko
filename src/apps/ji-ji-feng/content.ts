@@ -6,8 +6,8 @@ import type { BoonId, BossKind, Difficulty, Lane } from './types.ts';
 
 /** 0 板 · 1 鼓 · 2 锣 · 3 钹 */
 export const LANE_COUNT = 4;
-export const LANE_NAMES = ['板', '鼓', '锣', '钹'] as const;
-export const LANE_MOVES = ['刺枪', '劈枪', '亮相', '架枪'] as const;
+export const LANE_NAMES = ['판', '북', '징', '바라'] as const;
+export const LANE_MOVES = ['찌르기', '쪼개기', '등장 자세', '막기'] as const;
 export const LANE_KEYS = ['D', 'F', 'J', 'K'] as const;
 export const LANE_DAMAGE = [10, 16, 14, 12] as const;
 export const LANE_POISE = [4, 12, 18, 6] as const;
@@ -48,8 +48,8 @@ export interface DifficultyDef {
 
 export const DIFFICULTY_DEFS: Record<Difficulty, DifficultyDef> = {
   casual: {
-    label: '轻松',
-    note: '板式更慢、鼓点更疏、判定更宽，漏板也不容易挨打',
+    label: '쉬움',
+    note: '박자 형식이 느리고 북점이 드물며 판정이 넓어 박을 놓쳐도 잘 맞지 않습니다',
     tempo: 0.88,
     perfect: 0.075,
     good: 0.15,
@@ -65,8 +65,8 @@ export const DIFFICULTY_DEFS: Record<Difficulty, DifficultyDef> = {
     maxTier: 2,
   },
   standard: {
-    label: '标准',
-    note: '推荐的初次体验：原谱板眼，杀气按句来',
+    label: '표준',
+    note: '처음 하기에 추천: 원보 박자, 살기는 구절마다',
     tempo: 1,
     perfect: 0.055,
     good: 0.11,
@@ -82,8 +82,8 @@ export const DIFFICULTY_DEFS: Record<Difficulty, DifficultyDef> = {
     maxTier: 3,
   },
   master: {
-    label: '宗师',
-    note: '板式更快、十六分不断、杀气更密，漏板立刻招来反扑',
+    label: '마스터',
+    note: '박자 형식이 빠르고 16분음표가 끊이지 않으며 살기가 더 빽빽해 박을 놓치면 곧바로 반격이 옵니다',
     tempo: 1.08,
     perfect: 0.04,
     good: 0.085,
@@ -115,24 +115,24 @@ export interface ActDef {
 }
 
 export const ACTS: ActDef[] = [
-  { title: '巡山', place: '第一折', boss: 'yaksha', hp: 8000, poise: 320, bpm: [88, 104, 120], tier: [1, 1, 2] },
-  { title: '盘蛇', place: '第二折', boss: 'serpent', hp: 10500, poise: 400, bpm: [100, 120, 140], tier: [1, 2, 2] },
-  { title: '鹏唳', place: '第三折', boss: 'peng', hp: 14000, poise: 500, bpm: [112, 134, 156], tier: [2, 2, 3] },
+  { title: '순산', place: '첫 마당', boss: 'yaksha', hp: 8000, poise: 320, bpm: [88, 104, 120], tier: [1, 1, 2] },
+  { title: '반사', place: '둘째 마당', boss: 'serpent', hp: 10500, poise: 400, bpm: [100, 120, 140], tier: [1, 2, 2] },
+  { title: '붕려', place: '셋째 마당', boss: 'peng', hp: 14000, poise: 500, bpm: [112, 134, 156], tier: [2, 2, 3] },
 ];
 
 export const BOSS_NAMES: Record<BossKind, string> = {
-  dummy: '练功木桩',
-  yaksha: '巡山夜叉',
-  serpent: '青鳞蟒',
-  peng: '金翅鹏王',
+  dummy: '연습용 목말뚝',
+  yaksha: '순산 야차',
+  serpent: '청린 구렁이',
+  peng: '금시 붕왕',
 };
 
 /** 板式名：速度越快叫得越急 */
 export function boardName(bpm: number): string {
-  if (bpm < 96) return '慢板';
-  if (bpm < 122) return '原板';
-  if (bpm < 146) return '快板';
-  return '急板';
+  if (bpm < 96) return '느린 박';
+  if (bpm < 122) return '원박';
+  if (bpm < 146) return '빠른 박';
+  return '급박';
 }
 
 export interface BoonDef {
@@ -142,15 +142,15 @@ export interface BoonDef {
 }
 
 export const BOON_DEFS: Record<BoonId, BoonDef> = {
-  heavy: { name: '重槌', text: '鼓与长锤的伤害提高三成', max: 2 },
-  crisp: { name: '脆板', text: '板的伤害提高四成，命中多攒彩头', max: 2 },
-  gong: { name: '金锣', text: '锣削架势加倍，破防多撑一半', max: 1 },
-  cymbal: { name: '双钹', text: '架住杀气时回复气血', max: 2 },
-  steady: { name: '稳板', text: '每段第一次漏板不断连击', max: 1 },
-  tight: { name: '紧板', text: '急急风多打四拍，伤害再高一成', max: 1 },
-  broad: { name: '宽板', text: '判定窗口放宽两成', max: 2 },
-  guard: { name: '护身靠', text: '每折开场自带一层护身，抵一次杀气', max: 1 },
-  cheer: { name: '叫好', text: '彩头积累加快三成', max: 2 },
+  heavy: { name: '중추', text: '북과 긴 망치의 피해가 3할 오릅니다', max: 2 },
+  crisp: { name: '경쾌한 판', text: '판의 피해가 4할 오르고 명중 시 갈채를 더 쌓습니다', max: 2 },
+  gong: { name: '금징', text: '징이 자세를 두 배로 깎고 방어 파괴가 반 더 오래갑니다', max: 1 },
+  cymbal: { name: '쌍바라', text: '살기를 막아 내면 체력을 회복합니다', max: 2 },
+  steady: { name: '안정 박', text: '단마다 첫 번째 놓친 박은 콤보를 끊지 않습니다', max: 1 },
+  tight: { name: '급한 박', text: '급급풍이 네 박 늘고 피해가 1할 더 오릅니다', max: 1 },
+  broad: { name: '넓은 박', text: '판정 범위가 2할 넓어집니다', max: 2 },
+  guard: { name: '호신 갑옷', text: '마당마다 시작에 호신 한 겹이 있어 살기를 한 번 막아 줍니다', max: 1 },
+  cheer: { name: '환호', text: '갈채 축적이 3할 빨라집니다', max: 2 },
 };
 
 export const BOON_IDS = Object.keys(BOON_DEFS) as BoonId[];
@@ -163,24 +163,24 @@ export interface TutorialStep {
 
 export const TUTORIAL_STEPS: TutorialStep[] = [
   {
-    title: '试槌',
-    desktop: '按 D、F、J、K 各敲一下，四件家伙都要响。',
-    touch: '点一下台口的板、鼓、锣、钹，四件家伙都要响。',
+    title: '시험 망치',
+    desktop: 'D, F, J, K를 한 번씩 쳐서 네 악기를 모두 울리세요.',
+    touch: '무대 입구의 판, 북, 징, 바라를 한 번씩 눌러 네 악기를 모두 울리세요.',
   },
   {
-    title: '打板眼',
-    desktop: '鼓点落到线上时敲对应的键，合拍打中 4 个。长条是长锤，按住别松。',
-    touch: '鼓点落到线上时点对应的家伙，合拍打中 4 个。长条是长锤，按住别松。',
+    title: '박 치기',
+    desktop: '북점이 선에 닿을 때 해당 키를 치고 박자에 맞게 4개를 맞히세요. 긴 막대는 긴 망치이니 누른 채 놓지 마세요.',
+    touch: '북점이 선에 닿을 때 해당 악기를 누르고 박자에 맞게 4개를 맞히세요. 긴 막대는 긴 망치이니 누른 채 놓지 마세요.',
   },
   {
-    title: '架杀气',
-    desktop: '红色杀气冲你来时，用 K（钹）架住它。',
-    touch: '红色杀气冲你来时，点钹架住它。',
+    title: '살기 막기',
+    desktop: '붉은 살기가 날아올 때 K (바라)로 막으세요.',
+    touch: '붉은 살기가 날아올 때 바라를 눌러 막으세요.',
   },
   {
-    title: '满堂彩',
-    desktop: '彩头满了，按空格叫好，开一段急急风。',
-    touch: '彩头满了，点「叫好」开一段急急风。',
+    title: '만당 갈채',
+    desktop: '갈채가 가득 찼습니다. Space로 환호해 급급풍 한 대목을 시작하세요.',
+    touch: '갈채가 가득 찼습니다. 「환호」를 눌러 급급풍 한 대목을 시작하세요.',
   },
 ];
 
@@ -198,25 +198,25 @@ export interface Phrase {
 }
 
 export const PHRASES: Phrase[] = [
-  { id: 'qitou', name: '起头', tier: 1, kill: false, bars: ['2 . . . 1 . . . 3 . . . 4 . . .'] },
-  { id: 'sijitou', name: '四击头', tier: 1, kill: false, bars: ['2 . 1 . 3 . . . 4 . 3 . 1 . . .'] },
-  { id: 'chongtou', name: '冲头', tier: 1, kill: false, bars: ['1 . 2 . 1 . 2 . 3 . . . 4 . . .'] },
-  { id: 'choutou', name: '抽头', tier: 1, kill: false, bars: ['2 . . 1 . . 2 . 3 . . . 4 . 1 .'] },
-  { id: 'changchui', name: '长锤', tier: 1, kill: false, bars: ['R2 = = = = = = = 3 . . . 4 . . .'] },
-  { id: 'jiaoban', name: '叫板', tier: 1, kill: true, bars: ['1 . 2 . 3 . . . K . . . 4 . 3 .'] },
-  { id: 'shoutou', name: '收头', tier: 1, kill: false, bars: ['2 . 1 . 3 . 4 . 13 . . . . . . .'] },
+  { id: 'qitou', name: '시작', tier: 1, kill: false, bars: ['2 . . . 1 . . . 3 . . . 4 . . .'] },
+  { id: 'sijitou', name: '사격두', tier: 1, kill: false, bars: ['2 . 1 . 3 . . . 4 . 3 . 1 . . .'] },
+  { id: 'chongtou', name: '충두', tier: 1, kill: false, bars: ['1 . 2 . 1 . 2 . 3 . . . 4 . . .'] },
+  { id: 'choutou', name: '추두', tier: 1, kill: false, bars: ['2 . . 1 . . 2 . 3 . . . 4 . 1 .'] },
+  { id: 'changchui', name: '긴 망치', tier: 1, kill: false, bars: ['R2 = = = = = = = 3 . . . 4 . . .'] },
+  { id: 'jiaoban', name: '규판', tier: 1, kill: true, bars: ['1 . 2 . 3 . . . K . . . 4 . 3 .'] },
+  { id: 'shoutou', name: '수두', tier: 1, kill: false, bars: ['2 . 1 . 3 . 4 . 13 . . . . . . .'] },
 
-  { id: 'jijifeng', name: '急急风', tier: 2, kill: false, bars: ['2 1 2 1 2 1 2 1 3 . 4 . 2 1 2 1'] },
-  { id: 'gunxiuqiu', name: '滚绣球', tier: 2, kill: false, bars: ['R2 = = = 1 . 2 . R1 = = = 3 . 4 .'] },
-  { id: 'dieban', name: '叠板', tier: 2, kill: false, bars: ['2 . 1 2 . 1 2 . 3 . 4 3 . 4 . .'] },
-  { id: 'shuangjiaoban', name: '双叫板', tier: 2, kill: true, bars: ['K . . . 4 . 3 . K . . . 2 . 1 .'] },
-  { id: 'guomen', name: '过门', tier: 2, kill: false, bars: ['2 2 . 1 1 . 3 3 . 4 4 . 13 . . .'] },
-  { id: 'luanchui', name: '乱锤', tier: 2, kill: false, bars: ['1 2 3 4 1 2 3 4 2 . 3 . 14 . . .'] },
+  { id: 'jijifeng', name: '급급풍', tier: 2, kill: false, bars: ['2 1 2 1 2 1 2 1 3 . 4 . 2 1 2 1'] },
+  { id: 'gunxiuqiu', name: '곤수구', tier: 2, kill: false, bars: ['R2 = = = 1 . 2 . R1 = = = 3 . 4 .'] },
+  { id: 'dieban', name: '첩판', tier: 2, kill: false, bars: ['2 . 1 2 . 1 2 . 3 . 4 3 . 4 . .'] },
+  { id: 'shuangjiaoban', name: '쌍규판', tier: 2, kill: true, bars: ['K . . . 4 . 3 . K . . . 2 . 1 .'] },
+  { id: 'guomen', name: '과문', tier: 2, kill: false, bars: ['2 2 . 1 1 . 3 3 . 4 4 . 13 . . .'] },
+  { id: 'luanchui', name: '난추', tier: 2, kill: false, bars: ['1 2 3 4 1 2 3 4 2 . 3 . 14 . . .'] },
 
-  { id: 'sibian', name: '撕边', tier: 3, kill: false, bars: ['R1 = = = = = = = R2 = = = = = = ='] },
-  { id: 'santonggu', name: '三通鼓', tier: 3, kill: true, bars: ['2 2 2 . 2 2 2 . 13 . 4 . K . . .'] },
-  { id: 'fenghuolun', name: '风火轮', tier: 3, kill: true, bars: ['2 1 3 1 4 1 3 1 2 1 3 1 4 . K .'] },
-  { id: 'shousha', name: '收煞', tier: 3, kill: true, bars: ['K . K . 4 . 3 . 2 2 2 2 13 . . .'] },
+  { id: 'sibian', name: '사변', tier: 3, kill: false, bars: ['R1 = = = = = = = R2 = = = = = = ='] },
+  { id: 'santonggu', name: '삼통고', tier: 3, kill: true, bars: ['2 2 2 . 2 2 2 . 13 . 4 . K . . .'] },
+  { id: 'fenghuolun', name: '풍화륜', tier: 3, kill: true, bars: ['2 1 3 1 4 1 3 1 2 1 3 1 4 . K .'] },
+  { id: 'shousha', name: '수살', tier: 3, kill: true, bars: ['K . K . 4 . 3 . 2 2 2 2 13 . . .'] },
 ];
 
 /** 带教局固定轮播：保证杀气与长锤都会出现 */

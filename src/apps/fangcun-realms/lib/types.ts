@@ -7,9 +7,9 @@ export const BOT_LEVELS = ['EASY', 'NORMAL', 'HARD'] as const;
 export type BotLevel = (typeof BOT_LEVELS)[number];
 
 export const BOT_LEVEL_LABELS: Readonly<Record<BotLevel, string>> = {
-  EASY: '轻松',
-  NORMAL: '标准',
-  HARD: '宗师',
+  EASY: '쉬움',
+  NORMAL: '표준',
+  HARD: '마스터',
 };
 
 export type ClientView = Omit<PublicGameView, 'log' | 'actions'> & {

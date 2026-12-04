@@ -31,7 +31,7 @@ export function saveStageRecord(record: StageRecord): void {
 export const BUILTIN_TUNING_PRESETS: TuningSetup[] = [
   DEFAULT_TUNING,
   {
-    name: '山地柏油竞技设定 (Tarmac Attack)',
+    name: '산악 아스팔트 경기 세팅 (Tarmac Attack)',
     drivetrain: 'AWD',
     finalDriveRatio: 0.94,
     frontSpringRate: 62,
@@ -45,7 +45,7 @@ export const BUILTIN_TUNING_PRESETS: TuningSetup[] = [
     tireCompound: 'tarmac_dry',
   },
   {
-    name: '北欧冰雪飘移设定 (Snow & Ice)',
+    name: '북유럽 눈얼음 드리프트 세팅 (Snow & Ice)',
     drivetrain: 'AWD',
     finalDriveRatio: 1.08,
     frontSpringRate: 34,
@@ -59,7 +59,7 @@ export const BUILTIN_TUNING_PRESETS: TuningSetup[] = [
     tireCompound: 'snow',
   },
   {
-    name: 'Group B 后驱猛兽 (RWD Oversteer)',
+    name: 'Group B 후륜 야수 (RWD Oversteer)',
     drivetrain: 'RWD',
     finalDriveRatio: 1.02,
     frontSpringRate: 46,
@@ -73,7 +73,7 @@ export const BUILTIN_TUNING_PRESETS: TuningSetup[] = [
     tireCompound: 'gravel',
   },
   {
-    name: 'JWRC 前驱紧凑钢炮 (FWD Kit Car)',
+    name: 'JWRC 전륜 컴팩트 강철포 (FWD Kit Car)',
     drivetrain: 'FWD',
     finalDriveRatio: 1.12,
     frontSpringRate: 48,

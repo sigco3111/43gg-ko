@@ -39,7 +39,7 @@ function defaultSeatsFromMeta(meta: FcMetaSave): SeatConfig[] {
   }
   const botCount = Math.max(1, Math.min(5, meta.preferredBotCount || 1));
   return [
-    { isBot: false, name: meta.preferredName || '山人' },
+    { isBot: false, name: meta.preferredName || '산인' },
     ...Array.from({ length: botCount }, (): SeatConfig => ({ isBot: true, botLevel: meta.preferredDifficulty })),
   ];
 }

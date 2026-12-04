@@ -218,17 +218,17 @@ test('workspace enforces vendored KFL skill, AGENTS.md memory bank, kfl-spec.md,
   );
 
   const readme = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
-  assert.match(readme, /月镜庭/);
+  assert.match(readme, /월경정/);
   assert.match(readme, /Kimi K3\.1 Pro/);
-  assert.match(readme, /墨刃：一闪/);
-  assert.match(readme, /天枢浑仪/);
-  assert.match(readme, /吉星包租公/);
+  assert.match(readme, /묵인: 일섬/);
+  assert.match(readme, /천추혼의/);
+  assert.match(readme, /길성 임대왕/);
   assert.match(readme, /CHRONO STAGE/);
-  assert.match(readme, /经纬铁道/);
-  assert.match(readme, /方寸山河/);
-  assert.match(readme, /寸阴/);
-  assert.match(readme, /炽穹弹炉/);
-  assert.match(readme, /回响圣咏/);
+  assert.match(readme, /경위철도/);
+  assert.match(readme, /방촌산하/);
+  assert.match(readme, /촌음/);
+  assert.match(readme, /치궁탄로/);
+  assert.match(readme, /회향성가/);
   assert.match(readme, /skills\/kasidia-frontend-law\/SKILL\.md/);
   assert.match(readme, /AGENTS\.md/);
   assert.doesNotMatch(readme, /README_zh\.md/);
@@ -332,27 +332,27 @@ test('hubProgress reads real local milestones safely and ignores unplayed or mal
 
   const snap = readHubSnapshot(VALID_IDS, mockStorage);
   assert.equal(snap.lastPlayedAppId, 'xuanji-breach');
-  assert.match(snap.progressByAppId['symphony-raid'], /已讨伐通关 1 次 · 终曲返场 \+2/);
-  assert.match(snap.progressByAppId['ember-forge'], /已通关 1 次 · 最高 3120 分/);
-  assert.match(snap.progressByAppId['inch-of-shade'], /已叼到 2 \/ 20 条鱼干 · 「妙」印 1/);
-  assert.match(snap.progressByAppId['moon-mirror'], /已唤醒 2 \/ 9 座夜庭/);
-  assert.match(snap.progressByAppId['xuanji-breach'], /已破阵通关 1 次/);
-  assert.match(snap.progressByAppId['ink-blade'], /解锁至第 3 幕/);
+  assert.match(snap.progressByAppId['symphony-raid'], /토벌 클리어 1 회 · 종곡 앙코르 \+2/);
+  assert.match(snap.progressByAppId['ember-forge'], /클리어 1 회 · 최고 3120 점/);
+  assert.match(snap.progressByAppId['inch-of-shade'], /물어온 생선 2 \/ 20 마리 · 「묘」 인장 1/);
+  assert.match(snap.progressByAppId['moon-mirror'], /깨운 정원 2 \/ 9개 밤 정원/);
+  assert.match(snap.progressByAppId['xuanji-breach'], /파진 클리어 1 회/);
+  assert.match(snap.progressByAppId['ink-blade'], /해금 제 3 막/);
   assert.equal(snap.progressByAppId['astral-orrery'], undefined);
-  assert.match(snap.progressByAppId['lucky-landlord'], /第 4 周期收租进行中/);
-  assert.match(snap.progressByAppId['chrono-stage'], /已刷新 2 \/ 6 站/);
-  assert.match(snap.progressByAppId['meridian-rails'], /已胜出 1 局/);
-  assert.match(snap.progressByAppId['fangcun-realms'], /第 7 回合拼地块中/);
+  assert.match(snap.progressByAppId['lucky-landlord'], /제 4 주기 월세 수금 진행 중/);
+  assert.match(snap.progressByAppId['chrono-stage'], /갱신 2 \/ 6개 스테이지/);
+  assert.match(snap.progressByAppId['meridian-rails'], /승리 1 판/);
+  assert.match(snap.progressByAppId['fangcun-realms'], /제 7 라운드 타일 맞추는 중/);
   assert.equal(snap.progressByAppId['ticket-to-ride-europe'], undefined);
 
   // Once migrated, the new key wins over a stale legacy copy.
   store.set('43gg.meridian_rails.meta.v1', JSON.stringify({ gamesPlayed: 5, victories: 3, bestScore: 150 }));
-  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['meridian-rails'], /已胜出 3 局 · 最高 150 分/);
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['meridian-rails'], /승리 3 판 · 최고 150 점/);
 
   // A last-played record left under an old id follows the alias.
   recordLastPlayedApp('carcassonne-bigbox', mockStorage);
   assert.equal(readHubSnapshot(VALID_IDS, mockStorage).lastPlayedAppId, 'fangcun-realms');
-  assert.equal(snap.progressByAppId['mistlight-voyage'], '已通航 2 片海域 · 收集 5 枚星');
+  assert.equal(snap.progressByAppId['mistlight-voyage'], '개통한 해역 2 곳 · 수집 5 개 별');
 
   // Unknown app ID in last_played is safely ignored
   recordLastPlayedApp('nonexistent-game', mockStorage);
@@ -387,16 +387,16 @@ test('filterWorkspaceApps scales across arbitrary N future games, categories, an
   const countIn = (category: 'all' | AppCategory, query: string) =>
     filterWorkspaceApps(APP_REGISTRY, category, query).length;
 
-  assert.equal(APP_CATEGORY_LABELS.puzzle, '解谜');
-  assert.equal(APP_CATEGORY_LABELS.roguelike, '肉鸽');
+  assert.equal(APP_CATEGORY_LABELS.puzzle, '퍼즐');
+  assert.equal(APP_CATEGORY_LABELS.roguelike, '로그라이크');
   assert.equal(filterWorkspaceApps(extendedCatalog, 'all', '').length, APP_REGISTRY.length + 2);
   assert.equal(filterWorkspaceApps(extendedCatalog, 'puzzle', '').length, countIn('puzzle', '') + 1);
   assert.equal(filterWorkspaceApps(extendedCatalog, 'all', 'zzq-alpha').length, 1);
   assert.equal(filterWorkspaceApps(extendedCatalog, 'roguelike', 'zzq').length, 1);
-  assert.equal(filterWorkspaceApps(extendedCatalog, 'all', '肉鸽').length, countIn('all', '肉鸽') + 1);
-  assert.equal(filterWorkspaceApps(extendedCatalog, 'strategy', '罗盘').length, countIn('strategy', '罗盘'));
-  assert.ok(countIn('strategy', '罗盘') >= 1);
-  assert.equal(filterWorkspaceApps(extendedCatalog, 'all', '不存在的游戏词条').length, 0);
+  assert.equal(filterWorkspaceApps(extendedCatalog, 'all', '로그라이크').length, countIn('all', '로그라이크') + 1);
+  assert.equal(filterWorkspaceApps(extendedCatalog, 'strategy', '타일 맞추기').length, countIn('strategy', '타일 맞추기'));
+  assert.ok(countIn('strategy', '타일 맞추기') >= 1);
+  assert.equal(filterWorkspaceApps(extendedCatalog, 'all', '존재하지않는게임').length, 0);
 });
 
 test('hub reads 急急风 progress from its own save namespace and ignores an unplayed save', async () => {
@@ -410,10 +410,10 @@ test('hub reads 急急风 progress from its own save namespace and ignores an un
   assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], undefined);
 
   store.set('43gg.ji_ji_feng.meta.v1', JSON.stringify({ runs: 2, victories: 0, bestScore: 1840, furthest: 2 }));
-  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], /最远唱到第 2 折 · 最高 1840 分/);
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], /최대 도달 제 2 마당 · 최고 1840 점/);
 
   store.set('43gg.ji_ji_feng.meta.v1', JSON.stringify({ runs: 5, victories: 2, bestScore: 4120, furthest: 3 }));
-  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], /已唱完三折 2 次 · 最高 4120 分/);
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], /세 마당 완창 2 회 · 최고 4120 점/);
 
   store.set('43gg.ji_ji_feng.meta.v1', '{broken');
   assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], undefined);
@@ -430,14 +430,14 @@ test('hub reads 叮咚大厦 progress from its own save namespace and ignores an
   assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], undefined);
 
   store.set('43gg.ding_dong_tower.meta.v1', JSON.stringify({ runs: 3, victories: 0, bestTips: 620, bestDay: 5 }));
-  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /最远营业到第 5 天 · 最高小费 620/);
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /최대 영업 제 5 일차 · 최고 팁 620/);
 
   store.set('43gg.ding_dong_tower.meta.v1', JSON.stringify({ runs: 6, victories: 2, bestTips: 1480, bestDay: 9 }));
-  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /已撑过整周 2 次 · 最高小费 1480/);
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /한 주 버티기 2 회 · 최고 팁 1480/);
 
   // 未结算的存档优先显示「营业中」
   store.set('43gg.ding_dong_tower.run.v1', JSON.stringify({ day: 4, tips: 310 }));
-  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /第 4 天营业中 · 小费 310/);
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /제 4 일차 영업 중 · 팁 310/);
 
   store.delete('43gg.ding_dong_tower.run.v1');
   store.set('43gg.ding_dong_tower.meta.v1', '{broken');

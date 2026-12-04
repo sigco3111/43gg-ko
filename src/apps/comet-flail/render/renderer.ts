@@ -226,7 +226,7 @@ export class Renderer {
         case 'block':
           fx.sparks(e.x, e.y, 34, 16, 380, '#ffe3a0');
           fx.ring(e.x, e.y, 36, '#ffe3a0', 0.25, 3);
-          fx.text(e.x, e.y, 78, '格挡', '#ffe3a0', 18);
+          fx.text(e.x, e.y, 78, '막기', '#ffe3a0', 18);
           this.shake(0.12);
           break;
         case 'throw':
@@ -234,7 +234,7 @@ export class Renderer {
           if (e.perfect) {
             fx.flash(e.x, e.y, 62, 'cyan', 0.18);
             fx.sparks(e.x, e.y, 26, 18, 520, '#fff5da', s.star.vx, s.star.vy);
-            fx.text(s.hero.x, s.hero.y, 96, '顺势', '#ffe08a', 22);
+            fx.text(s.hero.x, s.hero.y, 96, '기세', '#ffe08a', 22);
             this.shock(e.x, e.y, 0.55);
             this.fringe = Math.max(this.fringe, 0.55);
             this.shake(0.18);
@@ -245,7 +245,7 @@ export class Renderer {
             fx.ring(e.x, e.y, 78, '#ffe9a8', 0.34, 6);
             fx.flash(e.x, e.y, 76, 'gold', 0.24);
             fx.sparks(e.x, e.y, 30, 16, 340, '#ffe9a8');
-            fx.text(e.x, e.y, 96, '接星', '#9ff0ff', 22);
+            fx.text(e.x, e.y, 96, '별 받기', '#9ff0ff', 22);
             this.shock(e.x, e.y, 0.32);
           } else fx.sparks(e.x, e.y, 30, 4, 140, '#e8c27a');
           break;
@@ -314,13 +314,13 @@ export class Renderer {
         case 'crack':
           fx.chunks(e.x, e.y, ['#a3bbae', '#5d7470', '#8dffd8'], 30, 0, 0);
           fx.flash(e.x, e.y, 200, 'jade', 0.4);
-          fx.text(e.x, e.y, 160, e.left > 0 ? '裂甲' : '石甲崩解', '#9dffdb', 28);
+          fx.text(e.x, e.y, 160, e.left > 0 ? '갑옷 균열' : '석갑 붕괴', '#9dffdb', 28);
           this.shock(e.x, e.y, 0.9);
           this.shake(0.45);
           break;
         case 'stun':
           fx.embers(e.x, e.y, 90, 20, 'jade', 200);
-          fx.text(e.x, e.y, 130, '破绽', '#9dffdb', 26);
+          fx.text(e.x, e.y, 130, '빈틈', '#9dffdb', 26);
           break;
         case 'roar':
           fx.ring(e.x, e.y, 340, e.kind === 'lion' ? '#9dffdb' : '#c3a4ff', 0.75, 9);
@@ -339,7 +339,7 @@ export class Renderer {
         case 'deflect':
           fx.ring(e.x, e.y, 46, '#d9c6ff', 0.25, 4);
           fx.sparks(e.x, e.y, 28, 12, 330, '#e7d9ff');
-          fx.text(e.x, e.y, 66, '弹返', '#e2d2ff', 18);
+          fx.text(e.x, e.y, 66, '되받아침', '#e2d2ff', 18);
           break;
         case 'heal':
           fx.embers(e.x, e.y, 20, 8, 'jade', 80);

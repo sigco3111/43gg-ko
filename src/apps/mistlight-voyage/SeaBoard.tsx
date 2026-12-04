@@ -444,7 +444,7 @@ export function SeaBoard({
                 left: `${(p.x / 640) * 100}%`,
                 top: `${(p.y / 600) * 100}%`,
               }}
-              aria-label={`${coordinate(tile)} ${TILE_NAMES[tile.kind]}，${position.turns[tile.id] ? '反斜向' : '正斜向'}，旋转`}
+              aria-label={`${coordinate(tile)} ${TILE_NAMES[tile.kind]}，${position.turns[tile.id] ? '역사선 방향' : '정사선 방향'}, 회전`}
               aria-pressed={selected === tile.id}
               data-tower={tile.id}
               onPointerEnter={(event) => {
@@ -472,11 +472,11 @@ export function SeaBoard({
           );
         })}
       <span className="ml-sr-only">
-        已接通 {light.lit.length} 座，共 {level.beacons.length} 座灯塔。
+        연결됨 {light.lit.length} 개, 총 {level.beacons.length} 개 등대.
         {level.beacons
           .map(
             (beacon) =>
-              `${coordinate(beacon)} ${LIGHT_NAMES[beacon.color]}灯塔${light.lit.includes(beacon.id) ? '已接通' : '未接通'}`,
+              `${coordinate(beacon)} ${LIGHT_NAMES[beacon.color]}등대${light.lit.includes(beacon.id) ? '연결됨' : '미연결'}`,
           )
           .join('，')}
       </span>

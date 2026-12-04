@@ -3,7 +3,7 @@ import type { Rotation, TileDef } from './engine/index.ts';
 import { rotatePoint, tileShape } from './lib/tileGeometry.ts';
 
 const GOOD_COLORS = { WINE: '#8a2f3c', WHEAT: '#c08a2b', CLOTH: '#3f7f8a' } as const;
-const GOOD_LETTER = { WINE: '酒', WHEAT: '粮', CLOTH: '丝' } as const;
+const GOOD_LETTER = { WINE: '술', WHEAT: '곡', CLOTH: '실' } as const;
 const FLIGHT_ANGLE: Record<string, number> = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
 
 /** A city's banner (counts as a pennant for scoring). */
@@ -133,7 +133,7 @@ export const TileArt = memo(function TileArt({ def, rotation }: { def: TileDef; 
         <g>
           <rect x={41} y={41} width={18} height={18} rx={3} fill="#b8432b" stroke="#fff4e0" strokeWidth={1.4} transform="rotate(45 50 50)" />
           <text x={50} y={53.5} fontSize={8.5} fontWeight="bold" textAnchor="middle" fill="#fff4e0" transform={upright(50, 50)}>
-            {def.cropCircle === 'RAKE' ? '镰' : def.cropCircle === 'CLUB' ? '杖' : '旗'}
+            {def.cropCircle === 'RAKE' ? '낫' : def.cropCircle === 'CLUB' ? '지' : '기'}
           </text>
         </g>
       )}

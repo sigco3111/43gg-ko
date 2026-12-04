@@ -11,8 +11,8 @@ const SHADOW_LEN = (delta: number) => (delta > 0 ? 34 : delta === 0 ? 25 : 15);
 export function shadowRuleText(phase: PhaseIndex): string {
   const def = PHASES[phase];
   const len =
-    def.lengthDelta > 0 ? '比物件长一格' : def.lengthDelta === 0 ? '与物件一样长' : '比物件短一格';
-  return `影子朝${def.shadowSide}，${len}`;
+    def.lengthDelta > 0 ? '물건보다 한 칸 긴' : def.lengthDelta === 0 ? '물건과 같은 길이의' : '물건보다 한 칸 짧은';
+  return `그림자 방향${def.shadowSide}，${len}`;
 }
 
 interface SunDialProps {
@@ -39,7 +39,7 @@ export const SunDial: React.FC<SunDialProps> = ({ phase, previewing, compact = f
       viewBox="0 0 220 122"
       className={compact ? 'h-[58px] w-auto shrink-0' : 'w-full h-auto'}
       role="img"
-      aria-label={`日晷：${PHASES[phase].name}，${shadowRuleText(phase)}`}
+      aria-label={`해시계:${PHASES[phase].name}，${shadowRuleText(phase)}`}
     >
       <defs>
         <radialGradient id="ios-dial-face" cx="50%" cy="10%" r="90%">
@@ -164,10 +164,10 @@ export const SunDial: React.FC<SunDialProps> = ({ phase, previewing, compact = f
         fontSize="9"
         fill={phase === 4 ? '#C2410C' : '#A8956F'}
       >
-        酉·日落
+        유시 · 일몰
       </text>
       <text x={cx + r + 4} y={cy - 8} textAnchor="middle" fontSize="9" fill="#A8956F">
-        东
+        동
       </text>
     </svg>
   );

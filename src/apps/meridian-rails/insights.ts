@@ -48,19 +48,19 @@ export function routeShortfall(route: RouteDefinition, hand: CardCounts, trainsR
   const trainsShort = trainsRemaining < route.length;
   let message: string;
   if (trainsShort) {
-    message = `剩余车厢不足：这条路线需要 ${route.length} 节，你只剩 ${trainsRemaining} 节。`;
+    message = `남은 객차가 부족합니다: 이 노선은 필요한 객차가 ${route.length} 량인데 당신은 남은 것이 ${trainsRemaining} 량뿐입니다.`;
   } else if (best.missing === 0) {
-    message = '手牌足够，可以占领。';
+    message = '손패가 충분하니 점령할 수 있습니다.';
   } else {
     const colorText =
       route.color === 'GRAY'
         ? best.color
-          ? `${CARD_COLOR_NAME[best.color]}牌`
-          : '任意一种颜色的牌'
-        : `${CARD_COLOR_NAME[route.color]}牌`;
-    message = `还差 ${best.missing} 张${colorText}（万能牌可代替任何颜色）。`;
+          ? `${CARD_COLOR_NAME[best.color]}와 같아서 추가로 내야 합니다:`
+          : '아무 색 카드 한 종류'
+        : `${CARD_COLOR_NAME[route.color]}와 같아서 추가로 내야 합니다:`;
+    message = `아직 모자란 수: ${best.missing} 목적지 승차권 고르기${colorText}(와일드 카드는 어떤 색이든 대신할 수 있습니다).`;
     if (route.requiredLocomotives > locomotives) {
-      message += `渡轮至少需要 ${route.requiredLocomotives} 张万能牌。`;
+      message += `여객선에는 최소 ${route.requiredLocomotives} 장의 와일드 카드가 필요합니다.`;
     }
   }
   return {

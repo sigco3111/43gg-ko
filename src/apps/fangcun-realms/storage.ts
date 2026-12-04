@@ -44,7 +44,7 @@ const DEFAULT_META: FcMetaSave = {
   gamesPlayed: 0,
   victories: 0,
   bestScore: 0,
-  preferredName: '山人',
+  preferredName: '산인',
   preferredDifficulty: 'NORMAL',
   preferredBotCount: 2,
   preferredExpansions: ['STREAM', 'HERMIT'],
@@ -126,7 +126,7 @@ export function loadFcMeta(storage: Storage | null = getStorage()): FcMetaSave {
       gamesPlayed: typeof parsed.gamesPlayed === 'number' && parsed.gamesPlayed >= 0 ? Math.floor(parsed.gamesPlayed) : 0,
       victories: typeof parsed.victories === 'number' && parsed.victories >= 0 ? Math.floor(parsed.victories) : 0,
       bestScore: typeof parsed.bestScore === 'number' ? Math.floor(parsed.bestScore) : 0,
-      preferredName: typeof parsed.preferredName === 'string' && parsed.preferredName.trim() ? parsed.preferredName.trim().slice(0, 16) : '山人',
+      preferredName: typeof parsed.preferredName === 'string' && parsed.preferredName.trim() ? parsed.preferredName.trim().slice(0, 16) : '산인',
       preferredDifficulty: diff,
       preferredBotCount: botCount,
       ...(preferredSeats ? { preferredSeats } : {}),
@@ -182,7 +182,7 @@ export function updateFcPreferences(
     patch.preferredSeats !== undefined ? sanitizePreferredSeats(patch.preferredSeats, diff) : prev.preferredSeats;
   const next: FcMetaSave = {
     ...prev,
-    ...(patch.preferredName !== undefined ? { preferredName: patch.preferredName.trim().slice(0, 16) || '山人' } : {}),
+    ...(patch.preferredName !== undefined ? { preferredName: patch.preferredName.trim().slice(0, 16) || '산인' } : {}),
     ...(patch.preferredDifficulty !== undefined ? { preferredDifficulty: patch.preferredDifficulty } : {}),
     ...(patch.preferredBotCount !== undefined
       ? { preferredBotCount: Math.min(6, Math.max(0, Math.floor(patch.preferredBotCount))) }

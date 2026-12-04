@@ -65,10 +65,10 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
 
   const handlingLabel =
     handlingScore < -18
-      ? `偏向推头 / 稳定入弯 (${handlingScore})`
+      ? `언더스티어 / 안정적 진입 (${handlingScore})`
       : handlingScore > 18
-        ? `偏向甩尾 / 车尾灵活 (+${handlingScore})`
-        : `中性均衡 / 四轮可控 (${handlingScore >= 0 ? `+${handlingScore}` : handlingScore})`;
+        ? `오버스티어 / 유연한 차 뒷부분 (+${handlingScore})`
+        : `뉴트럴 균형 / 4륜 제어 가능 (${handlingScore >= 0 ? `+${handlingScore}` : handlingScore})`;
 
   const damageZones: Array<
     'steering' | 'suspension' | 'engine' | 'gearbox' | 'tires' | 'lights'
@@ -78,17 +78,17 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
     <div
       className="absolute inset-0 z-40 flex items-center justify-center bg-[#090b0e]/92 p-4 pointer-events-auto"
       role="dialog"
-      aria-label="车辆调校与维修车间"
+      aria-label="차량 세팅과 정비 작업장"
     >
       <div className="w-full max-w-5xl max-h-[90vh] flex flex-col bg-[#0f1319] border border-slate-800 rounded-lg shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#0b0e13]">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-wide text-slate-100">
-              赛事维修区与机械调校台 (SERVICE PARK &amp; SETUP)
+              경기 정비 구역과 기계 세팅대 (SERVICE PARK &amp; SETUP)
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              每一项机械参数都会直接改变物理引擎中的载荷转移、轮胎滑移率与差速锁止特性
+              모든 기계 파라미터는 물리 엔진의 하중 이동, 타이어 슬립률, 디퍼렌셜 잠금 특성을 직접 바꿉니다
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  抢修车间 ({serviceMinutesLeft} min)
+                  긴급 수리 작업장 ({serviceMinutesLeft} min)
                 </button>
               )}
               <button
@@ -116,7 +116,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                底盘与传动调校
+                섀시와 구동 세팅
               </button>
               <button
                 type="button"
@@ -127,7 +127,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                外设曲线与领航员
+                입력 장치 곡선과 코드라이버
               </button>
             </div>
 
@@ -136,7 +136,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
               onClick={onClose}
               className="px-4 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 rounded transition-colors whitespace-nowrap shrink-0"
             >
-              返回 (Esc)
+              돌아가기 (Esc)
             </button>
           </div>
         </div>
@@ -148,14 +148,14 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-[#141922] border border-slate-800 rounded">
                 <div>
                   <div className="text-sm font-semibold text-slate-200">
-                    赛段间限时维修预算 (Service Time Budget)
+                    스테이지 간 제한 정비 예산 (Service Time Budget)
                   </div>
                   <div className="text-xs text-slate-400 mt-0.5">
-                    总维修时间有限（45 分钟），请根据下一段路况优先修复致命部位（如夜间赛段务必保住车灯，高速赛段优先修转向与悬挂）。
+                    총 정비 시간이 한정(45분)되어 있으니 다음 구간 노면에 맞춰 치명적인 부위를 우선 수리하세요 (야간 스테이지에서는 반드시 라이트를 지키고, 고속 스테이지에서는 조향과 서스펜션을 먼저 수리).
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-xs text-slate-400">剩余可用工时</div>
+                  <div className="text-xs text-slate-400">남은 사용 가능 작업 시간</div>
                   <div className="font-mono-num text-2xl font-bold text-[#f59e0b]">
                     {serviceMinutesLeft} / 45 MIN
                   </div>
@@ -188,7 +188,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                                   : 'text-rose-400'
                             }`}
                           >
-                            完好度 {healthPct}% (损伤 {dmgPct}%)
+                            상태 {healthPct}% (손상 {dmgPct}%)
                           </span>
                         </div>
                         <p className="text-xs text-slate-400 mt-1">{info.descZh}</p>
@@ -208,7 +208,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
 
                       <div className="flex items-center justify-between pt-2 border-t border-slate-800/80">
                         <span className="font-mono-num text-xs text-slate-400">
-                          耗时：{info.costMin} 分钟
+                          소요:{info.costMin} 분
                         </span>
                         <button
                           type="button"
@@ -220,7 +220,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                               : 'bg-slate-800 text-slate-500 cursor-not-allowed'
                           }`}
                         >
-                          {dmgPct === 0 ? '状态完好' : `立即抢修 (-${info.costMin}m)`}
+                          {dmgPct === 0 ? '상태 양호' : `즉시 긴급 수리 (-${info.costMin}m)`}
                         </button>
                       </div>
                     </div>
@@ -236,7 +236,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 bg-[#131820] border border-slate-800 rounded">
                 <div className="lg:col-span-7 space-y-2">
                   <label className="block text-xs font-semibold text-slate-400">
-                    调校存档与厂队预设 (Setup Presets)
+                    세팅 저장과 워크스 팀 프리셋 (Setup Presets)
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {presets.map((p) => (
@@ -260,30 +260,30 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                   <div className="flex items-center gap-2 pt-2">
                     <input
                       type="text"
-                      aria-label="自定义调校档名称"
+                      aria-label="사용자 세팅 이름"
                       value={customName}
                       onChange={(e) => setCustomName(e.target.value)}
-                      placeholder="输入自定义调校名称..."
+                      placeholder="사용자 세팅 이름 입력..."
                       className="px-3 py-1.5 text-xs bg-[#090b0e] border border-slate-700 rounded text-slate-100 w-60"
                     />
                     <button
                       type="button"
                       onClick={() => {
-                        const clean = customName.trim() || '自定义赛段调校';
+                        const clean = customName.trim() || '사용자 스테이지 세팅';
                         const next = { ...tuning, name: clean };
                         onUpdateTuning(next);
                         onSavePreset(next);
                       }}
                       className="px-3.5 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 rounded transition-colors whitespace-nowrap shrink-0"
                     >
-                      保存当前调校成档
+                      현재 세팅을 저장
                     </button>
                   </div>
                 </div>
 
                 <div className="lg:col-span-5 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-slate-800 pt-3 lg:pt-0 lg:pl-5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">动态转向性格预测</span>
+                    <span className="text-slate-400">동적 조향 성향 예측</span>
                     <span className="font-mono-num font-semibold text-[#f59e0b]">
                       {handlingLabel}
                     </span>
@@ -298,9 +298,9 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     />
                   </div>
                   <div className="flex justify-between text-[11px] text-slate-400 mt-1">
-                    <span>推头稳定 (Understeer)</span>
-                    <span>中性 (Neutral)</span>
-                    <span>激进甩尾 (Oversteer)</span>
+                    <span>언더스티어 안정 (Understeer)</span>
+                    <span>뉴트럴 (Neutral)</span>
+                    <span>공격적 오버스티어 (Oversteer)</span>
                   </div>
                 </div>
               </div>
@@ -309,10 +309,10 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2.5">
                   <div className="text-sm font-semibold text-slate-100">
-                    驱动布局 (Drivetrain Architecture)
+                    구동 방식 (Drivetrain Architecture)
                   </div>
                   <p className="text-xs text-slate-400">
-                    四驱依靠重心转移与出弯牵引；后驱给油极易动力甩尾；前驱出弯推头明显、需靠收油或左脚刹车甩尾入弯。
+                    4륜은 무게 이동과 탈출 견인에 의존하고, 후륜은 가속 시 동력 오버스티어가 쉽게 나며, 전륜은 탈출 때 언더스티어가 뚜렷해 가속을 늦추거나 왼발 브레이크로 꼬리를 돌려 진입해야 합니다.
                   </p>
                   <div className="grid grid-cols-3 gap-2 pt-1">
                     {(['AWD', 'RWD', 'FWD'] as DrivetrainType[]).map((dt) => (
@@ -327,10 +327,10 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                         }`}
                       >
                         {dt === 'AWD'
-                          ? 'AWD 全时四驱'
+                          ? 'AWD 상시 4륜'
                           : dt === 'RWD'
-                            ? 'RWD 经典后驱'
-                            : 'FWD 竞技前驱'}
+                            ? 'RWD 클래식 후륜'
+                            : 'FWD 경기용 전륜'}
                       </button>
                     ))}
                   </div>
@@ -338,18 +338,18 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
 
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2.5">
                   <div className="text-sm font-semibold text-slate-100">
-                    轮胎配方选择 (Tire Compound)
+                    타이어 컴파운드 선택 (Tire Compound)
                   </div>
                   <p className="text-xs text-slate-400">
-                    选错胎抓地力将大幅惩罚（如干地胎上冰面几乎无法刹车，雪地钉胎跑干柏油胎面发飘）。
+                    잘못 고르면 그립이 크게 떨어집니다 (마른 노면 타이어로 빙판에 들어가면 거의 멈출 수 없고, 눈길 스터드 타이어로 마른 아스팔트를 달리면 노면에서 뜹니다).
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                     {(
                       [
-                        { id: 'gravel', label: '砂石拉力胎' },
-                        { id: 'tarmac_dry', label: '干地柏油胎' },
-                        { id: 'tarmac_wet', label: '湿地排水胎' },
-                        { id: 'snow', label: '北欧钉胎(Snow)' },
+                        { id: 'gravel', label: '자갈 랠리 타이어' },
+                        { id: 'tarmac_dry', label: '마른 노면 아스팔트 타이어' },
+                        { id: 'tarmac_wet', label: '젖은 노면 배수 타이어' },
+                        { id: 'snow', label: '북유럽 스터드 타이어 (Snow)' },
                       ] as Array<{ id: TireCompound; label: string }>
                     ).map((t) => (
                       <button
@@ -375,15 +375,15 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2">
                   <div className="flex justify-between text-xs">
                     <label htmlFor="slider-final-drive" className="font-semibold text-slate-200">
-                      主减速比 / 齿比疏密 (Final Drive Ratio)
+                      최종 감속비 / 기어비 촘촘함 (Final Drive Ratio)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">
                       {tuning.finalDriveRatio.toFixed(2)}x (
                       {tuning.finalDriveRatio > 1.05
-                        ? '密齿加速型'
+                        ? '촘촘한 기어 가속형'
                         : tuning.finalDriveRatio < 0.95
-                          ? '疏齿极速型'
-                          : '标准齿比'}
+                          ? '넓은 기어 최고속형'
+                          : '표준 기어비'}
                       )
                     </span>
                   </div>
@@ -400,7 +400,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     className="w-full accent-[#f59e0b]"
                   />
                   <p className="text-[11px] text-slate-400">
-                    调大(密齿)：提升陡坡与发夹弯出弯爆发力，但极速降低；调小(疏齿)：适合瑞典/威尔士高速直道。
+                    높이면 (촘촘한 기어): 급경사와 헤어핀 탈출 폭발력이 오르지만 최고 속도는 줄어듭니다. 낮추면 (넓은 기어): 스웨덴/웨일스의 고속 직선에 적합합니다.
                   </p>
                 </div>
 
@@ -408,10 +408,10 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2">
                   <div className="flex justify-between text-xs">
                     <label htmlFor="slider-torque-split" className="font-semibold text-slate-200">
-                      中央差速器前后扭矩分配 (AWD Torque Split)
+                      센터 디퍼렌셜 앞뒤 토크 배분 (AWD Torque Split)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">
-                      前 {Math.round(tuning.awdFrontTorqueSplit * 100)}% / 后{' '}
+                      앞 {Math.round(tuning.awdFrontTorqueSplit * 100)}% / 뒤{' '}
                       {Math.round((1 - tuning.awdFrontTorqueSplit) * 100)}%
                     </span>
                   </div>
@@ -432,7 +432,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     className="w-full accent-[#f59e0b]"
                   />
                   <p className="text-[11px] text-slate-400">
-                    后轮比例越高：给油越容易帮助车尾摆动过弯；前轮比例越高：出弯车头拉拽感更强更稳定。
+                    뒷바퀴 비율이 높을수록: 가속으로 차 뒷부분을 흔들며 코너를 돌기 쉽습니다. 앞바퀴 비율이 높을수록: 탈출 때 앞쪽이 끌어당기는 느낌이 강하고 안정적입니다.
                   </p>
                 </div>
 
@@ -440,7 +440,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2">
                   <div className="flex justify-between text-xs">
                     <label htmlFor="slider-front-spring" className="font-semibold text-slate-200">
-                      前悬挂弹簧刚度 (Front Spring Rate)
+                      전륜 서스펜션 스프링 강성 (Front Spring Rate)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">{tuning.frontSpringRate} kN/m</span>
                   </div>
@@ -458,7 +458,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                   />
                   <div className="flex justify-between text-xs pt-2">
                     <label htmlFor="slider-rear-spring" className="font-semibold text-slate-200">
-                      后悬挂弹簧刚度 (Rear Spring Rate)
+                      후륜 서스펜션 스프링 강성 (Rear Spring Rate)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">{tuning.rearSpringRate} kN/m</span>
                   </div>
@@ -475,7 +475,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     className="w-full accent-[#f59e0b]"
                   />
                   <p className="text-[11px] text-slate-400">
-                    “前软后硬”让车尾更活泼易甩尾；“前硬后软”增加车头抗俯仰支撑但容易推头。烂路宜偏软吸震。
+                    “앞은 부드럽게 뒤는 단단하게”는 차 뒷부분이 더 활발해 오버스티어가 쉬워지고, “앞은 단단하게 뒤는 부드럽게”는 앞쪽 피치 지지력이 늘지만 언더스티어가 나기 쉽습니다. 거친 길에서는 부드럽게 해 충격을 흡수하세요.
                   </p>
                 </div>
 
@@ -483,7 +483,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2">
                   <div className="flex justify-between text-xs">
                     <label htmlFor="slider-susp-travel" className="font-semibold text-slate-200">
-                      悬挂有效行程与车高 (Suspension Travel)
+                      서스펜션 유효 행정과 차고 (Suspension Travel)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">
                       {Math.round(tuning.suspensionTravel * 1000)} mm
@@ -503,7 +503,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                   />
                   <div className="flex justify-between text-xs pt-2">
                     <label htmlFor="slider-damping" className="font-semibold text-slate-200">
-                      避震压缩/回弹阻尼 (Damper Stiffness)
+                      댐퍼 압축/리바운드 감쇠 (Damper Stiffness)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">
                       {tuning.dampingStiffness.toFixed(2)}x
@@ -522,7 +522,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     className="w-full accent-[#f59e0b]"
                   />
                   <p className="text-[11px] text-slate-400">
-                    大跳坡与砂石赛段需增加行程（220-260mm）防止落地触底失控；柏油赛段降低车高提升侧倾响应。
+                    큰 점프 언덕과 자갈 스테이지에서는 착지 때 바닥에 닿아 제어를 잃지 않도록 행정을 늘리세요 (220~260mm). 아스팔트 스테이지에서는 차고를 낮춰 롤 반응을 높이세요.
                   </p>
                 </div>
 
@@ -530,10 +530,10 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2">
                   <div className="flex justify-between text-xs">
                     <label htmlFor="slider-brake-bias" className="font-semibold text-slate-200">
-                      前后刹车制动力平衡 (Front Brake Bias)
+                      앞뒤 브레이크 제동력 배분 (Front Brake Bias)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">
-                      前 {Math.round(tuning.brakeBiasFront * 100)}% / 后{' '}
+                      앞 {Math.round(tuning.brakeBiasFront * 100)}% / 뒤{' '}
                       {Math.round((1 - tuning.brakeBiasFront) * 100)}%
                     </span>
                   </div>
@@ -550,7 +550,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     className="w-full accent-[#f59e0b]"
                   />
                   <p className="text-[11px] text-slate-400">
-                    后移制动力（52%-56%）可在重刹入弯时让后轮轻微锁死帮助车头指向弯心（循迹刹车甩尾）。
+                    제동력을 뒤로 옮기면 (52%~56%) 강한 코너 진입 브레이킹에서 뒷바퀴가 살짝 잠겨 차 머리가 코너 중심을 향하도록 도와줍니다 (트레일 브레이킹 드리프트).
                   </p>
                 </div>
 
@@ -558,7 +558,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-2">
                   <div className="flex justify-between text-xs">
                     <label htmlFor="slider-tire-psi" className="font-semibold text-slate-200">
-                      轮胎冷态胎压 (Tire Pressure)
+                      타이어 냉간 공기압 (Tire Pressure)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">{tuning.tirePressurePsi} PSI</span>
                   </div>
@@ -576,7 +576,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                   />
                   <div className="flex justify-between text-xs pt-2">
                     <label htmlFor="slider-diff-lock" className="font-semibold text-slate-200">
-                      差速器锁止率 (Differential Lock)
+                      디퍼렌셜 잠금률 (Differential Lock)
                     </label>
                     <span className="font-mono-num text-[#f59e0b]">
                       {Math.round(tuning.diffLock * 100)}%
@@ -595,7 +595,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                     className="w-full accent-[#f59e0b]"
                   />
                   <p className="text-[11px] text-slate-400">
-                    冰雪/泥泞路面宜降低胎压（18-22 PSI）并提高差速锁止率；干燥柏油适合高胎压（29-33 PSI）。
+                    눈얼음·진흙 노면에서는 공기압을 낮추고 (18~22 PSI) 디퍼렌셜 잠금률을 높이세요. 마른 아스팔트에는 높은 공기압 (29~33 PSI)이 맞습니다.
                   </p>
                 </div>
               </div>
@@ -607,11 +607,11 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-3">
                   <div className="text-sm font-semibold text-slate-100">
-                    转向输入曲线与灵敏度 (Steering Calibration)
+                    조향 입력 곡선과 민감도 (Steering Calibration)
                   </div>
                   <div>
                     <div className="flex justify-between text-xs">
-                      <label htmlFor="in-sens" className="text-slate-300">转向灵敏度 (Sensitivity)</label>
+                      <label htmlFor="in-sens" className="text-slate-300">조향 민감도 (Sensitivity)</label>
                       <span className="font-mono-num text-[#f59e0b]">
                         {inputSettings.steerSensitivity.toFixed(2)}x
                       </span>
@@ -635,7 +635,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
 
                   <div>
                     <div className="flex justify-between text-xs">
-                      <label htmlFor="in-lin" className="text-slate-300">转向非线性指数 (Linearity)</label>
+                      <label htmlFor="in-lin" className="text-slate-300">조향 비선형 지수 (Linearity)</label>
                       <span className="font-mono-num text-[#f59e0b]">
                         {inputSettings.steerLinearity.toFixed(2)}
                       </span>
@@ -659,7 +659,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
 
                   <div>
                     <div className="flex justify-between text-xs">
-                      <label htmlFor="in-dz" className="text-slate-300">摇杆中心死区 (Deadzone)</label>
+                      <label htmlFor="in-dz" className="text-slate-300">스틱 중앙 데드존 (Deadzone)</label>
                       <span className="font-mono-num text-[#f59e0b]">
                         {Math.round(inputSettings.steerDeadzone * 100)}%
                       </span>
@@ -684,11 +684,11 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
 
                 <div className="p-4 bg-[#131820] border border-slate-800 rounded space-y-3">
                   <div className="text-sm font-semibold text-slate-100">
-                    线性扳机曲线与领航员播报 (Pedals &amp; Co-Driver)
+                    선형 트리거 곡선과 코드라이버 안내 (Pedals &amp; Co-Driver)
                   </div>
                   <div>
                     <div className="flex justify-between text-xs">
-                      <label htmlFor="in-thr" className="text-slate-300">油门踏板线性度 (Throttle Gamma)</label>
+                      <label htmlFor="in-thr" className="text-slate-300">스로틀 페달 선형도 (Throttle Gamma)</label>
                       <span className="font-mono-num text-[#f59e0b]">
                         {inputSettings.throttleGamma.toFixed(2)}
                       </span>
@@ -712,7 +712,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
 
                   <div>
                     <div className="flex justify-between text-xs">
-                      <label htmlFor="in-brk" className="text-slate-300">刹车踏板线性度 (Brake Gamma)</label>
+                      <label htmlFor="in-brk" className="text-slate-300">브레이크 페달 선형도 (Brake Gamma)</label>
                       <span className="font-mono-num text-[#f59e0b]">
                         {inputSettings.brakeGamma.toFixed(2)}
                       </span>
@@ -737,7 +737,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                   <div>
                     <div className="flex justify-between text-xs">
                       <label htmlFor="in-lead" className="text-slate-300">
-                        领航员路书提前量系数 (Pacenote Lead Time)
+                        코드라이버 페이스노트 선행 계수 (Pacenote Lead Time)
                       </label>
                       <span className="font-mono-num text-[#f59e0b]">
                         {inputSettings.pacenoteLeadScale.toFixed(2)}x
@@ -767,10 +767,10 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-sm font-semibold text-slate-100">
-                      换挡模式预设与驾驶辅助 (Transmission &amp; Assists)
+                      변속 모드 프리셋과 주행 보조 (Transmission &amp; Assists)
                     </div>
                     <p className="text-xs text-slate-400">
-                      物理引擎无任何隐藏车身稳定系统（ESP）。可一键切换「运动序列挡」或「硬核手排+离合」，赛段中也可按 G 键即时切换。
+                      물리 엔진에는 숨겨진 차체 안정 장치(ESP)가 전혀 없습니다. 「스포츠 시퀀셜」과 「하드코어 수동+클러치」를 한 번에 전환할 수 있으며, 스테이지 중에도 G 키로 즉시 바꿀 수 있습니다.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -785,7 +785,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                           : 'bg-[#0b0e13] text-slate-300 border-slate-700 hover:border-slate-500'
                       }`}
                     >
-                      运动序列挡 (自动换挡+防熄火)
+                      스포츠 시퀀셜 (자동 변속+시동 꺼짐 방지)
                     </button>
                     <button
                       type="button"
@@ -798,7 +798,7 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                           : 'bg-[#0b0e13] text-slate-300 border-slate-700 hover:border-slate-500'
                       }`}
                     >
-                      硬核手排 (手动 Q/E + Shift 离合)
+                      하드코어 수동 (수동 Q/E + Shift 클러치)
                     </button>
                   </div>
                 </div>
@@ -807,33 +807,33 @@ export const SetupAndGarageModal: React.FC<SetupAndGarageModalProps> = ({
                   {[
                     {
                       key: 'pacenoteAudioEnabled' as const,
-                      label: '领航员语音播报 (Co-Driver Voice)',
-                      desc: '实时合成人声路书与无线电提示音',
+                      label: '코드라이버 음성 안내 (Co-Driver Voice)',
+                      desc: '실시간 합성 음성 페이스노트와 무전 알림음',
                     },
                     {
                       key: 'pacenoteVisualEnabled' as const,
-                      label: '顶部屏幕路书条 (Visual Pacenotes)',
-                      desc: '显示 FIA 标准弯道等级图标与修饰提示',
+                      label: '상단 화면 페이스노트 바 (Visual Pacenotes)',
+                      desc: 'FIA 표준 코너 등급 아이콘과 보조 표시를 보여줍니다',
                     },
                     {
                       key: 'autoGearbox' as const,
-                      label: '智能序列自动换挡 (Auto Gearbox)',
-                      desc: '开启时仍可随时按 Q/E 人工干预抢挡并自动倒车',
+                      label: '지능형 시퀀셜 자동 변속 (Auto Gearbox)',
+                      desc: '켜져 있어도 Q/E로 언제든 수동으로 끼어들어 변속하고 자동 후진할 수 있습니다',
                     },
                     {
                       key: 'autoClutch' as const,
-                      label: '自动离合防熄火 (Auto Clutch)',
-                      desc: '关闭时陡坡/低转不踩 Shift 离合会导致引擎熄火',
+                      label: '자동 클러치 시동 꺼짐 방지 (Auto Clutch)',
+                      desc: '꺼두면 급경사나 저회전에서 Shift 클러치를 밟지 않을 때 엔진이 꺼집니다',
                     },
                     {
                       key: 'absAssist' as const,
-                      label: '防抱死刹车辅助 (ABS)',
-                      desc: '关闭时重刹锁死前轮会失去入弯转向能力',
+                      label: 'ABS 브레이크 보조 (ABS)',
+                      desc: '꺼두면 강한 브레이킹으로 앞바퀴가 잠겨 코너 진입 조향 능력을 잃습니다',
                     },
                     {
                       key: 'tcsAssist' as const,
-                      label: '牵引力控制辅助 (TCS)',
-                      desc: '关闭时可自由靠油门深浅控制甩尾滑移角',
+                      label: '트랙션 컨트롤 보조 (TCS)',
+                      desc: '꺼두면 스로틀 깊이로 드리프트 슬립 각을 자유롭게 조절할 수 있습니다',
                     },
                   ].map((item) => {
                     const checked = inputSettings[item.key];

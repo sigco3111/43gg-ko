@@ -47,7 +47,7 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="吉星包租公全图鉴与收租档案"
+      aria-label="길성 임대왕 전체 도감과 월세 기록"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1C1917]/45"
       onClick={onClose}
     >
@@ -58,16 +58,16 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
         {/* Header */}
         <header className="px-6 py-4 bg-white border-b border-[#E4DFD5] flex items-center justify-between gap-4 shrink-0">
           <div>
-            <h2 className="text-xl font-bold text-[#1C1917]">房东总账图鉴与荣誉档案</h2>
+            <h2 className="text-xl font-bold text-[#1C1917]">집주인 총장부 도감과 명예 기록</h2>
             <p className="text-xs text-[#78716C] mt-0.5 tabular-nums">
-              已收录符号 {discoveredSymSet.size}/{SYMBOLS.length} · 传家宝{' '}
-              {discoveredRelicSet.size}/{RELICS.length} · 最高阶梯 难度 {meta.unlockedAscension}
+              수록된 심볼 {discoveredSymSet.size}/{SYMBOLS.length} · 가보{' '}
+              {discoveredRelicSet.size}/{RELICS.length} · 최고 단계 난이도 {meta.unlockedAscension}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="关闭图鉴"
+            aria-label="도감 닫기"
             className="p-2 rounded-lg border border-[#E4DFD5] text-[#57534E] hover:text-[#1C1917] hover:bg-[#F2EFE9] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -79,10 +79,10 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
           <div className="flex items-center gap-1 p-1 bg-[#E7E2D8] rounded-lg">
             {(
               [
-                ['symbols', `符号图鉴 (${SYMBOLS.length})`],
-                ['relics', `传家宝印章 (${RELICS.length})`],
-                ['rooms', `装修房型 (${ROOMS.length})`],
-                ['records', '历届榜单'],
+                ['symbols', `심볼 도감 (${SYMBOLS.length})`],
+                ['relics', `가보 도장 (${RELICS.length})`],
+                ['rooms', `인테리어 방 유형 (${ROOMS.length})`],
+                ['records', '역대 순위'],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -108,7 +108,7 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
                 onChange={(e) => setRevealAll(e.target.checked)}
                 className="accent-[#C2410C]"
               />
-              <span>显示尚未偶遇的符号详情</span>
+              <span>아직 만나지 못한 심볼의 상세 보기</span>
             </label>
           )}
         </div>
@@ -128,7 +128,7 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
                       : 'bg-white text-[#57534E] border-[#E4DFD5] hover:border-[#1C1917]'
                   }`}
                 >
-                  全部流派 ({SYMBOLS.length})
+                  모든 계열 ({SYMBOLS.length})
                 </button>
                 {STREAMS.map((st) => (
                   <button
@@ -179,7 +179,7 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
                             {rar.label}
                           </span>
                           <span> · </span>
-                          <span>{unlocked ? '已收录' : '未偶遇'}</span>
+                          <span>{unlocked ? '수록됨' : '미발견'}</span>
                         </div>
                         {show ? (
                           <>
@@ -190,7 +190,7 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
                           </>
                         ) : (
                           <p className="text-xs text-[#78716C]">
-                            在收租对局中招募一次即可解锁档案记录。
+                            월세 대국에서 한 번 영입하면 기록이 해금됩니다.
                           </p>
                         )}
                       </div>
@@ -215,10 +215,10 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
                       <h3 className="text-sm font-bold text-[#1C1917]">{rel.name}</h3>
                       <span className="text-[11px] text-[#78716C]">
                         <span style={{ color: rar.colorHex }} className="font-semibold">
-                          {rar.label}印章
+                          {rar.label}도장
                         </span>
                         <span> · </span>
-                        <span>{unlocked ? '已收录' : '待收集'}</span>
+                        <span>{unlocked ? '수록됨' : '수집 대기'}</span>
                       </span>
                     </div>
                     <p className="text-xs text-[#57534E] leading-relaxed">{rel.desc}</p>
@@ -241,7 +241,7 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
                       <h3 className="text-sm font-bold text-[#1C1917]">{rm.name}</h3>
                     </div>
                     <span className="text-xs font-mono-num text-[#78716C]">
-                      {rm.baseCostCoins > 0 ? `基准造价 ${rm.baseCostCoins} 金币` : '初始房型'}
+                      {rm.baseCostCoins > 0 ? `기준 비용 ${rm.baseCostCoins} 골드` : '시작 방 유형'}
                     </span>
                   </div>
                   <p className="text-xs text-[#57534E] leading-relaxed">{rm.desc}</p>
@@ -254,25 +254,25 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
             <div className="space-y-6">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
-                  <div className="text-xs text-[#78716C]">累计开局</div>
+                  <div className="text-xs text-[#78716C]">누적 시작 횟수</div>
                   <div className="text-2xl font-bold font-mono-num text-[#1C1917] mt-1">
                     {meta.totalRuns}
                   </div>
                 </div>
                 <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
-                  <div className="text-xs text-[#78716C]">通关次数</div>
+                  <div className="text-xs text-[#78716C]">클리어 횟수</div>
                   <div className="text-2xl font-bold font-mono-num text-[#15803D] mt-1">
                     {meta.totalVictories}
                   </div>
                 </div>
                 <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
-                  <div className="text-xs text-[#78716C]">最高到达账期</div>
+                  <div className="text-xs text-[#78716C]">최고 도달 정산기</div>
                   <div className="text-2xl font-bold font-mono-num text-[#1C1917] mt-1">
-                    第 {meta.highestCycle} 期
+                    제 {meta.highestCycle} 기
                   </div>
                 </div>
                 <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
-                  <div className="text-xs text-[#78716C]">单轮最高爆发</div>
+                  <div className="text-xs text-[#78716C]">한 라운드 최고 폭발</div>
                   <div className="text-2xl font-bold font-mono-num text-[#C2410C] mt-1">
                     +{meta.highestSingleSpin}
                   </div>
@@ -281,19 +281,19 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
 
               {meta.recentRecords.length === 0 ? (
                 <div className="p-8 text-center bg-white border border-[#E4DFD5] rounded-lg text-sm text-[#78716C]">
-                  暂无完赛收租记录，完成一局游戏后将在此登记账册。
+                  아직 완주 기록이 없습니다. 한 판을 마치면 이곳 장부에 기록됩니다.
                 </div>
               ) : (
                 <div className="overflow-x-auto bg-white border border-[#E4DFD5] rounded-lg">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-[#E4DFD5] text-[#78716C]">
-                        <th className="py-2.5 px-4 font-medium">房东</th>
-                        <th className="py-2.5 px-4 font-medium">阶梯</th>
-                        <th className="py-2.5 px-4 font-medium">结局</th>
-                        <th className="py-2.5 px-4 font-medium">账期</th>
-                        <th className="py-2.5 px-4 font-medium">单轮最高</th>
-                        <th className="py-2.5 px-4 font-medium">累计总营收</th>
+                        <th className="py-2.5 px-4 font-medium">집주인</th>
+                        <th className="py-2.5 px-4 font-medium">단계</th>
+                        <th className="py-2.5 px-4 font-medium">결말</th>
+                        <th className="py-2.5 px-4 font-medium">정산기</th>
+                        <th className="py-2.5 px-4 font-medium">한 라운드 최고</th>
+                        <th className="py-2.5 px-4 font-medium">누적 총수익</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E4DFD5] font-mono-num">
@@ -302,15 +302,15 @@ export const CompendiumModal: React.FC<CompendiumModalProps> = ({ meta, onClose 
                           <td className="py-2.5 px-4 font-sans font-semibold text-[#1C1917]">
                             {LANDLORDS_BY_ID[rec.landlordId]?.name ?? rec.landlordId}
                           </td>
-                          <td className="py-2.5 px-4">难度 {rec.ascension}</td>
+                          <td className="py-2.5 px-4">난이도 {rec.ascension}</td>
                           <td className="py-2.5 px-4 font-sans">
                             {rec.outcome === 'victory'
-                              ? '圆满通关'
+                              ? '완벽 클리어'
                               : rec.outcome === 'endless'
-                                ? '无尽结算'
-                                : '断租破产'}
+                                ? '무한 정산'
+                                : '월세 못 내 파산'}
                           </td>
-                          <td className="py-2.5 px-4">第 {rec.cycleReached} 期</td>
+                          <td className="py-2.5 px-4">제 {rec.cycleReached} 기</td>
                           <td className="py-2.5 px-4 text-[#C2410C]">+{rec.bestSingleSpin}</td>
                           <td className="py-2.5 px-4 font-semibold">{rec.totalCoinsEarned}</td>
                         </tr>

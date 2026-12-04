@@ -88,7 +88,7 @@ interface WinInfo {
 
 type HintState = { kind: 'walk'; cells: number[] } | { kind: 'wait' } | null;
 
-const CHINESE_NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const CHINESE_NUMERALS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
 function levelLabel(index: number): string {
   const def = LEVELS[index];
@@ -104,23 +104,23 @@ function hasAutostartParam(): boolean {
 }
 
 const BLOCK_MESSAGES: Record<BlockReason, string> = {
-  edge: '再往外就是院墙了。',
-  water: '猫不下水。',
-  fixture: '那里有东西挡着。',
-  'push-blocked': '推不动：前面被挡住了。',
-  hot: '那里晒着太阳，猫不肯去。',
-  sunset: '申时已过，没有下一个时辰了。',
+  edge: '더 나가면 담장입니다.',
+  water: '고양이는 물에 들어가지 않습니다.',
+  fixture: '거기엔 뭔가 막고 있습니다.',
+  'push-blocked': '밀 수 없습니다: 앞이 막혀 있습니다.',
+  hot: '거긴 햇볕이 들어 고양이가 가려 하지 않습니다.',
+  sunset: '신시가 지났습니다. 다음 시진이 없습니다.',
   won: '',
 };
 
 const SERIF_GLYPHS = Array.from(
   new Set(
     [
-      '寸阴日晷光影解谜继续开始第关章叼到鱼干了妙玩法手册新手教学选关等日头确认前往',
+      '촌음 해시계 빛과 그림자 퍼즐 이어하기 시작 제 장 말린 생선을 물었어요 묘 플레이 설명서 신입 튜토리얼 스테이지 선택 해 기다리기 확정 이동',
       ...LEVELS.map((l) => l.name),
       ...CHAPTERS.map((c) => c.name),
       ...PHASES.map((p) => p.name),
-      '一二三四五六七八九十辰巳午未申酉',
+      '1234567890 진 사 오 미 신 유 한글',
     ].join(''),
   ),
 ).join('');
@@ -417,7 +417,7 @@ export default function InchOfShadeApp() {
       const limit = stepBudget(metaRef.current.preferredDifficulty, lvl.def.par);
       if (limit !== null && start.steps + dirs.length > limit) {
         audio().refuse();
-        flashMessage(`宗师限 ${limit} 步，步数不够了。撤回几步换条路吧。`);
+        flashMessage(`마스터 한도 ${limit} 단계입니다. 단계가 모자랍니다. 몇 단계 되돌려 다른 길로 가세요.`);
         return false;
       }
       let s = start;
@@ -454,7 +454,7 @@ export default function InchOfShadeApp() {
     if (!res.ok) {
       if (res.reason === 'hot') {
         refuse('hot', s.cat);
-        flashMessage('下个时辰这里会被晒到。先挪到带爪印的格子再等。');
+        flashMessage('다음 시진에 여기가 햇볕을 받습니다. 먼저 발자국이 있는 칸으로 옮긴 뒤 기다리세요.');
       } else {
         refuse(res.reason, null);
       }
@@ -574,8 +574,8 @@ export default function InchOfShadeApp() {
         const lvl = levelRef.current;
         const s = gameRef.current.state;
         if (cell !== s.cat && lvl.tiles[cell] !== 'fixture' && lvl.tiles[cell] !== 'water') {
-          if (s.movables.includes(cell)) flashMessage('走到它旁边，再顶着它走一步就能推动。');
-          else flashMessage('那里晒着太阳，现在走不过去。');
+          if (s.movables.includes(cell)) flashMessage('그 옆으로 가서 한 걸음 더 걸으면 밀 수 있습니다.');
+          else flashMessage('거긴 햇볕이 들어 지금은 지나갈 수 없습니다.');
         }
         return;
       }
@@ -604,7 +604,7 @@ export default function InchOfShadeApp() {
     if (isBusy()) return;
     const hints = hintsLeft;
     if (hints === 0) {
-      flashMessage(diffDef.hints === 0 ? '宗师难度没有提示。' : '这一关的提示用完了。');
+      flashMessage(diffDef.hints === 0 ? '마스터 난이도에는 힌트가 없습니다.' : '이 스테이지의 힌트를 모두 썼습니다.');
       return;
     }
     const lvl = levelRef.current;
@@ -612,14 +612,14 @@ export default function InchOfShadeApp() {
     const res = solve(lvl, s, { maxNodes: 300_000 });
     if (!res.solvable) {
       setDeadEnd(s.phase >= LAST_PHASE ? 'sunset' : 'dead');
-      flashMessage('从这里已经到不了鱼干了，先撤回几步。');
+      flashMessage('여기서는 이제 말린 생선에 갈 수 없습니다. 먼저 몇 단계 되돌리세요.');
       return;
     }
     const seg = nextHintSegment(res.actions);
     if (seg.length === 0) return;
     if (seg[0].type === 'wait') {
       setHint({ kind: 'wait' });
-      flashMessage('提示：现在就等日头。');
+      flashMessage('힌트: 지금 해를 기다리세요.');
     } else {
       const cells: number[] = [];
       let at = s.cat;
@@ -629,7 +629,7 @@ export default function InchOfShadeApp() {
         cells.push(at);
       }
       setHint({ kind: 'walk', cells });
-      flashMessage('提示：沿金色爪印走。');
+      flashMessage('힌트: 금색 발자국을 따라가세요.');
     }
     if (hints > 0) setHintsLeft(hints - 1);
     audio().hint();
@@ -824,13 +824,13 @@ export default function InchOfShadeApp() {
   const onboardingCopy = useMemo(() => {
     switch (onboarding) {
       case 1:
-        return '猫只肯走在影子里。点一下槐树影子里的格子（或按方向键），让它走过去。';
+        return '고양이는 그림자 속으로만 걷습니다. 회화나무 그림자 안의 칸을 한 번 누르거나 방향키를 눌러 걸어가게 하세요.';
       case 2:
-        return '看看下个时辰：把鼠标停在「等日头」上，触屏就先点它一下。虚线框是申时的影子。';
+        return '다음 시진을 보세요: 마우스를 「해 기다리기」 위에 올리거나, 터치는 먼저 한 번 누르세요. 점선 틀은 신시의 그림자입니다.';
       case 3:
-        return '带白色爪印的格子下个时辰仍有影子。站在那里，确认「等日头」。';
+        return '흰 발자국이 있는 칸은 다음 시진에도 그림자가 있습니다. 거기 서서 「해 기다리기」를 확정하세요.';
       case 4:
-        return '申时影子长了一格，沿着它走到鱼干架。';
+        return '신시에는 그림자가 한 칸 길어집니다. 그걸 따라 말린 생선 선반까지 가세요.';
       default:
         return null;
     }
@@ -910,23 +910,23 @@ export default function InchOfShadeApp() {
   const phaseDef = PHASES[state.phase];
   const nextPhaseDef = state.phase < LAST_PHASE ? PHASES[state.phase + 1] : null;
   const canUndo = game.history.length > 0 && !state.won;
-  const hintLabel = diffDef.hints === -1 ? '不限' : `${hintsLeft}`;
+  const hintLabel = diffDef.hints === -1 ? '제한 없음' : `${hintsLeft}`;
   const hintDisabled = hintsLeft === 0 || state.won;
-  const waitLabel = waitPending && nextPhaseDef ? `确认 · 进入${nextPhaseDef.name}` : '等日头';
+  const waitLabel = waitPending && nextPhaseDef ? `확정 · 진입${nextPhaseDef.name}` : '해 기다리기';
   const pendingText = pendingPlan
     ? pendingPlan.kind === 'push'
-      ? `推动${level.movableKinds[state.movables.indexOf(pendingPlan.target)] === 'vat' ? '水缸' : '花盆'}`
+      ? `밀기${level.movableKinds[state.movables.indexOf(pendingPlan.target)] === 'vat' ? '물독' : '화분'}`
       : pendingPlan.kind === 'hot'
-        ? '踩进阳光（用掉 1 次凉爪）'
-        : `走到这里 · ${pendingPlan.dirs.length} 步`
+        ? '햇볕으로 들어감 (서늘한 발 1회 사용)'
+        : `이곳까지 · ${pendingPlan.dirs.length} 단계`
     : null;
 
   const statusLine =
     message ??
     (state.won
-      ? '叼到鱼干了！'
+      ? '말린 생선을 물었어요!'
       : previewing && nextPhaseDef
-        ? `预览${nextPhaseDef.name}：虚线是下个时辰的影子，白爪印处可以安心等。`
+        ? `미리보기${nextPhaseDef.name}: 점선은 다음 시진의 그림자이고, 흰 발자국 자리에서는 안심하고 기다릴 수 있습니다.`
         : def.note);
 
   return (
@@ -941,18 +941,18 @@ export default function InchOfShadeApp() {
           className="ios-btn h-9 px-2.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold"
         >
           <LayoutGrid className="w-3.5 h-3.5" />
-          选关
+          스테이지 선택
         </button>
         <div className="min-w-0 flex-1">
           <div className="text-[11px] text-[#8C7A5C] leading-tight truncate">
-            {levelLabel(levelIndex)} · 第{CHINESE_NUMERALS[def.chapter]}章 {chapter.name}
+            {levelLabel(levelIndex)} · 제{CHINESE_NUMERALS[def.chapter]}장 {chapter.name}
           </div>
           <div className="text-base font-bold leading-tight truncate ios-serif">{def.name}</div>
         </div>
         <button
           type="button"
           onClick={() => setShowCodex(true)}
-          aria-label="玩法手册"
+          aria-label="플레이 설명서"
           className="ios-btn-ghost w-9 h-9 rounded-lg inline-flex items-center justify-center"
         >
           <BookOpen className="w-4.5 h-4.5" />
@@ -960,7 +960,7 @@ export default function InchOfShadeApp() {
         <button
           type="button"
           onClick={toggleMute}
-          aria-label={meta.muted ? '打开声音' : '静音'}
+          aria-label={meta.muted ? '소리 켜기' : '음소거'}
           aria-pressed={meta.muted}
           className="ios-btn-ghost w-9 h-9 rounded-lg inline-flex items-center justify-center"
         >
@@ -997,14 +997,14 @@ export default function InchOfShadeApp() {
               onClick={demoStep}
               className="shrink-0 h-8 px-2.5 rounded-lg bg-[#FBF3E4] text-[#2B2118] text-xs font-semibold border border-transparent focus:outline-none focus-visible:border-[#C2410C]"
             >
-              示范
+              시범
             </button>
             <button
               type="button"
               onClick={skipOnboarding}
               className="shrink-0 h-8 px-2 rounded-lg text-[#D9CBB0] hover:text-white text-xs border border-transparent focus:outline-none focus-visible:border-[#C2410C]"
             >
-              跳过
+              건너뛰기
             </button>
           </div>
         )}
@@ -1013,7 +1013,7 @@ export default function InchOfShadeApp() {
           <canvas
             ref={canvasRef}
             data-testid="ios-board"
-            aria-label={`棋盘：${def.name}，${phaseDef.name}`}
+            aria-label={`판:${def.name}，${phaseDef.name}`}
             className="absolute inset-0 w-full h-full touch-none select-none"
             onPointerDown={onBoardPointerDown}
             onPointerUp={onBoardPointerUp}
@@ -1025,11 +1025,11 @@ export default function InchOfShadeApp() {
           {deadEnd && !state.won && (
             <div className="ios-rise absolute left-1/2 -translate-x-1/2 top-2 max-w-[92%] px-3 py-2 rounded-xl bg-[#FFF7EC] border border-[#E9B98F] shadow-sm flex items-center gap-2 text-xs sm:text-sm">
               <span className="text-[#9A3412] font-semibold">
-                {deadEnd === 'sunset' ? '日头落山前到不了鱼干了。' : '这一步之后已经到不了鱼干了。'}
+                {deadEnd === 'sunset' ? '해가 지기 전에 말린 생선에 갈 수 없습니다.' : '이 한 걸음 이후로는 말린 생선에 갈 수 없습니다.'}
               </span>
               <button type="button" onClick={undo} className="ios-btn h-7 px-2 rounded-md text-xs font-semibold inline-flex items-center gap-1">
                 <Undo2 className="w-3.5 h-3.5" />
-                撤回
+                되돌리기
               </button>
             </div>
           )}
@@ -1063,12 +1063,12 @@ export default function InchOfShadeApp() {
               className="h-8 px-3 rounded-lg bg-white text-[#1F2A55] text-xs font-bold inline-flex items-center gap-1 border border-transparent focus:outline-none focus-visible:border-[#C2410C]"
             >
               <Check className="w-3.5 h-3.5" />
-              前往
+              이동
             </button>
             <button
               type="button"
               onClick={() => setPendingPlan(null)}
-              aria-label="取消"
+              aria-label="취소"
               className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-white/80 border border-transparent focus:outline-none focus-visible:border-[#C2410C]"
             >
               <X className="w-4 h-4" />
@@ -1078,10 +1078,10 @@ export default function InchOfShadeApp() {
 
         {/* 手机：操作坞 */}
         <div className="lg:hidden shrink-0 px-3 pb-3 pt-1 grid grid-cols-[1fr_1fr_2.2fr_1fr_1fr] gap-1.5">
-          <DockButton label="撤回" onClick={undo} disabled={!canUndo}>
+          <DockButton label="되돌리기" onClick={undo} disabled={!canUndo}>
             <Undo2 className="w-5 h-5" />
           </DockButton>
-          <DockButton label="重来" onClick={restart} disabled={game.history.length === 0}>
+          <DockButton label="다시 시작" onClick={restart} disabled={game.history.length === 0}>
             <RotateCcw className="w-5 h-5" />
           </DockButton>
           <button
@@ -1094,21 +1094,21 @@ export default function InchOfShadeApp() {
           >
             <span className="inline-flex items-center gap-1.5 text-sm">
               <SunGlyph className="w-4.5 h-4.5" />
-              {state.phase >= LAST_PHASE ? '已是申时' : waitLabel}
+              {state.phase >= LAST_PHASE ? '이미 신시' : waitLabel}
             </span>
             {!waitPending && nextPhaseDef && (
-              <span className="text-[10px] font-normal opacity-80">到{nextPhaseDef.name}</span>
+              <span className="text-[10px] font-normal opacity-80">까지{nextPhaseDef.name}</span>
             )}
           </button>
           <DockButton
-            label="预览"
+            label="미리보기"
             onClick={() => setPreviewToggle((v) => !v)}
             pressed={previewToggle}
             disabled={state.phase >= LAST_PHASE}
           >
             {previewToggle ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </DockButton>
-          <DockButton label={`提示 ${diffDef.hints === 0 ? '无' : hintLabel}`} onClick={requestHint} disabled={hintDisabled}>
+          <DockButton label={`힌트 ${diffDef.hints === 0 ? '없음' : hintLabel}`} onClick={requestHint} disabled={hintDisabled}>
             <Lightbulb className="w-5 h-5" />
           </DockButton>
         </div>
@@ -1119,7 +1119,7 @@ export default function InchOfShadeApp() {
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="text-xs text-[#8C7A5C]">
-              {levelLabel(levelIndex)} · 第{CHINESE_NUMERALS[def.chapter]}章 {chapter.name} · {diffDef.label}
+              {levelLabel(levelIndex)} · 제{CHINESE_NUMERALS[def.chapter]}장 {chapter.name} · {diffDef.label}
             </div>
             <h1 className="mt-0.5 text-2xl font-black ios-serif">{def.name}</h1>
           </div>
@@ -1127,8 +1127,8 @@ export default function InchOfShadeApp() {
             <button
               type="button"
               onClick={() => setShowCodex(true)}
-              aria-label="玩法手册"
-              title="玩法手册"
+              aria-label="플레이 설명서"
+              title="플레이 설명서"
               className="ios-btn-ghost w-9 h-9 rounded-lg inline-flex items-center justify-center"
             >
               <BookOpen className="w-4.5 h-4.5" />
@@ -1136,8 +1136,8 @@ export default function InchOfShadeApp() {
             <button
               type="button"
               onClick={toggleMute}
-              aria-label={meta.muted ? '打开声音' : '静音'}
-              title={meta.muted ? '打开声音' : '静音'}
+              aria-label={meta.muted ? '소리 켜기' : '음소거'}
+              title={meta.muted ? '소리 켜기' : '음소거'}
               aria-pressed={meta.muted}
               className="ios-btn-ghost w-9 h-9 rounded-lg inline-flex items-center justify-center"
             >
@@ -1173,7 +1173,7 @@ export default function InchOfShadeApp() {
             className={`ios-btn-primary h-14 rounded-xl inline-flex items-center justify-center gap-2 text-base font-bold ${hint?.kind === 'wait' ? 'ios-hint-glow' : ''}`}
           >
             <SunGlyph className="w-5 h-5" />
-            {state.phase >= LAST_PHASE ? '已是申时，日落前到达' : waitLabel}
+            {state.phase >= LAST_PHASE ? '이미 신시, 해지기 전 도착' : waitLabel}
             {!waitPending && nextPhaseDef && (
               <span className="text-xs font-normal opacity-80">→ {nextPhaseDef.name}</span>
             )}
@@ -1181,15 +1181,15 @@ export default function InchOfShadeApp() {
           <div className="grid grid-cols-3 gap-2">
             <SideButton onClick={undo} disabled={!canUndo} shortcut="Z">
               <Undo2 className="w-4 h-4" />
-              撤回
+              되돌리기
             </SideButton>
             <SideButton onClick={restart} disabled={game.history.length === 0} shortcut="R">
               <RotateCcw className="w-4 h-4" />
-              重来
+              다시 시작
             </SideButton>
             <SideButton onClick={requestHint} disabled={hintDisabled} shortcut="H">
               <Lightbulb className="w-4 h-4" />
-              提示 {diffDef.hints === 0 ? '无' : hintLabel}
+              힌트 {diffDef.hints === 0 ? '없음' : hintLabel}
             </SideButton>
           </div>
           <button
@@ -1200,7 +1200,7 @@ export default function InchOfShadeApp() {
             className={`ios-btn h-10 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-medium ${previewToggle ? '!bg-[#1F2A55] !text-white !border-[#1F2A55]' : ''}`}
           >
             {previewToggle ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            {previewToggle ? '收起预览' : '常开下个时辰的预览'}
+            {previewToggle ? '미리보기 접기' : '다음 시진 미리보기 항상 켜기'}
             <kbd className="ml-1 text-[10px] font-mono opacity-70">Q</kbd>
           </button>
         </div>
@@ -1212,10 +1212,10 @@ export default function InchOfShadeApp() {
             className="ios-btn h-10 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-medium"
           >
             <LayoutGrid className="w-4 h-4" />
-            选关与难度
+            스테이지 선택과 난이도
           </button>
           <p className="text-[11px] leading-relaxed text-[#8C7A5C]">
-            方向键 / WASD 走一步 · 空格等日头 · 单击格子沿影子走过去 · 顶着花盆走就能推
+            방향키 / WASD 로 한 걸음 · Space로 해 기다리기 · 칸을 클릭하면 그림자를 따라 걸어감 · 화분을 이고 걸으면 밀림
           </p>
         </div>
       </aside>
@@ -1244,9 +1244,9 @@ const StatsBlock: React.FC<{
           {state.steps}
           <span className="text-[11px] font-normal text-[#8C7A5C]"> / {budget ?? par}</span>
         </div>
-        <div className="text-[10px] text-[#8C7A5C]">{budget !== null ? '步数上限' : '步 · 最少'}</div>
+        <div className="text-[10px] text-[#8C7A5C]">{budget !== null ? '단계 한도' : '단계 · 최소'}</div>
         {paws > 0 && (
-          <div className="mt-0.5 flex justify-end gap-0.5" aria-label={`凉爪剩 ${state.paws} 次`}>
+          <div className="mt-0.5 flex justify-end gap-0.5" aria-label={`서늘한 발 남음 ${state.paws} 회`}>
             {Array.from({ length: paws }).map((_, i) => (
               <PawIcon key={i} className={`w-3 h-3 ${i < state.paws ? 'text-[#4C5F8F]' : 'text-[#D9CBB0]'}`} />
             ))}
@@ -1258,18 +1258,18 @@ const StatsBlock: React.FC<{
   return (
     <dl className="grid grid-cols-3 gap-2 text-center">
       <div className="rounded-xl bg-white/70 border border-[#EADFCB] py-2">
-        <dt className="text-[11px] text-[#8C7A5C]">步数</dt>
+        <dt className="text-[11px] text-[#8C7A5C]">단계</dt>
         <dd className={`text-xl font-bold font-mono-num ${over ? 'text-[#C2410C]' : ''}`}>{state.steps}</dd>
       </div>
       <div className="rounded-xl bg-white/70 border border-[#EADFCB] py-2">
-        <dt className="text-[11px] text-[#8C7A5C]">{budget !== null ? '上限' : '最少'}</dt>
+        <dt className="text-[11px] text-[#8C7A5C]">{budget !== null ? '한도' : '최소'}</dt>
         <dd className="text-xl font-bold font-mono-num">{budget ?? par}</dd>
       </div>
       <div className="rounded-xl bg-white/70 border border-[#EADFCB] py-2">
-        <dt className="text-[11px] text-[#8C7A5C]">凉爪</dt>
-        <dd className="h-7 flex items-center justify-center gap-0.5" aria-label={`凉爪剩 ${state.paws} 次`}>
+        <dt className="text-[11px] text-[#8C7A5C]">서늘한 발</dt>
+        <dd className="h-7 flex items-center justify-center gap-0.5" aria-label={`서늘한 발 남음 ${state.paws} 회`}>
           {paws === 0 ? (
-            <span className="text-sm text-[#8C7A5C]">无</span>
+            <span className="text-sm text-[#8C7A5C]">없음</span>
           ) : (
             Array.from({ length: paws }).map((_, i) => (
               <PawIcon key={i} className={`w-4 h-4 ${i < state.paws ? 'text-[#4C5F8F]' : 'text-[#D9CBB0]'}`} />
@@ -1310,7 +1310,7 @@ const SideButton: React.FC<{
     type="button"
     onClick={onClick}
     disabled={disabled}
-    title={`快捷键 ${shortcut}`}
+    title={`단축키 ${shortcut}`}
     className="ios-btn h-10 rounded-lg inline-flex items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap"
   >
     {children}
@@ -1339,30 +1339,30 @@ const WinCard: React.FC<{
       >
         <div className="flex items-center justify-center gap-3">
           <h2 id="ios-win-title" className="text-2xl font-black ios-serif">
-            叼到鱼干了
+            말린 생선을 물었어요
           </h2>
-          {info.sealOwned && <SealStamp className="w-9 h-9" title="妙" />}
+          {info.sealOwned && <SealStamp className="w-9 h-9" title="묘" />}
         </div>
         <p className="mt-1 text-sm text-[#5C4F3B]">「{levelName}」</p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-white border border-[#EADFCB] py-2">
-            <div className="text-[11px] text-[#8C7A5C]">本次步数</div>
+            <div className="text-[11px] text-[#8C7A5C]">이번 단계 수</div>
             <div className="text-2xl font-bold font-mono-num">{info.steps}</div>
           </div>
           <div className="rounded-xl bg-white border border-[#EADFCB] py-2">
-            <div className="text-[11px] text-[#8C7A5C]">最少步数</div>
+            <div className="text-[11px] text-[#8C7A5C]">최소 단계 수</div>
             <div className="text-2xl font-bold font-mono-num">{info.par}</div>
           </div>
         </div>
         <p className="mt-3 text-xs text-[#5C4F3B] min-h-[1rem]">
           {info.sealEarned
-            ? '一步不多，也没踩过阳光：盖上「妙」字印。'
+            ? '한 걸음도 더 걷지 않았고 햇볕도 밟지 않았습니다: 「묘」 인장이 찍힙니다.'
             : info.pawsUsed > 0
-              ? `用了 ${info.pawsUsed} 次凉爪。只走阴凉、步数达到最少即可得「妙」印。`
+              ? `서늘한 발을 ${info.pawsUsed} 회 썼습니다. 그늘만 걷고 최소 단계에 맞추면 「묘」 인장을 얻습니다.`
               : info.steps > info.par
-                ? `比最少步数多走了 ${info.steps - info.par} 步。`
+                ? `최소 단계보다 더 걸었습니다: ${info.steps - info.par} 단계.`
                 : info.improved && info.best !== null
-                  ? `最佳成绩 ${info.best} 步。`
+                  ? `최고 기록 ${info.best} 단계.`
                   : ''}
         </p>
         <div className="mt-4 flex flex-col gap-2">
@@ -1372,17 +1372,17 @@ const WinCard: React.FC<{
             onClick={onNext}
             className="ios-btn-primary h-11 rounded-xl inline-flex items-center justify-center gap-1.5 font-bold"
           >
-            {hasNext ? '下一关' : '回到选关'}
+            {hasNext ? '다음 스테이지' : '스테이지 선택으로'}
             <ChevronRight className="w-4 h-4" />
           </button>
           <div className="grid grid-cols-2 gap-2">
             <button type="button" onClick={onReplay} className="ios-btn h-10 rounded-xl inline-flex items-center justify-center gap-1.5 text-sm">
               <RotateCcw className="w-4 h-4" />
-              再玩一次
+              한 번 더
             </button>
             <button type="button" onClick={onLevels} className="ios-btn h-10 rounded-xl inline-flex items-center justify-center gap-1.5 text-sm">
               <LayoutGrid className="w-4 h-4" />
-              选关
+              스테이지 선택
             </button>
           </div>
         </div>
@@ -1410,13 +1410,13 @@ const TitleScreen: React.FC<{
       <section className="flex flex-col">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-6xl sm:text-7xl font-black tracking-wider ios-serif leading-none">寸阴</h1>
-            <p className="mt-3 text-sm sm:text-base font-semibold text-[#C2410C]">日晷光影解谜 · 橘猫只走阴凉处</p>
+            <h1 className="text-6xl sm:text-7xl font-black tracking-wider ios-serif leading-none">촌음</h1>
+            <p className="mt-3 text-sm sm:text-base font-semibold text-[#C2410C]">해시계 빛과 그림자 퍼즐 · 주황 고양이는 그늘만 걷는다</p>
           </div>
           <button
             type="button"
             onClick={onToggleMute}
-            aria-label={meta.muted ? '打开声音' : '静音'}
+            aria-label={meta.muted ? '소리 켜기' : '음소거'}
             aria-pressed={meta.muted}
             className="ios-btn-ghost w-10 h-10 rounded-lg inline-flex items-center justify-center"
           >
@@ -1425,7 +1425,7 @@ const TitleScreen: React.FC<{
         </div>
         <CourtyardEmblem className="mt-4 w-full max-w-md self-center" />
         <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#4A3F31]">
-          盛夏的庭院，地砖晒得发烫。推动时辰让影子转向，推开花盆、借着云影，带橘猫一路踩着阴凉，赶在日落前叼到鱼干。
+          한여름의 뜰, 바닥돌이 뜨겁게 달아오릅니다. 시진을 밀어 그림자 방향을 돌리고, 화분을 밀고 구름 그림자를 빌려 주황 고양이가 계속 그늘을 밟으며 해지기 전에 말린 생선을 물게 하세요.
         </p>
 
         <div className="mt-5 flex flex-col sm:flex-row gap-2">
@@ -1436,7 +1436,7 @@ const TitleScreen: React.FC<{
             className="ios-btn-primary h-12 px-5 rounded-xl inline-flex items-center justify-center gap-2 font-bold"
           >
             <Play className="w-4 h-4" />
-            {fresh ? '开始：' : '继续：'}
+            {fresh ? '시작:' : '이어하기:'}
             {levelLabel(continueIndex)} {LEVELS[continueIndex].name}
           </button>
           <button
@@ -1445,7 +1445,7 @@ const TitleScreen: React.FC<{
             className="ios-btn h-12 px-4 rounded-xl inline-flex items-center justify-center gap-2 font-semibold"
           >
             <GraduationCap className="w-4 h-4" />
-            新手教学
+            신입 튜토리얼
           </button>
           <button
             type="button"
@@ -1453,12 +1453,12 @@ const TitleScreen: React.FC<{
             className="ios-btn h-12 px-4 rounded-xl inline-flex items-center justify-center gap-2 font-semibold"
           >
             <BookOpen className="w-4 h-4" />
-            玩法手册
+            플레이 설명서
           </button>
         </div>
 
         <fieldset className="mt-6">
-          <legend className="text-xs font-semibold text-[#8C7A5C] mb-2">难度（随时可改，新开一关时生效）</legend>
+          <legend className="text-xs font-semibold text-[#8C7A5C] mb-2">난이도 (언제든 바꿀 수 있으며 새 스테이지부터 적용)</legend>
           <div className="grid grid-cols-3 gap-2">
             {DIFFICULTY_ORDER.map((d) => {
               const def = DIFFICULTY_DEFS[d];
@@ -1487,10 +1487,10 @@ const TitleScreen: React.FC<{
       <section aria-labelledby="ios-levels-title">
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="ios-levels-title" className="text-xl font-bold ios-serif">
-            选关
+            스테이지 선택
           </h2>
           <p className="text-xs text-[#8C7A5C] font-mono-num">
-            已叼到 {solvedIds.size} / {LEVELS.length} 条鱼干 · 「妙」印 {sealCount}
+            물어온 생선 {solvedIds.size} / {LEVELS.length} 마리 · 「묘」 인장 {sealCount}
           </p>
         </div>
         <div className="mt-3 flex flex-col gap-5">
@@ -1498,7 +1498,7 @@ const TitleScreen: React.FC<{
             <div key={chapter.index}>
               <div className="flex items-baseline gap-2 mb-2">
                 <h3 className="text-base font-bold ios-serif">
-                  第{CHINESE_NUMERALS[chapter.index]}章 · {chapter.name}
+                  제{CHINESE_NUMERALS[chapter.index]}장 · {chapter.name}
                 </h3>
                 <span className="text-xs text-[#8C7A5C]">{chapter.lesson}</span>
               </div>
@@ -1515,7 +1515,7 @@ const TitleScreen: React.FC<{
                         type="button"
                         disabled={!unlocked}
                         onClick={() => onStart(i)}
-                        aria-label={`${levelLabel(i)} ${l.name}${solved ? '，已通关' : ''}${unlocked ? '' : '，未解锁'}`}
+                        aria-label={`${levelLabel(i)} ${l.name}${solved ? ', 클리어함' : ''}${unlocked ? '' : ', 잠김'}`}
                         className={`ios-tile relative aspect-square sm:aspect-[4/5] rounded-xl border flex flex-col items-center justify-center gap-0.5 px-1 ${
                           !unlocked
                             ? 'bg-[#EFE6D6] border-[#E2D4BB] text-[#B4A68D] cursor-not-allowed'
@@ -1530,7 +1530,7 @@ const TitleScreen: React.FC<{
                         </span>
                         {solved && (
                           <span className="hidden sm:block text-[10px] text-[#8C7A5C] font-mono-num">
-                            {rec?.bestSteps} 步
+                            {rec?.bestSteps} 단계
                           </span>
                         )}
                         {rec?.seal && <SealStamp className="absolute -top-1.5 -right-1.5 w-6 h-6" />}
@@ -1545,7 +1545,7 @@ const TitleScreen: React.FC<{
           ))}
         </div>
         <p className="mt-5 text-xs leading-relaxed text-[#8C7A5C]">
-          可以先跳过一道没解开的关。桌面：单击格子前往、鼠标停在「等日头」上预览；触屏：先点一下看路线，再点一次出发。
+          풀지 못한 스테이지는 먼저 건너뛸 수 있습니다. 데스크톱: 칸을 클릭해 이동, 「해 기다리기」에 올려 미리보기. 터치: 먼저 한 번 눌러 경로를 보고, 다시 눌러 출발.
         </p>
       </section>
     </div>

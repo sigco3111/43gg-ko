@@ -849,7 +849,7 @@ export default function InkBladeApp() {
           const nextSlashTxt =
             run.player.slashCooldown > 0.04
               ? `${run.player.slashCooldown.toFixed(1)}s`
-              : '就绪';
+              : '준비됨';
           if (slashCooldownTextRef.current.textContent !== nextSlashTxt) {
             slashCooldownTextRef.current.textContent = nextSlashTxt;
           }
@@ -858,7 +858,7 @@ export default function InkBladeApp() {
           const nextParryTxt =
             run.player.parryCooldown > 0.04
               ? `${run.player.parryCooldown.toFixed(1)}s`
-              : '就绪';
+              : '준비됨';
           if (parryCooldownTextRef.current.textContent !== nextParryTxt) {
             parryCooldownTextRef.current.textContent = nextParryTxt;
           }
@@ -1108,19 +1108,19 @@ export default function InkBladeApp() {
     if (!onboardingStep) return null;
     if (onboardingStep === 1) {
       return {
-        badge: '实战带教 1/3 · 身法游走',
-        text: '使用 WASD / 方向键（触屏拖动左下摇杆）在庭院中移动走位，避开敌军正面逼近。',
+        badge: '실전 튜토리얼 1/3 · 몸놀림',
+        text: 'WASD / 방향키 (터치는 왼쪽 아래 조이스틱 드래그)로 뜰에서 움직이며 정면으로 다가오는 적을 피하세요.',
       };
     }
     if (onboardingStep === 2) {
       return {
-        badge: '实战带教 2/3 · 心眼一闪',
-        text: '按住左键 / J（触屏按住右下「疾斩」拖动瞄准）开启心眼慢镜，松手瞬身斩杀并立即刷新冷却！',
+        badge: '실전 튜토리얼 2/3 · 심안 일섬',
+        text: '좌클릭 / J를 누르고 있으면 (터치는 오른쪽 아래 「질참」을 누른 채 드래그해 조준) 심안 슬로모션이 열리고, 손을 떼면 순간이동 베기로 처치하며 쿨다운이 즉시 갱신됩니다!',
       };
     }
     return {
-      badge: '实战带教 3/3 · 刹那弹反',
-      text: '见敌方红光突刺或弩箭逼近时，按右键 / Space（触屏点「弹反」）震晕敌军并倍速奉还飞矢！',
+      badge: '실전 튜토리얼 3/3 · 찰나 패링',
+      text: '적의 붉은 빛 찌르기나 석궁 화살이 다가오면 우클릭 / Space (터치는 「패링」 누르기)로 적을 기절시키고 화살을 배속으로 돌려보내세요!',
     };
   }, [onboardingStep]);
 
@@ -1155,10 +1155,10 @@ export default function InkBladeApp() {
               <InkBladeTitleEmblemSvg className="w-14 h-14 sm:w-16 sm:h-16 shrink-0" />
               <div>
                 <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1C1917]">
-                  墨刃：一闪
+                  묵인: 일섬
                 </h1>
                 <p className="text-xs sm:text-sm font-medium text-[#57534E] mt-1">
-                  瞬身斩击 · 心眼慢镜 · 刹那弹反破阵
+                  순간이동 베기 · 심안 슬로모션 · 찰나 패링 파진
                 </p>
               </div>
             </div>
@@ -1166,11 +1166,11 @@ export default function InkBladeApp() {
             {/* Difficulty Selector */}
             <div className="space-y-1.5">
               <div className="text-xs font-semibold text-[#57534E]">
-                剑道难度（默认推荐「剑豪·标准」）
+                검도 난이도 (기본 추천 「검호·표준」)
               </div>
               <div
                 role="group"
-                aria-label="选择剑道难度"
+                aria-label="검도 난이도 선택"
                 className="grid grid-cols-3 gap-1.5"
               >
                 {DIFFICULTY_ORDER.map((tier) => {
@@ -1202,16 +1202,16 @@ export default function InkBladeApp() {
             {/* Stage Selector */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-semibold text-[#57534E]">
-                <span>择院入阵</span>
+                <span>정원을 골라 진입</span>
                 {meta.bestScore > 0 && (
                   <span className="font-mono-num text-[#1C1917]">
-                    最高评定 {meta.bestScore} · 极连 {meta.bestMaxCombo}
+                    최고 평가 {meta.bestScore} · 최고 연속 {meta.bestMaxCombo}
                   </span>
                 )}
               </div>
               <div
                 role="group"
-                aria-label="选择出战庭院"
+                aria-label="출전할 뜰 선택"
                 className="grid grid-cols-3 sm:grid-cols-5 gap-1.5"
               >
                 {STAGES.map((st, idx) => {
@@ -1257,7 +1257,7 @@ export default function InkBladeApp() {
                 className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold border border-[#9A3412] transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:border-[#1C1917]"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>拔刀入阵</span>
+                <span>발도 진입</span>
               </button>
 
               <button
@@ -1267,7 +1267,7 @@ export default function InkBladeApp() {
                 className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-white hover:bg-[#F3EFE6] text-[#9A3412] text-sm font-semibold border border-[#C2410C]/45 transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:border-[#C2410C]"
               >
                 <HelpCircle className="w-4 h-4" aria-hidden="true" />
-                <span>新手带教</span>
+                <span>신입 튜토리얼</span>
               </button>
 
               <button
@@ -1276,13 +1276,13 @@ export default function InkBladeApp() {
                 className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-white hover:bg-[#F3EFE6] text-[#1C1917] text-sm font-semibold border border-[#CFC7B8] transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:border-[#C2410C]"
               >
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
-                <span>剑谱心法</span>
+                <span>검보 심법</span>
               </button>
             </div>
           </div>
 
           <div className="text-[11px] sm:text-xs font-medium text-[#57534E] tracking-wide pt-2">
-            键鼠：WASD 移动 · 左键/J 疾斩（长按慢镜） · 右键/Space 弹反 ｜ 触屏：双摇杆直觉挥刃
+            키보드·마우스: WASD 이동 · 좌클릭/J 질참 (길게 누르면 슬로모션) · 우클릭/Space 패링 ｜ 터치: 쌍 조이스틱으로 직관적 휘두르기
           </div>
         </div>
       )}
@@ -1300,11 +1300,11 @@ export default function InkBladeApp() {
               >
                 <div className="flex items-center gap-2 sm:gap-3">
                   <span className="text-[11px] font-bold text-[#57534E] tracking-wider">
-                    气血
+                    체력
                   </span>
                   <div
                     className="flex items-center gap-0.5 sm:gap-1"
-                    aria-label={`当前气血 ${hud.hp} / ${hud.maxHp}`}
+                    aria-label={`현재 체력 ${hud.hp} / ${hud.maxHp}`}
                   >
                     {Array.from({ length: hud.maxHp }).map((_, idx) => {
                       const pipState =
@@ -1321,7 +1321,7 @@ export default function InkBladeApp() {
                 {/* Mind's Eye Focus Meter */}
                 <div className="flex items-center gap-2 sm:gap-3">
                   <span className="text-[11px] font-bold text-[#57534E] tracking-wider">
-                    心眼
+                    심안
                   </span>
                   <div className="relative w-24 sm:w-32 h-2 rounded-xs bg-[#E4DFD5] overflow-hidden">
                     <div
@@ -1341,31 +1341,31 @@ export default function InkBladeApp() {
                 <div className="hidden sm:flex items-center gap-4 text-[11px] font-medium text-[#57534E] pt-0.5">
                   <div className="flex items-center gap-1.5">
                     <span className="px-1 py-0.2 rounded-xs bg-[#EFECE5] border border-[#D6D0C4] font-mono-num text-[10px] text-[#1C1917]">
-                      左键/J
+                      좌클릭/J
                     </span>
-                    <span>疾斩</span>
+                    <span>질참</span>
                     <span
                       ref={slashCooldownTextRef}
                       className={`inline-block w-7 text-right font-mono-num font-bold ${
                         hud.slashReady ? 'text-[#C2410C]' : 'text-[#78716C]'
                       }`}
                     >
-                      就绪
+                      준비됨
                     </span>
                   </div>
 
                   <div className="flex items-center gap-1.5">
                     <span className="px-1 py-0.2 rounded-xs bg-[#EFECE5] border border-[#D6D0C4] font-mono-num text-[10px] text-[#1C1917]">
-                      右键/空
+                      우클릭/Space
                     </span>
-                    <span>弹反</span>
+                    <span>패링</span>
                     <span
                       ref={parryCooldownTextRef}
                       className={`inline-block w-7 text-right font-mono-num font-bold ${
                         hud.parryReady ? 'text-[#D97706]' : 'text-[#78716C]'
                       }`}
                     >
-                      就绪
+                      준비됨
                     </span>
                   </div>
                 </div>
@@ -1378,11 +1378,11 @@ export default function InkBladeApp() {
               >
                 <div className="text-[11px] sm:text-xs font-bold text-[#1C1917] whitespace-nowrap">
                   {hud.isEndless
-                    ? `修罗第 ${hud.endlessLoop} 轮 · ${activeStage.name}`
+                    ? `수라 제 ${hud.endlessLoop} 바퀴 · ${activeStage.name}`
                     : `${activeStage.numeral} · ${activeStage.name}（${activeDiffDef.label.split('·')[0]}）`}
                 </div>
                 <div className="text-[10px] sm:text-[11px] text-[#57534E] font-mono-num mt-0.5 whitespace-nowrap">
-                  第 {hud.waveIndex + 1}/{hud.totalWaves} 阵 · 余敌{' '}
+                  제 {hud.waveIndex + 1}/{hud.totalWaves} 진 · 남은 적{' '}
                   {hud.enemiesRemaining}
                 </div>
               </div>
@@ -1395,7 +1395,7 @@ export default function InkBladeApp() {
                 >
                   <div className="flex items-baseline justify-end gap-1.5">
                     <span className="text-[10px] font-bold text-[#78716C]">
-                      评定
+                      평가
                     </span>
                     <span className="text-base sm:text-lg font-bold font-mono-num leading-none text-[#1C1917]">
                       {hud.score}
@@ -1403,7 +1403,7 @@ export default function InkBladeApp() {
                   </div>
                   <div className="flex items-center justify-end gap-1.5 mt-0.5 sm:mt-1">
                     <span className="text-[10px] sm:text-[11px] font-bold text-[#C2410C] font-mono-num">
-                      {hud.combo > 0 ? `${hud.combo} 连斩` : '蓄势待发'}
+                      {hud.combo > 0 ? `${hud.combo} 연속 처치` : '기세 충전 대기'}
                     </span>
                   </div>
                   <div className="w-full h-1 bg-[#E4DFD5] rounded-xs overflow-hidden mt-1">
@@ -1419,8 +1419,8 @@ export default function InkBladeApp() {
                   <button
                     type="button"
                     tabIndex={-1}
-                    aria-label={meta.muted ? '取消静音 [M]' : '静音 [M]'}
-                    title={meta.muted ? '取消静音 (M)' : '静音 (M)'}
+                    aria-label={meta.muted ? '음소거 해제 [M]' : '음소거 [M]'}
+                    title={meta.muted ? '음소거 해제 (M)' : '음소거 (M)'}
                     onClick={(e) => {
                       e.currentTarget.blur();
                       handleToggleMute();
@@ -1437,8 +1437,8 @@ export default function InkBladeApp() {
                   <button
                     type="button"
                     tabIndex={-1}
-                    aria-label="剑谱心法 [H]"
-                    title="剑谱心法 (H)"
+                    aria-label="검보 심법 [H]"
+                    title="검보 심법 (H)"
                     onClick={(e) => {
                       e.currentTarget.blur();
                       clearHeldInputs();
@@ -1452,8 +1452,8 @@ export default function InkBladeApp() {
                   <button
                     type="button"
                     tabIndex={-1}
-                    aria-label="重新开始本关 [R]"
-                    title="重新开始 (R)"
+                    aria-label="이 스테이지 다시 시작 [R]"
+                    title="다시 시작 (R)"
                     onClick={(e) => {
                       e.currentTarget.blur();
                       startFreshRun(
@@ -1469,8 +1469,8 @@ export default function InkBladeApp() {
                   <button
                     type="button"
                     tabIndex={-1}
-                    aria-label="暂停游戏 [P]"
-                    title="暂停 (P / Esc)"
+                    aria-label="게임 일시정지 [P]"
+                    title="일시정지 (P / Esc)"
                     onClick={(e) => {
                       e.currentTarget.blur();
                       clearHeldInputs();
@@ -1509,7 +1509,7 @@ export default function InkBladeApp() {
                   onClick={markTutorialDone}
                   className="px-2.5 py-1 rounded bg-white hover:bg-[#F3EFE6] border border-[#CFC7B8] text-[11px] font-semibold text-[#57534E] hover:text-[#1C1917] cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  跳过
+                  건너뛰기
                 </button>
               </div>
             )}
@@ -1524,7 +1524,7 @@ export default function InkBladeApp() {
               >
                 <div className="flex items-center justify-between text-xs font-bold mb-1">
                   <span className="text-[#1C1917]">
-                    玄铁镇岳将 {hud.bossPhase === 2 ? '· 狂澜破甲' : ''}
+                    현철 진악장 {hud.bossPhase === 2 ? '· 광란 파갑' : ''}
                   </span>
                   <span className="font-mono-num text-[#B91C1C]">
                     {hud.bossHp} / {hud.bossMaxHp}
@@ -1565,7 +1565,7 @@ export default function InkBladeApp() {
                       }}
                     >
                       <span className="text-[10px] font-bold text-[#FAF8F4] select-none">
-                        身法
+                        몸놀림
                       </span>
                     </div>
                   </div>
@@ -1582,9 +1582,9 @@ export default function InkBladeApp() {
                           : 'bg-[#E4DFD5]/80 border-[#A8A29E] text-[#78716C]'
                       }`}
                     >
-                      <span className="text-xs font-bold">弹反</span>
+                      <span className="text-xs font-bold">패링</span>
                       <span className="text-[9px] font-mono-num">
-                        {hud.parryReady ? '就绪' : '调息'}
+                        {hud.parryReady ? '준비됨' : '호흡 조절'}
                       </span>
                     </button>
 
@@ -1604,10 +1604,10 @@ export default function InkBladeApp() {
                       }`}
                     >
                       <span className="text-sm font-bold">
-                        {slashPadAiming ? '松手斩' : '疾斩'}
+                        {slashPadAiming ? '손 떼면 베기' : '질참'}
                       </span>
                       <span className="text-[10px]">
-                        {slashPadAiming ? '拖动瞄准' : '按住慢镜'}
+                        {slashPadAiming ? '드래그로 조준' : '누르고 있으면 슬로모션'}
                       </span>
                     </button>
                   </div>
@@ -1619,7 +1619,7 @@ export default function InkBladeApp() {
                 <div
                   className="px-2.5 py-1.5 rounded-lg border border-[#CFC7B8] flex flex-wrap items-center gap-1.5 pointer-events-auto"
                   style={{ backgroundColor: 'rgba(250, 248, 244, 0.9)' }}
-                  aria-label="已习得刀铭"
+                  aria-label="습득한 도명"
                 >
                   {hud.boons.map((id) => {
                     const def = BOONS_BY_ID[id];
@@ -1663,10 +1663,10 @@ export default function InkBladeApp() {
                   id="boon-shrine-title"
                   className="text-xl sm:text-2xl font-bold tracking-tight text-[#1C1917]"
                 >
-                  庭院肃清 · 刀铭择一
+                  뜰 숙청 · 도명 하나 선택
                 </h2>
                 <p className="text-xs text-[#57534E] mt-1">
-                  择一刻印于佩刀之上，同时恢复气血并踏入下一座庭院
+                  하나를 골라 허리춤 칼에 새기면 체력이 회복되고 다음 뜰로 들어갑니다
                 </p>
               </div>
             </div>
@@ -1701,7 +1701,7 @@ export default function InkBladeApp() {
                     </div>
 
                     <span className="text-xs font-bold text-[#C2410C] pt-1">
-                      铭刻入刀 →
+                      칼에 새기기 →
                     </span>
                   </button>
                 );
@@ -1726,23 +1726,23 @@ export default function InkBladeApp() {
                 id="pause-modal-title"
                 className="text-2xl font-bold tracking-tight text-[#1C1917]"
               >
-                收刀入鞘 · 暂歇
+                납도 · 휴식
               </h2>
               <p className="text-xs text-[#57534E] mt-1">
-                {activeStage.name} · {activeDiffDef.label} · 第{' '}
-                {hud.waveIndex + 1}/{hud.totalWaves} 阵
+                {activeStage.name} · {activeDiffDef.label} · 제{' '}
+                {hud.waveIndex + 1}/{hud.totalWaves} 진
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">当前评定</div>
+                <div className="text-[11px] text-[#78716C]">현재 평가</div>
                 <div className="text-lg font-bold font-mono-num text-[#1C1917] mt-0.5">
                   {hud.score}
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">弹反破招</div>
+                <div className="text-[11px] text-[#78716C]">패링 초식 격파</div>
                 <div className="text-lg font-bold font-mono-num text-[#D97706] mt-0.5">
                   {hud.deflects}
                 </div>
@@ -1758,7 +1758,7 @@ export default function InkBladeApp() {
                 }}
                 className="w-full py-2.5 px-4 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold transition-colors cursor-pointer focus:outline-none focus-visible:border-[#1C1917]"
               >
-                继续挥刃
+                계속 휘두르기
               </button>
               <button
                 type="button"
@@ -1770,14 +1770,14 @@ export default function InkBladeApp() {
                 }}
                 className="w-full py-2 px-4 rounded-lg bg-white hover:bg-[#F3EFE6] border border-[#C2410C]/45 text-[#9A3412] text-sm font-semibold transition-colors cursor-pointer"
               >
-                重温三步实战带教
+                3단계 실전 튜토리얼 다시 보기
               </button>
               <button
                 type="button"
                 onClick={() => setShowTouchControls((v) => !v)}
                 className="w-full py-2 px-4 rounded-lg bg-white hover:bg-[#F3EFE6] border border-[#CFC7B8] text-[#1C1917] text-xs font-semibold transition-colors cursor-pointer"
               >
-                {showTouchControls ? '隐藏触屏虚拟摇杆' : '显示触屏虚拟摇杆'}
+                {showTouchControls ? '터치 가상 조이스틱 숨기기' : '터치 가상 조이스틱 표시'}
               </button>
               <button
                 type="button"
@@ -1789,14 +1789,14 @@ export default function InkBladeApp() {
                 }
                 className="w-full py-2 px-4 rounded-lg bg-white hover:bg-[#F3EFE6] border border-[#CFC7B8] text-[#1C1917] text-sm font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:border-[#C2410C]"
               >
-                重整旗鼓
+                전열 정비
               </button>
               <button
                 type="button"
                 onClick={handleReturnToTitle}
                 className="w-full py-2 px-4 rounded-lg bg-white hover:bg-[#F3EFE6] border border-[#E4DFD5] text-[#57534E] hover:text-[#1C1917] text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:border-[#C2410C]"
               >
-                退回庭院标题
+                뜰 타이틀로 돌아가기
               </button>
             </div>
           </div>
@@ -1819,45 +1819,45 @@ export default function InkBladeApp() {
                 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1C1917]"
               >
                 {hud.summary.outcome === 'victory'
-                  ? '五阵皆破 · 剑心通明'
-                  : '兵败身陨 · 剑意未绝'}
+                  ? '다섯 진 모두 격파 · 검심 통명'
+                  : '패하여 쓰러짐 · 검의 뜻은 끊기지 않음'}
               </h2>
               <p className="text-xs text-[#57534E] mt-1">
                 {hud.summary.outcome === 'victory'
-                  ? `讨平天守雷阁，总用时 ${formatClearTime(hud.summary.clearTimeSec)}`
-                  : `止步于「${hud.summary.stageName}」第 ${hud.summary.waveNumber}/${hud.summary.totalWavesInStage} 阵`}
-                {hud.summary.isNewBest ? ' · 刷新最高纪录' : ''}
+                  ? `천수 뇌각을 토벌했으며, 총 소요 시간 ${formatClearTime(hud.summary.clearTimeSec)}`
+                  : `멈춘 곳 「${hud.summary.stageName}」 제 ${hud.summary.waveNumber}/${hud.summary.totalWavesInStage} 진`}
+                {hud.summary.isNewBest ? ' · 최고 기록 갱신' : ''}
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">总评得分</div>
+                <div className="text-[11px] text-[#78716C]">총평 점수</div>
                 <div className="text-lg font-bold font-mono-num text-[#1C1917] mt-0.5">
                   {hud.summary.score}
                 </div>
                 <div className="text-[10px] font-mono-num text-[#78716C]">
-                  最高 {meta.bestScore}
+                  최고 {meta.bestScore}
                 </div>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">极意连斩</div>
+                <div className="text-[11px] text-[#78716C]">극의 연속 베기</div>
                 <div className="text-lg font-bold font-mono-num text-[#C2410C] mt-0.5">
                   {hud.summary.maxCombo}
                 </div>
                 <div className="text-[10px] font-mono-num text-[#78716C]">
-                  斩敌 {hud.summary.kills}
+                  처치 {hud.summary.kills}
                 </div>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">刹那弹反</div>
+                <div className="text-[11px] text-[#78716C]">찰나 패링</div>
                 <div className="text-lg font-bold font-mono-num text-[#D97706] mt-0.5">
                   {hud.summary.deflects}
                 </div>
                 <div className="text-[10px] font-mono-num text-[#78716C]">
-                  受创 {hud.summary.damageTaken}
+                  피해 {hud.summary.damageTaken}
                 </div>
               </div>
             </div>
@@ -1869,7 +1869,7 @@ export default function InkBladeApp() {
                   onClick={handleEnterEndless}
                   className="w-full py-2.5 px-4 rounded-lg bg-[#1C1917] hover:bg-[#292524] text-white text-sm font-bold transition-colors cursor-pointer focus:outline-none focus-visible:border-[#C2410C]"
                 >
-                  踏入修罗无尽轮回
+                  수라 무한 윤회로 들어가기
                 </button>
               )}
 
@@ -1884,7 +1884,7 @@ export default function InkBladeApp() {
                 }
                 className="w-full py-2.5 px-4 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold transition-colors cursor-pointer focus:outline-none focus-visible:border-[#1C1917]"
               >
-                {hud.summary.outcome === 'victory' ? '再战一局' : '再试锋芒'}
+                {hud.summary.outcome === 'victory' ? '한 판 더' : '칼끝 다시 시험'}
               </button>
 
               <button
@@ -1892,7 +1892,7 @@ export default function InkBladeApp() {
                 onClick={handleReturnToTitle}
                 className="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-[#F3EFE6] border border-[#E4DFD5] text-[#57534E] hover:text-[#1C1917] text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:border-[#C2410C]"
               >
-                返回庭院标题
+                뜰 타이틀로 돌아가기
               </button>
             </div>
           </div>

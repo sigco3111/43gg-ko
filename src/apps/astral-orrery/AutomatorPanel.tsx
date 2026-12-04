@@ -76,22 +76,22 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
             }`}
           >
             <Power className="w-3.5 h-3.5" />
-            <span>{auto.enabled ? '智械总控：运转中' : '智械总控：已停机'}</span>
+            <span>{auto.enabled ? '지능 총괄: 가동 중' : '지능 총괄: 정지됨'}</span>
           </button>
 
           <div className="text-xs text-[#94A3B8] font-mono-num flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>主频 {intervalSec.toFixed(2)}s/拍</span>
+            <span>주파수 {intervalSec.toFixed(2)}s/박</span>
             <span aria-hidden="true">·</span>
-            <span>逻辑轨 {unlockedSlots}/6</span>
+            <span>논리 궤도 {unlockedSlots}/6</span>
             <span aria-hidden="true">·</span>
             <span className="text-[#FDE68A]">
-              累计执行 {formatNum(auto.totalActionsExecuted)} 次
+              누적 실행 {formatNum(auto.totalActionsExecuted)} 회
             </span>
             {auto.lastActionLabel && (
               <>
                 <span aria-hidden="true">·</span>
                 <span className="text-[#38BDF8]">
-                  最近：{auto.lastActionLabel}
+                  최근:{auto.lastActionLabel}
                 </span>
               </>
             )}
@@ -101,11 +101,11 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
         {/* Luminance Reserve Budget Selector */}
         <div className="flex items-center gap-2">
           <span className="text-xs text-[#94A3B8] whitespace-nowrap">
-            安全底池保留
+            안전 풀 보존
           </span>
           <div
             role="group"
-            aria-label="星辉安全底池保留比例"
+            aria-label="별빛 안전 풀 보존 비율"
             className="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-[#111B30] border border-[#243452]"
           >
             {RESERVE_OPTIONS.map((opt) => {
@@ -114,7 +114,7 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
                 <button
                   key={opt.label}
                   type="button"
-                  aria-label={`保留底池 ${opt.label}`}
+                  aria-label={`보존 풀 ${opt.label}`}
                   onClick={() => onChangeReserveRatio(opt.ratio)}
                   className={`px-2 py-0.5 rounded text-xs font-mono-num font-semibold cursor-pointer ${
                     active
@@ -128,7 +128,7 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
             })}
           </div>
           <span className="hidden sm:inline text-xs font-mono-num text-[#CBD5E1]">
-            可支配 {formatNum(spendableLum)}
+            사용 가능 {formatNum(spendableLum)}
           </span>
         </div>
       </div>
@@ -155,7 +155,7 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
                   <span>{preset.name}</span>
                 </span>
                 <span className="text-[11px] font-mono-num text-[#94A3B8]">
-                  {isCurrent ? '当前启用' : '一键载入'}
+                  {isCurrent ? '현재 사용 중' : '원터치 불러오기'}
                 </span>
               </div>
               <p className="text-[11px] text-[#94A3B8] leading-snug">
@@ -173,14 +173,14 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
           if (!slotUnlocked) {
             const unlockLabel =
               idx < 4
-                ? `进入【第二纪 · 朔望谐振】(累计 ${formatNum(ERAS[1].unlockLuminance)} 星辉) 解锁该逻辑轨`
-                : `进入【第三纪 · 以太炼金】(${formatNum(ERAS[2].unlockLuminance)} 星辉) 或解锁【高频差分智械核】开放该逻辑轨`;
+                ? `【제2기 · 합삭 공진】으로 진입 (누적 ${formatNum(ERAS[1].unlockLuminance)} 별빛) 이 논리 궤도 해금`
+                : `【제3기 · 에테르 연금】 진입 (${formatNum(ERAS[2].unlockLuminance)} 별빛) 또는 【고주파 차분 지능 코어】 해금으로 이 논리 궤도 개방`;
             return (
               <div
                 key={rule.id}
                 className="px-3 py-2 rounded-lg bg-[#090F1C] border border-[#1B2740] text-xs text-[#64748B] flex items-center justify-between"
               >
-                <span className="font-mono-num">优先级 #{idx + 1} · 未解锁</span>
+                <span className="font-mono-num">우선순위 #{idx + 1} · 미해금</span>
                 <span>{unlockLabel}</span>
               </div>
             );
@@ -212,7 +212,7 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
               <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
                 <button
                   type="button"
-                  aria-label={`切换逻辑轨 #${idx + 1} 启用状态`}
+                  aria-label={`논리 궤도 전환 #${idx + 1} 활성 상태`}
                   onClick={() => onUpdateRule(idx, { enabled: !rule.enabled })}
                   className={`px-2 py-1 rounded text-xs font-mono-num font-bold cursor-pointer border ${
                     rule.enabled
@@ -220,13 +220,13 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
                       : 'bg-[#162136] text-[#94A3B8] border-[#334155]'
                   }`}
                 >
-                  #{idx + 1} {rule.enabled ? '开' : '关'}
+                  #{idx + 1} {rule.enabled ? '켬' : '끔'}
                 </button>
 
-                <span className="text-xs font-semibold text-[#94A3B8]">若</span>
+                <span className="text-xs font-semibold text-[#94A3B8]">만약</span>
 
                 <select
-                  aria-label={`逻辑轨 #${idx + 1} 触发条件`}
+                  aria-label={`논리 궤도 #${idx + 1} 발동 조건`}
                   value={rule.condition}
                   onChange={(e) => {
                     const nextCond = e.target.value as AutomatorConditionId;
@@ -247,7 +247,7 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
 
                 {condDef.hasThreshold && (
                   <select
-                    aria-label={`逻辑轨 #${idx + 1} 条件阈值`}
+                    aria-label={`논리 궤도 #${idx + 1} 조건 임계값`}
                     value={rule.threshold}
                     onChange={(e) =>
                       onUpdateRule(idx, { threshold: Number(e.target.value) })
@@ -262,10 +262,10 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
                   </select>
                 )}
 
-                <span className="text-xs font-semibold text-[#F59E0B]">则</span>
+                <span className="text-xs font-semibold text-[#F59E0B]">그러면</span>
 
                 <select
-                  aria-label={`逻辑轨 #${idx + 1} 执行动作`}
+                  aria-label={`논리 궤도 #${idx + 1} 실행 동작`}
                   value={rule.action}
                   onChange={(e) =>
                     onUpdateRule(idx, {
@@ -294,11 +294,11 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
               {/* Right: Trigger Counter + Reorder Up/Down */}
               <div className="flex items-center gap-1.5 shrink-0">
                 <span className="text-[11px] font-mono-num text-[#94A3B8] mr-1">
-                  触发 {formatNum(rule.triggerCount)}
+                  발동 {formatNum(rule.triggerCount)}
                 </span>
                 <button
                   type="button"
-                  aria-label={`上移逻辑轨 #${idx + 1}`}
+                  aria-label={`논리 궤도 위로 #${idx + 1}`}
                   disabled={idx === 0}
                   onClick={() => onMoveRule(idx, -1)}
                   className="p-1 rounded bg-[#142038] hover:bg-[#1E2F52] disabled:opacity-35 border border-[#2B3E63] text-[#CBD5E1] cursor-pointer disabled:cursor-not-allowed"
@@ -307,7 +307,7 @@ export const AutomatorPanel: React.FC<AutomatorPanelProps> = ({
                 </button>
                 <button
                   type="button"
-                  aria-label={`下移逻辑轨 #${idx + 1}`}
+                  aria-label={`논리 궤도 아래로 #${idx + 1}`}
                   disabled={idx >= unlockedSlots - 1}
                   onClick={() => onMoveRule(idx, 1)}
                   className="p-1 rounded bg-[#142038] hover:bg-[#1E2F52] disabled:opacity-35 border border-[#2B3E63] text-[#CBD5E1] cursor-pointer disabled:cursor-not-allowed"

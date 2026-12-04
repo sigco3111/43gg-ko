@@ -41,11 +41,11 @@ const FIGURES: Record<string, ReactNode> = {
       <Tile x={60} y={15}>{road('M0 20H20V40')}</Tile>
       <rect x="100" y="15" width="40" height="40" rx="2" fill="none" stroke="#ecc878" strokeWidth="1.6" strokeDasharray="4 3" />
       <text x="120" y="40" fill="#ecc878" fontSize="10" textAnchor="middle">
-        放这里
+        여기에 놓기
       </text>
       <Pawn x={170} y={36} />
       <text x="170" y="64" fill="#cbd5e1" fontSize="9" textAnchor="middle">
-        可选：派人
+        선택: 수하 보내기
       </text>
     </svg>
   ),
@@ -59,10 +59,10 @@ const FIGURES: Record<string, ReactNode> = {
       </Tile>
       <Pawn x={60} y={35} />
       <text x="150" y="32" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-        围合：每块 2 分
+        완성: 타일당 2점
       </text>
       <text x="150" y="48" fill="#94a3b8" fontSize="9" textAnchor="middle">
-        每面旗再 +2
+        깃발마다 +2
       </text>
     </svg>
   ),
@@ -79,7 +79,7 @@ const FIGURES: Record<string, ReactNode> = {
       </Tile>
       <Pawn x={80} y={30} />
       <text x="170" y="38" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-        每块 1 分
+        타일당 1점
       </text>
     </svg>
   ),
@@ -93,7 +93,7 @@ const FIGURES: Record<string, ReactNode> = {
       <path d="M86 32Q92 31 93 27H99Q100 31 106 32Z" fill="#3e4a55" />
       <rect x="88" y="32" width="16" height="8" fill="#efe6d2" />
       <text x="160" y="38" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-        铺满 9 格得 9 分
+        9칸 모두 채우면 9점
       </text>
     </svg>
   ),
@@ -106,10 +106,10 @@ const FIGURES: Record<string, ReactNode> = {
         <Pawn x={0} y={0} />
       </g>
       <text x="156" y="32" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-        终局结算
+        종국 정산
       </text>
       <text x="156" y="48" fill="#94a3b8" fontSize="9" textAnchor="middle">
-        每座完成城池 3 分
+        완성된 성 하나당 3점
       </text>
     </svg>
   ),
@@ -118,28 +118,28 @@ const FIGURES: Record<string, ReactNode> = {
 const SECTIONS: { figure: keyof typeof FIGURES; title: string; body: string }[] = [
   {
     figure: 'turn',
-    title: '一回合：摸、放、派',
-    body: '摸一块地块，接在版图上已有的地块旁边，四条边都要接得上：城墙对城墙、驿道对驿道、田野对田野。放好后，可以在这块地上派一位随从，也可以不派。',
+    title: '한 턴: 뽑고, 놓고, 보내기',
+    body: '타일 한 장을 뽑아 지도에 있는 타일 옆에 놓되, 네 변이 모두 맞아야 합니다. 성벽은 성벽, 역참길은 역참길, 밭은 밭끼리 이어집니다. 놓은 뒤에는 그 땅에 수하를 한 명 보낼 수도, 보내지 않을 수도 있습니다.',
   },
   {
     figure: 'city',
-    title: '城池',
-    body: '城墙把一片城池完全围起来就算完成，每块地 2 分，每面旗帜再加 2 分。到终局还没围合的，每块和每面旗各只算 1 分。',
+    title: '성',
+    body: '성벽이 성 하나를 완전히 둘러싸면 완성이며, 타일당 2점에 깃발마다 2점을 더합니다. 종국까지 닫히지 않은 성은 타일과 깃발이 각각 1점만 됩니다.',
   },
   {
     figure: 'road',
-    title: '驿道',
-    body: '驿道两头都停在村舍、城门、湖边或路口时完成，每块地 1 分；终局没完成的也照样每块 1 分。',
+    title: '역참길',
+    body: '역참길의 양 끝이 마을 집, 성문, 호숫가 또는 갈림길에 닿으면 완성이며 타일당 1점입니다. 종국에 완성되지 않아도 타일당 1점은 똑같이 받습니다.',
   },
   {
     figure: 'temple',
-    title: '寺院',
-    body: '寺院自己和周围 8 格全部铺满时得 9 分；终局没铺满的，按已经铺下的格数计分。',
+    title: '사찰',
+    body: '사찰 자신과 주변 8칸이 모두 채워지면 9점이며, 종국에 다 채워지지 않으면 이미 깐 칸 수만큼 계산합니다.',
   },
   {
     figure: 'field',
-    title: '田野',
-    body: '派到田野的随从躺下，一直待到终局：这片田野挨着几座已完成的城池，人多的一方就拿几个 3 分。',
+    title: '밭',
+    body: '밭에 보낸 수하는 누워서 종국까지 머무릅니다. 그 밭에 맞닿은 완성된 성의 수만큼 사람이 많은 쪽이 3점씩 가져갑니다.',
   },
 ];
 
@@ -166,11 +166,11 @@ export function Handbook({ open, onClose }: { open: boolean; onClose: () => void
         <header className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">
           <div>
             <h2 id="fc-handbook-title" className="fc-display text-xl font-bold text-white">
-              图文手册
+              그림 설명서
             </h2>
-            <p className="mt-1 text-xs text-slate-400">谁的随从多，地形就归谁；人数相同，大家都拿满分。</p>
+            <p className="mt-1 text-xs text-slate-400">수하가 많은 쪽이 지형을 차지하며, 같으면 모두 만점을 받습니다.</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="关闭手册" title="关闭" className="fc-btn ghost p-1.5">
+          <button type="button" onClick={onClose} aria-label="설명서 닫기" title="닫기" className="fc-btn ghost p-1.5">
             <X className="size-4" />
           </button>
         </header>
@@ -186,17 +186,17 @@ export function Handbook({ open, onClose }: { open: boolean; onClose: () => void
               </section>
             ))}
             <section className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <h3 className="fc-display text-sm font-bold text-amber-200">抢地盘的诀窍</h3>
+              <h3 className="fc-display text-sm font-bold text-amber-200">땅을 차지하는 요령</h3>
               <p className="mt-1">
-                已经有人的城池、驿道或田野不能再派人进去。但你可以在旁边另起一片，等两片接在一起，随从多的一方独得全部分数，一样多就都拿满分。
+                이미 사람이 있는 성, 역참길, 밭에는 수하를 더 보낼 수 없습니다. 하지만 옆에 따로 새 지형을 시작해 두 지형이 이어지면 수하가 더 많은 쪽이 모든 점수를 혼자 가져가며, 같으면 모두 만점을 받습니다.
               </p>
-              <p className="mt-2">随从一共 7 位，派出去的要等地形完成才回来，别一口气全押在田野上。</p>
+              <p className="mt-2">수하는 모두 7명이며, 내보낸 수하는 지형이 완성되어야 돌아오니 밭에 한꺼번에 걸지 마세요.</p>
             </section>
           </div>
 
           <section>
-            <h3 className="fc-display text-sm font-bold text-amber-200">规则模块</h3>
-            <p className="mt-1 text-slate-400">开局前在设置里自由勾选，熟悉基础规则后每次加一两个最好上手。</p>
+            <h3 className="fc-display text-sm font-bold text-amber-200">규칙 모듈</h3>
+            <p className="mt-1 text-slate-400">시작 전에 설정에서 자유롭게 고르세요. 기본 규칙에 익숙해진 뒤 한두 개씩 더하는 편이 가장 쉽습니다.</p>
             <div className="mt-2 space-y-3">
               {MODULE_GROUPS.map((group) => (
                 <div key={group.label}>
@@ -216,7 +216,7 @@ export function Handbook({ open, onClose }: { open: boolean; onClose: () => void
         </div>
         <footer className="flex justify-end border-t border-white/10 px-5 py-3">
           <button type="button" onClick={onClose} className="fc-btn primary px-4 py-1.5">
-            知道了
+            알겠어요
           </button>
         </footer>
       </div>

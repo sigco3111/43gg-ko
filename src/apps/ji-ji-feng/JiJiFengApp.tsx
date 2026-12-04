@@ -60,12 +60,12 @@ function newSeed(): number {
 }
 
 function rankOf(victory: boolean, perfects: number, goods: number, misses: number): string {
-  if (!victory) return '冷场';
+  if (!victory) return '썰렁';
   const total = perfects + goods + misses;
   const acc = total > 0 ? (perfects + goods) / total : 0;
-  if (acc >= 0.95) return '满堂彩';
-  if (acc >= 0.85) return '喝彩';
-  return '平平';
+  if (acc >= 0.95) return '만당 갈채';
+  if (acc >= 0.85) return '갈채';
+  return '평범';
 }
 
 const Modal: React.FC<{
@@ -448,10 +448,10 @@ const JiJiFengApp: React.FC = () => {
       const bursting = s.hero.burst > 0 ? 'true' : 'false';
       if (el.cheer && el.cheer.dataset.burst !== bursting) el.cheer.dataset.burst = bursting;
       set('score', s.score.toLocaleString('zh-CN'));
-      set('act', sess.screen === 'run' ? `${ACTS[s.act].place} · ${ACTS[s.act].title}` : '带教');
-      set('board', sess.screen === 'run' ? `第 ${s.phase + 1} 段 · ${boardName(s.bpm)}` : '木桩');
+      set('act', sess.screen === 'run' ? `${ACTS[s.act].place} · ${ACTS[s.act].title}` : '튜토리얼');
+      set('board', sess.screen === 'run' ? `제 ${s.phase + 1} 단 · ${boardName(s.bpm)}` : '목말뚝');
       set('bossName', BOSS_NAMES[s.boss.kind]);
-      set('bossNote', s.boss.stagger > 0 ? '破防' : s.hero.ward > 0 ? '护身' : '');
+      set('bossNote', s.boss.stagger > 0 ? '방어 파괴' : s.hero.ward > 0 ? '호신' : '');
       bar('bossFill', s.boss.hp / s.boss.maxHp);
       bar('poiseFill', s.boss.stagger > 0 ? 1 : s.boss.poise / s.boss.maxPoise);
       if (el.poise) {
@@ -651,11 +651,11 @@ const JiJiFengApp: React.FC = () => {
       <div ref={stageRef} className="jjf-stage" />
 
       {screen === 'title' && overlay === 'none' && (
-        <section className="jjf-title" aria-label="急急风 标题">
+        <section className="jjf-title" aria-label="급급풍 타이틀">
           <div className="jjf-title-inner">
-            <h1 className="jjf-logo">急急风</h1>
-            <p className="jjf-tagline">戏班鼓师坐镇场面：四件家伙，一通锣鼓，台上武生替你出手。</p>
-            <div className="jjf-segment" role="group" aria-label="难度">
+            <h1 className="jjf-logo">급급풍</h1>
+            <p className="jjf-tagline">극단의 고수가 무대를 지킵니다: 네 가지 악기, 한 판 징과 북, 무대 위 무생이 대신 나섭니다.</p>
+            <div className="jjf-segment" role="group" aria-label="난이도">
               {DIFFICULTY_ORDER.map((id) => (
                 <button key={id} type="button" aria-pressed={difficulty === id} onClick={() => chooseDifficulty(id)}>
                   {DIFFICULTY_DEFS[id].label}
@@ -668,29 +668,29 @@ const JiJiFengApp: React.FC = () => {
                 <button type="button" className="jjf-btn jjf-primary" data-testid="jjf-continue" onClick={resumeRun}>
                   <Play size={18} />
                   <span>
-                    继续唱 · {ACTS[checkpoint.act].place}「{ACTS[checkpoint.act].title}」（{DIFFICULTY_DEFS[checkpoint.difficulty].label}）
+                    이어서 · {ACTS[checkpoint.act].place}「{ACTS[checkpoint.act].title}」（{DIFFICULTY_DEFS[checkpoint.difficulty].label}）
                   </span>
                 </button>
               )}
               <button type="button" className={`jjf-btn ${checkpoint ? '' : 'jjf-primary'}`} data-testid="jjf-start" onClick={begin}>
                 <Swords size={18} />
-                <span>{checkpoint ? '重新开台' : '开台'}</span>
+                <span>{checkpoint ? '새로 무대 열기' : '무대 열기'}</span>
               </button>
               <div className="jjf-row">
                 <button type="button" className="jjf-btn jjf-quiet" onClick={startTutorial}>
                   <GraduationCap size={16} />
-                  <span>实战带教</span>
+                  <span>실전 튜토리얼</span>
                 </button>
                 <button type="button" className="jjf-btn jjf-quiet" onClick={openHandbook}>
                   <BookOpen size={16} />
-                  <span>锣鼓经手册</span>
+                  <span>징북 가락 설명서</span>
                 </button>
                 <button
                   type="button"
                   className="jjf-btn jjf-quiet jjf-icon"
                   onClick={toggleMute}
-                  aria-label={meta.muted ? '开启声音' : '静音'}
-                  title={meta.muted ? '开启声音' : '静音'}
+                  aria-label={meta.muted ? '소리 켜기' : '음소거'}
+                  title={meta.muted ? '소리 켜기' : '음소거'}
                 >
                   {meta.muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
                 </button>
@@ -698,11 +698,11 @@ const JiJiFengApp: React.FC = () => {
             </div>
             {meta.runs > 0 && (
               <p className="jjf-record">
-                最高 {meta.bestScore.toLocaleString('zh-CN')} 分
+                최고 {meta.bestScore.toLocaleString('zh-CN')} 점
                 {meta.victories > 0
-                  ? ` · 唱完 ${meta.victories} 次 · 最快 ${formatTime(meta.bestTime)}`
+                  ? ` · 완창 ${meta.victories} 회 · 최단 ${formatTime(meta.bestTime)}`
                   : meta.furthest > 0
-                    ? ` · 最远唱到${ACTS[meta.furthest - 1].place}`
+                    ? ` · 최대 도달${ACTS[meta.furthest - 1].place}`
                     : ''}
               </p>
             )}
@@ -716,16 +716,16 @@ const JiJiFengApp: React.FC = () => {
             <i ref={hudRef('hpFill')} />
             <span ref={hudRef('hp')} />
           </div>
-          <button type="button" className="jjf-bar jjf-cheer" ref={hudRef('cheer')} onClick={wantBurst} data-testid="jjf-burst" aria-label="叫好：彩头满时开启急急风">
+          <button type="button" className="jjf-bar jjf-cheer" ref={hudRef('cheer')} onClick={wantBurst} data-testid="jjf-burst" aria-label="환호: 갈채가 가득 차면 급급풍을 일으킵니다">
             <i ref={hudRef('cheerFill')} />
             <span>
-              彩头<kbd>空格</kbd>
+              갈채<kbd>Space</kbd>
             </span>
           </button>
           {screen === 'run' && owned.length > 0 && (
-            <ul className="jjf-owned" aria-label="已得曲牌">
+            <ul className="jjf-owned" aria-label="획득한 곡패">
               {owned.map((id) => {
-                const label = `${BOON_DEFS[id].name}${(boons[id] ?? 0) > 1 ? ` ${boons[id]} 层` : ''}：${BOON_DEFS[id].text}`;
+                const label = `${BOON_DEFS[id].name}${(boons[id] ?? 0) > 1 ? ` ${boons[id]} 층` : ''}：${BOON_DEFS[id].text}`;
                 return (
                   <li key={id} tabIndex={0} aria-label={label} data-tip={label}>
                     <Sparkles size={13} />
@@ -757,10 +757,10 @@ const JiJiFengApp: React.FC = () => {
         </div>
 
         <div className="jjf-corner">
-          <button type="button" className="jjf-chip" onClick={toggleMute} aria-label={meta.muted ? '开启声音' : '静音'} title={meta.muted ? '开启声音' : '静音'}>
+          <button type="button" className="jjf-chip" onClick={toggleMute} aria-label={meta.muted ? '소리 켜기' : '음소거'} title={meta.muted ? '소리 켜기' : '음소거'}>
             {meta.muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
           </button>
-          <button type="button" className="jjf-chip" data-testid="jjf-pause" onClick={togglePause} aria-label="暂停" title="暂停（Esc）">
+          <button type="button" className="jjf-chip" data-testid="jjf-pause" onClick={togglePause} aria-label="일시정지" title="일시정지 (Esc)">
             <Pause size={17} />
           </button>
           <span className="jjf-score" ref={hudRef('score')} />
@@ -768,12 +768,12 @@ const JiJiFengApp: React.FC = () => {
 
         <div className="jjf-combo" ref={hudRef('combo')} data-show="false">
           <strong ref={hudRef('comboN')} />
-          <span>连击</span>
+          <span>연타</span>
         </div>
       </div>
 
       {inGame && (
-        <div className="jjf-pads" aria-label="四件家伙">
+        <div className="jjf-pads" aria-label="네 가지 악기">
           {LANE_NAMES.map((name, i) => (
             <button
               key={name}
@@ -805,16 +805,16 @@ const JiJiFengApp: React.FC = () => {
           <div className="jjf-tut-body">
             <div className="jjf-tut-head">
               {tutorialDone
-                ? '带教完成'
-                : `带教 ${tutorialStep + 1} / ${TUTORIAL_STEPS.length} · ${step.title}`}
+                ? '튜토리얼 완료'
+                : `튜토리얼 ${tutorialStep + 1} / ${TUTORIAL_STEPS.length} · ${step.title}`}
             </div>
-            <p>{tutorialDone ? '四件家伙都认全了：板刺、鼓劈、锣震、钹架。正式开台吧。' : touch ? step.touch : step.desktop}</p>
+            <p>{tutorialDone ? '네 가지 악기를 모두 익혔습니다: 판 찌르기, 북 쪼개기, 징 울리기, 바라 막기. 이제 정식으로 무대를 여세요.' : touch ? step.touch : step.desktop}</p>
           </div>
           <div className="jjf-tut-actions">
             {!tutorialDone && (
               <button type="button" className="jjf-btn jjf-quiet" data-testid="jjf-demo" onClick={toggleDemo}>
                 <Drum size={15} />
-                <span>{demoing ? '我来试试' : '看示范'}</span>
+                <span>{demoing ? '직접 해 보기' : '시범 보기'}</span>
               </button>
             )}
             <button
@@ -823,94 +823,94 @@ const JiJiFengApp: React.FC = () => {
               data-testid="jjf-skip-tutorial"
               onClick={finishTutorial}
             >
-              <span>{tutorialDone ? '开台' : '跳过带教'}</span>
+              <span>{tutorialDone ? '무대 열기' : '튜토리얼 건너뛰기'}</span>
             </button>
           </div>
         </div>
       )}
 
-      <Modal open={overlay === 'pause'} label="暂停" onClose={togglePause}>
-        <h2>暂停</h2>
-        <p className="jjf-dialog-note">锣鼓停了，台上也停了。</p>
+      <Modal open={overlay === 'pause'} label="일시정지" onClose={togglePause}>
+        <h2>일시정지</h2>
+        <p className="jjf-dialog-note">징과 북이 멈추자 무대도 멈췄습니다.</p>
         <div className="jjf-dialog-actions">
           <button type="button" className="jjf-btn jjf-primary" onClick={togglePause}>
             <Play size={16} />
-            <span>接着打</span>
+            <span>계속 치기</span>
           </button>
           <button type="button" className="jjf-btn jjf-quiet" onClick={openHandbook}>
             <BookOpen size={16} />
-            <span>锣鼓经手册</span>
+            <span>징북 가락 설명서</span>
           </button>
           <button type="button" className="jjf-btn jjf-quiet" onClick={toTitle}>
             <RotateCcw size={16} />
-            <span>回标题</span>
+            <span>타이틀로</span>
           </button>
         </div>
         <div className="jjf-offset">
-          <span>判定偏移</span>
-          <button type="button" className="jjf-step" onClick={() => nudgeOffset(-10)} aria-label="判定偏移减 10 毫秒">
+          <span>판정 오프셋</span>
+          <button type="button" className="jjf-step" onClick={() => nudgeOffset(-10)} aria-label="판정 오프셋 10밀리초 줄이기">
             −10
           </button>
-          <b>{meta.offsetMs} 毫秒</b>
-          <button type="button" className="jjf-step" onClick={() => nudgeOffset(10)} aria-label="判定偏移加 10 毫秒">
+          <b>{meta.offsetMs} 밀리초</b>
+          <button type="button" className="jjf-step" onClick={() => nudgeOffset(10)} aria-label="판정 오프셋 10밀리초 늘리기">
             +10
           </button>
-          <small>用蓝牙耳机总觉得慢半拍就往上调</small>
+          <small>블루투스 이어폰이 항상 반 박자 느리게 느껴지면 위로 올리세요</small>
         </div>
       </Modal>
 
-      <Modal open={overlay === 'handbook'} label="锣鼓经手册" className="jjf-handbook" onClose={closeHandbook}>
-        <h2>锣鼓经手册</h2>
+      <Modal open={overlay === 'handbook'} label="징북 가락 설명서" className="jjf-handbook" onClose={closeHandbook}>
+        <h2>징북 가락 설명서</h2>
         <section>
-          <h3>你在做什么</h3>
-          <p>你是戏班的鼓师。台上的武生听你的锣鼓出手：鼓点落到线上时敲对应的家伙，打中一板，武生就出一招；漏一板，连击就断。</p>
+          <h3>무엇을 하나요</h3>
+          <p>당신은 극단의 고수입니다. 무대 위 무생은 당신의 징과 북에 맞춰 나섭니다. 북점이 선에 닿을 때 해당 악기를 치세요. 한 박을 맞히면 무생이 한 초식을 내고, 한 박을 놓치면 콤보가 끊깁니다.</p>
         </section>
         <section>
-          <h3>四件家伙</h3>
+          <h3>네 가지 악기</h3>
           <ul>
             <li>
-              <b>板（D）</b>：脆，出手最快，攒彩头最狠。
+              <b>판 (D)</b>: 경쾌하고 가장 빠르게 나가며 갈채를 가장 크게 쌓습니다.
             </li>
             <li>
-              <b>鼓（F）</b>：沉，劈得最重，最能削架势。
+              <b>북 (F)</b>: 묵직하고 가장 무겁게 쪼개며 자세를 가장 잘 깎습니다.
             </li>
             <li>
-              <b>锣（J）</b>：亮，震一下削一大截架势。
+              <b>징 (J)</b>: 맑고 한 번 울리면 자세를 크게 깎습니다.
             </li>
             <li>
-              <b>钹（K）</b>：炸，架得住杀气。
+              <b>바라 (K)</b>: 터지듯 울리며 살기를 막아 냅니다.
             </li>
           </ul>
-          <p>触屏直接点台口的四件家伙；长条是「长锤」，按住别松。</p>
+          <p>터치는 무대 입구의 네 악기를 바로 누르세요. 긴 막대는 「긴 망치」이니 누른 채 놓지 마세요.</p>
         </section>
         <section>
-          <h3>杀气与架势</h3>
-          <p>红色的「杀」只会从钹道冲过来：敲中就是架住，敲漏了要掉气血。漏板还会攒首领的怒气，攒满就追加一道杀气。</p>
-          <p>鼓和锣削首领的架势，打空即「破防」：破防期间伤害更高，窗口内的杀气直接化掉。</p>
+          <h3>살기와 자세</h3>
+          <p>붉은 「살」은 바라 길에서만 날아옵니다. 맞히면 막아 내고, 놓치면 체력이 깎입니다. 박을 놓치면 보스의 분노도 쌓이고, 가득 차면 살기가 한 번 더 추가됩니다.</p>
+          <p>북과 징은 보스의 자세를 깎고, 헛치면 「방어 파괴」입니다. 방어 파괴 중에는 피해가 더 높고, 그 시간대의 살기는 곧바로 사라집니다.</p>
         </section>
         <section>
-          <h3>彩头与急急风</h3>
-          <p>打得越准彩头涨得越快，满了按空格（或点彩头条）叫好：首领破防，台上换成一段急急风，伤害翻倍，每一板还回一点气血。</p>
+          <h3>갈채와 급급풍</h3>
+          <p>정확히 칠수록 갈채가 빨리 오르고, 가득 차면 Space (또는 갈채 바 누르기)로 환호하세요. 보스는 방어가 깨지고 무대는 급급풍 한 대목으로 바뀌어 피해가 두 배가 되며, 한 박마다 체력도 조금 회복됩니다.</p>
         </section>
         <section>
-          <h3>板式与曲牌</h3>
-          <p>每折三段，一段比一段急：慢板、原板、快板、急板。唱完一折可以从三张曲牌里挑一张，改写自己的打法。</p>
+          <h3>박자 형식과 곡패</h3>
+          <p>한 마당은 세 단으로, 단마다 더 급해집니다. 느린 박, 원박, 빠른 박, 급박. 한 마당을 마치면 곡패 세 장 중 하나를 골라 자신의 전법을 바꿀 수 있습니다.</p>
         </section>
         <section>
-          <h3>判定</h3>
-          <p>「妙」是正板，伤害与彩头最高；「好」是合拍；抢板（敲得太早）直接算漏。空槌不罚，但也没有伤害。</p>
-          <p>用蓝牙耳机时如果总被判慢，在暂停页把判定偏移往上调。</p>
+          <h3>판정</h3>
+          <p>「묘」는 정박으로 피해와 갈채가 가장 높고, 「좋음」은 박자에 맞은 것이며, 박을 앞서 치면 (너무 일찍 치면) 곧바로 놓친 것으로 칩니다. 빈 망치는 벌이 없지만 피해도 없습니다.</p>
+          <p>블루투스 이어폰을 쓸 때 항상 느리게 판정되면 일시정지 화면에서 판정 오프셋을 위로 올리세요.</p>
         </section>
         <div className="jjf-dialog-actions">
           <button type="button" className="jjf-btn jjf-primary" onClick={closeHandbook}>
-            <span>知道了</span>
+            <span>알겠어요</span>
           </button>
         </div>
       </Modal>
 
-      <Modal open={overlay === 'boon'} label="挑一张曲牌" onClose={() => undefined}>
-        <h2>挑一张曲牌</h2>
-        <p className="jjf-dialog-note">下一折的锣鼓更急，先把家伙调顺手。</p>
+      <Modal open={overlay === 'boon'} label="곡패를 한 장 고르세요" onClose={() => undefined}>
+        <h2>곡패를 한 장 고르세요</h2>
+        <p className="jjf-dialog-note">다음 마당의 징과 북은 더 급합니다. 먼저 악기를 손에 익히세요.</p>
         <div className="jjf-boons">
           {offers.map((id) => (
             <button key={id} type="button" className="jjf-boon" data-testid={`jjf-boon-${id}`} onClick={() => pickBoon(id)}>
@@ -921,56 +921,56 @@ const JiJiFengApp: React.FC = () => {
         </div>
       </Modal>
 
-      <Modal open={overlay === 'victory' || overlay === 'defeat'} label={overlay === 'victory' ? '满堂彩' : '冷场'} onClose={() => undefined}>
+      <Modal open={overlay === 'victory' || overlay === 'defeat'} label={overlay === 'victory' ? '만당 갈채' : '썰렁'} onClose={() => undefined}>
         {summary && (
           <>
-            <h2>{summary.victory ? '满堂彩' : '冷场'}</h2>
+            <h2>{summary.victory ? '만당 갈채' : '썰렁'}</h2>
             <p className="jjf-dialog-note">
-              {summary.victory ? '三折唱罢，台下彩头如雨。' : `唱到${ACTS[summary.act].place}「${ACTS[summary.act].title}」，观众散了。`}
+              {summary.victory ? '세 마당을 마치자 객석에 갈채가 비처럼 쏟아집니다.' : `도달:${ACTS[summary.act].place}「${ACTS[summary.act].title}」, 관객이 흩어졌습니다.`}
             </p>
             <dl className="jjf-stats">
               <div>
-                <dt>评价</dt>
+                <dt>평가</dt>
                 <dd>{summary.rank}</dd>
               </div>
               <div>
-                <dt>彩头</dt>
+                <dt>갈채</dt>
                 <dd>{summary.score.toLocaleString('zh-CN')}</dd>
               </div>
               <div>
-                <dt>最高连击</dt>
+                <dt>최고 콤보</dt>
                 <dd>{summary.bestCombo}</dd>
               </div>
               <div>
-                <dt>正板 / 合拍 / 漏板</dt>
+                <dt>정박 / 박자 맞음 / 놓침</dt>
                 <dd>
                   {summary.perfects} / {summary.goods} / {summary.misses}
                 </dd>
               </div>
               <div>
-                <dt>架住杀气</dt>
+                <dt>살기 막음</dt>
                 <dd>{summary.parries}</dd>
               </div>
               <div>
-                <dt>用时</dt>
+                <dt>소요 시간</dt>
                 <dd>{formatTime(summary.time)}</dd>
               </div>
             </dl>
-            {summary.record && <p className="jjf-new-record">新的最高彩头</p>}
+            {summary.record && <p className="jjf-new-record">새 최고 갈채</p>}
             <div className="jjf-dialog-actions">
               <button type="button" className="jjf-btn jjf-primary" onClick={() => startRun(sessionRef.current?.difficulty ?? difficulty)}>
                 <Swords size={16} />
-                <span>{summary.victory ? '再唱一场' : '重整旗鼓'}</span>
+                <span>{summary.victory ? '한 판 더 부르기' : '전열 정비'}</span>
               </button>
               {!summary.victory && checkpoint && (
                 <button type="button" className="jjf-btn jjf-quiet" onClick={resumeRun}>
                   <Play size={16} />
-                  <span>从本折重来</span>
+                  <span>이 마당부터 다시</span>
                 </button>
               )}
               <button type="button" className="jjf-btn jjf-quiet" onClick={toTitle}>
                 <RotateCcw size={16} />
-                <span>回标题</span>
+                <span>타이틀로</span>
               </button>
             </div>
           </>

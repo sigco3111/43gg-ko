@@ -28,10 +28,10 @@ export const ForgeRewardModal: React.FC<ForgeRewardModalProps> = ({
               id="ef-reward-title"
               className="text-lg font-bold text-[#FAF5EE]"
             >
-              第 {stageClearedNum} 阵肃清 · 铁砧择一锻造
+              제 {stageClearedNum} 진 소탕 · 모루에서 하나를 골라 단련
             </h2>
             <p className="text-xs text-[#C7B8AC] mt-0.5">
-              已自动回温 +10 点炉心耐久，请选择一项强化进入下一炉阵
+              화로 중심 내구도가 +10 자동 회복되었습니다. 다음 화로 진에 들어가기 전에 강화를 하나 고르세요
             </p>
           </div>
           <Hammer className="w-5 h-5 text-[#F59E0B] shrink-0" aria-hidden="true" />
@@ -73,7 +73,7 @@ export const ForgeRewardModal: React.FC<ForgeRewardModalProps> = ({
               </div>
 
               <div className="pt-2.5 border-t border-[#342923] text-xs font-semibold text-[#F59E0B] group-hover:text-[#FDE047]">
-                选择此项锻造 →
+                이 단련 선택 →
               </div>
             </button>
           ))}

@@ -35,7 +35,7 @@ export const DeckAndMergeModal: React.FC<DeckAndMergeModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="当前账本牌库与三连升星管理"
+      aria-label="현재 장부 덱과 3장 합성 승급 관리"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1C1917]/45"
       onClick={onClose}
     >
@@ -46,16 +46,16 @@ export const DeckAndMergeModal: React.FC<DeckAndMergeModalProps> = ({
         <header className="px-6 py-4 bg-white border-b border-[#E4DFD5] flex items-center justify-between gap-4 shrink-0">
           <div>
             <h2 className="text-lg font-bold text-[#1C1917]">
-              当前牌库名册（共 {run.deck.length} 张 · 棋盘容量 20 格）
+              현재 덱 명부 (총 {run.deck.length} 장 · 보드 용량 20칸)
             </h2>
             <p className="text-xs text-[#78716C] mt-0.5 tabular-nums">
-              可用移除券：{run.removeTokens} 张 · 集齐 3 张同名 1★ 符号即可合成为 2★ 精装金卡并腾出 2 个格位
+              사용 가능한 제거권:{run.removeTokens} 장 · 같은 이름의 1★ 심볼 3장을 모으면 2★ 고급 금카드로 합성되어 칸 2개가 비워집니다
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="关闭牌库面板"
+            aria-label="덱 패널 닫기"
             className="p-2 rounded-lg border border-[#E4DFD5] text-[#57534E] hover:text-[#1C1917] hover:bg-[#F2EFE9] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -68,10 +68,10 @@ export const DeckAndMergeModal: React.FC<DeckAndMergeModalProps> = ({
             <div className="p-4 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="text-sm font-bold text-[#92400E]">
-                  发现可三连升星的符号（共 {mergeableIds.length} 组）
+                  3장 합성 승급 가능한 심볼 (총 {mergeableIds.length} 조)
                 </div>
                 <p className="text-xs text-[#78350F]">
-                  合并 3 张 1★ 符号将保留全部已积累永久加成，大幅提升产出并精简牌库密度。
+                  1★ 심볼 3장을 합치면 쌓인 영구 보너스를 모두 유지한 채 산출이 크게 늘고 덱이 간결해집니다.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -83,7 +83,7 @@ export const DeckAndMergeModal: React.FC<DeckAndMergeModalProps> = ({
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>升星合成 {SYMBOLS_BY_ID[defId]?.name}</span>
+                    <span>승급 합성 {SYMBOLS_BY_ID[defId]?.name}</span>
                   </button>
                 ))}
               </div>
@@ -121,12 +121,12 @@ export const DeckAndMergeModal: React.FC<DeckAndMergeModalProps> = ({
                         <span style={{ color: st.colorHex }} className="font-semibold">
                           {st.shortName}
                         </span>
-                        <span> · 基准 </span>
+                        <span> · 기준 </span>
                         <span className="font-mono-num font-semibold text-[#1C1917]">
                           {baseVal >= 0 ? `+${baseVal}` : baseVal}
                         </span>
                         {inst.permBonus > 0 && (
-                          <span className="text-[#15803D]"> (养成+{inst.permBonus})</span>
+                          <span className="text-[#15803D]"> (성장+{inst.permBonus})</span>
                         )}
                       </div>
                       <p className="text-[11px] text-[#57534E] mt-1 line-clamp-2">
@@ -141,10 +141,10 @@ export const DeckAndMergeModal: React.FC<DeckAndMergeModalProps> = ({
                     onClick={() => onRemoveSymbolUid(inst.uid)}
                     title={
                       canRemove
-                        ? `消耗 1 张移除券请退 ${def.name}`
-                        : '移除券不足或牌库已达最低 3 张下限'
+                        ? `제거권 1장 소모, 돌려주세요 ${def.name}`
+                        : '제거권이 부족하거나 덱이 최소 3장 하한에 도달했습니다'
                     }
-                    aria-label={`移除 ${def.name}`}
+                    aria-label={`제거 ${def.name}`}
                     className={`p-1.5 rounded border text-xs transition-colors shrink-0 ${
                       canRemove
                         ? 'border-[#E4DFD5] text-[#57534E] hover:border-[#C2410C] hover:text-[#C2410C] cursor-pointer'

@@ -27,27 +27,27 @@ export interface RallyDifficultyDef {
 export const RALLY_DIFFICULTY_DEFS: Record<RallyDifficulty, RallyDifficultyDef> = {
   relaxed: {
     id: 'relaxed',
-    labelZh: '轻松领航',
-    shortZh: '轻松',
-    summaryZh: '碰撞车损减半 · 救援罚时仅 +8s · AI 标杆放宽 8%',
+    labelZh: '편안한 코드라이버',
+    shortZh: '쉬움',
+    summaryZh: '충돌 손상 절반 · 구조 페널티 +8s · AI 기준 8% 완화',
     damageScale: 0.45,
     recoveryPenaltySec: 8,
     aiTimeScale: 1.08,
   },
   standard: {
     id: 'standard',
-    labelZh: '标准竞技',
-    shortZh: '标准',
-    summaryZh: '标准物理车损 · 救援罚时 +15s · FIA 厂队标杆配速',
+    labelZh: '표준 경기',
+    shortZh: '표준',
+    summaryZh: '표준 물리 손상 · 구조 페널티 +15s · FIA 워크스 팀 기준 페이스',
     damageScale: 1.0,
     recoveryPenaltySec: 15,
     aiTimeScale: 1.0,
   },
   master: {
     id: 'master',
-    labelZh: '宗师拟真',
-    shortZh: '宗师',
-    summaryZh: '拟真严苛车损(+45%) · 救援罚时 +18s · 传奇车神配速',
+    labelZh: '마스터 사실주의',
+    shortZh: '마스터',
+    summaryZh: '사실적 가혹 손상(+45%) · 구조 페널티 +18s · 전설의 레이서 페이스',
     damageScale: 1.45,
     recoveryPenaltySec: 18,
     aiTimeScale: 0.96,
@@ -62,38 +62,38 @@ export const REPAIR_COSTS_MIN: Record<
 > = {
   steering: {
     costMin: 8,
-    labelZh: '转向拉杆与助力机构',
-    descZh: '撞击护栏或山体会导致转向拉杆偏斜与最大转角衰减。',
+    labelZh: '조향 타이로드와 파워 스티어링',
+    descZh: '가드레일이나 산비탈에 부딪히면 타이로드가 휘어 최대 조향각이 줄어듭니다.',
   },
   suspension: {
     costMin: 10,
-    labelZh: '四轮氮气避震与摆臂',
-    descZh: '飞跳重着陆会加剧悬挂衰减，影响高速颠簸贴地性。',
+    labelZh: '4륜 가스 쇼크와 암',
+    descZh: '점프 후 세게 착지하면 서스펜션이 더 빨리 닳아 고속 노면 접지력에 영향을 줍니다.',
   },
   engine: {
     costMin: 14,
-    labelZh: '涡轮增压器与动力总成',
-    descZh: '严重正面碰撞将降低高转涡轮增压值与峰值扭矩输出。',
+    labelZh: '터보차저와 파워트레인',
+    descZh: '심한 정면 충돌은 고회전 터보 압력과 최대 토크 출력을 떨어뜨립니다.',
   },
   gearbox: {
     costMin: 12,
-    labelZh: '序列式变速箱与犬齿离合',
-    descZh: '变速箱损伤会延长换挡切断时间，影响出弯衔接效率。',
+    labelZh: '시퀀셜 변속기와 도그 클러치',
+    descZh: '변속기가 손상되면 변속 차단 시간이 길어져 코너 탈출 연결 효율이 떨어집니다.',
   },
   tires: {
     costMin: 6,
-    labelZh: '竞技轮胎组磨损更换',
-    descZh: '长距离高滑移漂移会消耗胎面花纹并降低极限抓地系数。',
+    labelZh: '경기용 타이어 마모와 교체',
+    descZh: '장거리 고슬립 드리프트는 트레드를 닳게 하고 한계 그립 계수를 낮춥니다.',
   },
   lights: {
     costMin: 4,
-    labelZh: '车头四联拉力射灯组',
-    descZh: '撞击将损坏辅助LED射灯，影响黄昏与暗夜赛段远距视野。',
+    labelZh: '차량 전면 4연 랠리 라이트 포드',
+    descZh: '충돌하면 보조 LED 라이트가 손상되어 황혼과 야간 스테이지의 원거리 시야에 영향을 줍니다.',
   },
 };
 
 export const DEFAULT_TUNING: TuningSetup = {
-  name: 'WRC 砂石全地形基准设定 (Gravel Spec)',
+  name: 'WRC 자갈 전지형 기본 세팅 (Gravel Spec)',
   drivetrain: 'AWD',
   finalDriveRatio: 1.0,
   frontSpringRate: 46,
@@ -695,7 +695,7 @@ export function stepCarPhysics(
           distanceM: Math.round(state.distanceAlongStageM),
           sector: state.distanceAlongStageM < stage.sectorSplitsM[0] ? 1 : state.distanceAlongStageM < stage.sectorSplitsM[1] ? 2 : 3,
           type: 'hard_landing',
-          label: '飞跳重着陆冲击悬挂',
+          label: '점프 후 강한 착지 충격을 받는 서스펜션',
           timeLossEstSec: 0.6,
         });
       }

@@ -71,7 +71,7 @@ function ToolButton({
 }
 function Stars({ count }: { count: number }) {
   return (
-    <span className="ml-stars" aria-label={`${count} 枚星`}>
+    <span className="ml-stars" aria-label={`${count} 개 별`}>
       {[1, 2, 3].map((i) => (
         <Star
           key={i}
@@ -127,7 +127,7 @@ function Modal({
     >
       <div className="ml-modal-heading">
         <h2>{title}</h2>
-        <ToolButton label="关闭" onClick={onClose}>
+        <ToolButton label="닫기" onClick={onClose}>
           <X size={20} />
         </ToolButton>
       </div>
@@ -143,9 +143,9 @@ function TutorialModal({
   onReplay: () => void;
 }) {
   return (
-    <Modal title="领航手册" onClose={onClose}>
+    <Modal title="코드라이버 설명서" onClose={onClose}>
       <p className="ml-muted">
-        让对应颜色的光抵达每座灯塔，再发出通航信号。没有倒计时，随时可以撤回。
+        해당 색의 빛이 모든 등대에 닿게 한 뒤 통항 신호를 보내세요. 카운트다운은 없고 언제든 되돌릴 수 있습니다.
       </p>
       <div className="ml-guide-grid">
         <article>
@@ -159,9 +159,9 @@ function TutorialModal({
             <path d="m79 72 31-31" stroke="#c2d7c7" strokeWidth="7" />
             <circle cx="95" cy="9" r="5" fill="#f3c779" />
           </svg>
-          <h3>镜塔 · 改变方向</h3>
+          <h3>거울탑 · 방향 바꾸기</h3>
           <p>
-            每转一次，镜面切换一个朝向。鼠标悬停看预演，点击旋转；触屏先点选，再点同一塔确认。
+            한 번 돌릴 때마다 거울이 다른 방향을 봅니다. 마우스를 올리면 미리보기, 클릭하면 회전하며, 터치는 먼저 선택하고 같은 탑을 다시 눌러 확정합니다.
           </p>
         </article>
         <article>
@@ -175,9 +175,9 @@ function TutorialModal({
             <path d="m79 72 31-31" stroke="#7cddd2" strokeWidth="5" />
             <path d="m86 72 31-31" stroke="#c2d7c7" strokeWidth="2" />
           </svg>
-          <h3>分光塔 · 同时照亮</h3>
+          <h3>분광탑 · 동시에 밝히기</h3>
           <p>
-            双层镜面将光分成直行与反射两束。所有灯塔必须同时接通，先亮后灭不算完成。
+            이중 거울이 빛을 직진과 반사 두 줄기로 나눕니다. 등대를 모두 동시에 연결해야 하며, 켰다 끄는 것은 완료로 치지 않습니다.
           </p>
         </article>
         <article>
@@ -198,9 +198,9 @@ function TutorialModal({
               fill="none"
             />
           </svg>
-          <h3>潮汐 · 牵动全局</h3>
+          <h3>조수 · 전체에 영향</h3>
           <p>
-            涨潮时潮礁沉入水下，光可穿过；带虚线圆环的潮镜随潮翻转，不能单独旋转。
+            밀물이 되면 조수 암초가 물에 잠겨 빛이 통과하고, 점선 원이 있는 조수 거울은 조수에 따라 뒤집히며 따로 돌릴 수 없습니다.
           </p>
         </article>
         <article>
@@ -210,19 +210,19 @@ function TutorialModal({
             <circle cx="90" cy="30" r="12" fill="#f3c779" />
             <path d="M90 18a12 12 0 0 1 0 24Z" fill="#7cddd2" />
           </svg>
-          <h3>双辉 · 两色相遇</h3>
+          <h3>쌍휘 · 두 색의 만남</h3>
           <p>
-            金色灯塔接金光，青色灯塔接青光。双色灯塔需要两色同时抵达；交叉的光互不干扰。
+            금색 등대는 금빛에, 청색 등대는 청빛에 연결하세요. 쌍색 등대는 두 색이 동시에 닿아야 하며, 교차하는 빛은 서로 방해하지 않습니다.
           </p>
         </article>
       </div>
       <p className="ml-muted ml-key-help">
-        键盘：Tab 选塔，回车旋转；Z 撤回，T 预演潮汐，Esc
-        取消预演。使用提示后，本关最高两枚星。
+        키보드: Tab으로 탑 선택, 엔터로 회전; Z 되돌리기, T 조수 미리보기, Esc로
+        미리보기 취소. 힌트를 쓰면 이 스테이지는 별이 최대 두 개입니다.
       </p>
       <button type="button" className="ml-primary" onClick={onReplay}>
         <Play size={17} />
-        重温三步实战
+        3단계 실전 다시 보기
       </button>
     </Modal>
   );
@@ -364,7 +364,7 @@ export default function MistlightVoyageApp() {
     const next = signal(level, run);
     if (!next.won) {
       setMessage(
-        `还有 ${level.beacons.length - trace.lit.length} 座灯塔未接通，继续调整镜塔。`,
+        `아직 ${level.beacons.length - trace.lit.length} 개 등대가 연결되지 않았습니다. 계속 거울탑을 조정하세요.`,
       );
       return;
     }
@@ -395,7 +395,7 @@ export default function MistlightVoyageApp() {
     if (run.hints >= difficultyDef.hints || run.won) return;
     const solution = solve(level, run);
     if (!solution?.actions.length) {
-      setMessage('所有灯塔已接通，现在可以发出通航信号。');
+      setMessage('모든 등대가 연결되었습니다. 이제 통항 신호를 보낼 수 있습니다.');
       return;
     }
     const action = solution.actions[0];
@@ -404,8 +404,8 @@ export default function MistlightVoyageApp() {
     setRun({ ...run, hints: run.hints + 1 });
     setMessage(
       action.type === 'tide'
-        ? '建议切换潮汐。虚线显示改变后的整条光路。'
-        : `建议旋转 ${coordinate(level.tiles.find((tile) => tile.id === action.id)!)} 镜塔。虚线是执行后的光路。`,
+        ? '조수를 전환해 보세요. 점선이 바뀐 뒤의 전체 빛길을 보여줍니다.'
+        : `회전을 추천합니다: ${coordinate(level.tiles.find((tile) => tile.id === action.id)!)} 거울탑. 점선이 실행 후의 빛길입니다.`,
     );
   };
   const demo = () => {
@@ -454,10 +454,10 @@ export default function MistlightVoyageApp() {
   const actionLabel =
     previewAction?.type === 'tide'
       ? run.tide
-        ? '退潮'
-        : '涨潮'
+        ? '썰물'
+        : '밀물'
       : previewAction?.type === 'rotate'
-        ? `旋转 ${coordinate(level.tiles.find((tile) => tile.id === previewAction.id)!)}`
+        ? `회전 ${coordinate(level.tiles.find((tile) => tile.id === previewAction.id)!)}`
         : '';
   const shownTrace = preview ?? trace;
   return (
@@ -471,10 +471,10 @@ export default function MistlightVoyageApp() {
               setScreen('title');
               clearPreview();
             }}
-            aria-label="返回雾海折光标题页"
+            aria-label="안개바다 굴절 타이틀 화면으로 돌아가기"
           >
             <Compass size={24} />
-            <span>雾海折光</span>
+            <span>안개바다 굴절</span>
           </button>
           <div className="ml-header-tools">
             {screen === 'game' && (
@@ -484,14 +484,14 @@ export default function MistlightVoyageApp() {
                 onClick={() => setModal('map')}
               >
                 <Map size={17} />
-                航路图
+                항로도
               </button>
             )}
-            <ToolButton label="领航手册" onClick={() => setModal('guide')}>
+            <ToolButton label="코드라이버 설명서" onClick={() => setModal('guide')}>
               <BookOpen size={19} />
             </ToolButton>
             <ToolButton
-              label={progress.muted ? '开启声音' : '关闭声音'}
+              label={progress.muted ? '소리 켜기' : '소리 끄기'}
               onClick={() => {
                 setProgress((old) => ({ ...old, muted: !old.muted }));
                 if (progress.muted) sound.current?.play('turn', false);
@@ -506,21 +506,21 @@ export default function MistlightVoyageApp() {
         {screen === 'title' ? (
           <section className="ml-title-layout">
             <div className="ml-title-copy">
-              <div className="ml-title-chapter">十二道谜题 · 一程归航</div>
+              <div className="ml-title-chapter">열두 퍼즐 · 한 번의 귀항</div>
               <h1>
-                雾海
+                안개바다
                 <br />
-                <span>折光</span>
+                <span>굴절</span>
                 <span className="ml-title-seal" aria-hidden="true">
                   <Compass size={28} />
                 </span>
               </h1>
               <p className="ml-intro">
-                转动镜塔，把光送往海的另一端。
+                거울탑을 돌려 빛을 바다 저편으로 보내세요.
                 <br />
-                在潮汐与群岛之间，找回回家的航路。
+                조수와 군도 사이에서 집으로 가는 항로를 찾으세요.
               </p>
-              <div className="ml-difficulty" role="group" aria-label="航行难度">
+              <div className="ml-difficulty" role="group" aria-label="항해 난이도">
                 {(Object.keys(DIFFICULTY_DEFS) as Difficulty[]).map((key) => (
                   <button
                     key={key}
@@ -544,7 +544,7 @@ export default function MistlightVoyageApp() {
                 onClick={start}
               >
                 <Play size={18} fill="currentColor" />
-                {completed || run.moves ? '继续航程' : '启程'}
+                {completed || run.moves ? '항해 이어가기' : '출항'}
                 <ArrowRight size={19} />
               </button>
               <div className="ml-title-secondary">
@@ -554,7 +554,7 @@ export default function MistlightVoyageApp() {
                   onClick={() => setModal('map')}
                 >
                   <Map size={16} />
-                  航路图
+                  항로도
                 </button>
                 <button
                   type="button"
@@ -562,13 +562,13 @@ export default function MistlightVoyageApp() {
                   onClick={replay}
                 >
                   <RotateCw size={16} />
-                  实战领航
+                  실전 코드라이버
                 </button>
               </div>
               {completed > 0 && (
                 <p className="ml-saved-progress">
-                  已通航 {completed} / {LEVELS.length} 海域 · 收集 {totalStars}{' '}
-                  枚星
+                  통항한 {completed} / {LEVELS.length} 해역 · 수집 {totalStars}{' '}
+                  개 별
                 </p>
               )}
             </div>
@@ -580,8 +580,8 @@ export default function MistlightVoyageApp() {
                 cinematic
               />
               <div className="ml-art-caption">
-                <span>镜塔将光折向远方</span>
-                <span>灯塔等你点亮</span>
+                <span>거울탑이 빛을 먼 곳으로 꺾습니다</span>
+                <span>등대가 불을 밝혀 주기를 기다립니다</span>
               </div>
             </div>
           </section>
@@ -590,7 +590,7 @@ export default function MistlightVoyageApp() {
             <div className="ml-game-heading">
               <div>
                 <p className="ml-section-label">
-                  {level.chapter} · 海域{' '}
+                  {level.chapter} · 해역{' '}
                   {String(levelIndex + 1).padStart(2, '0')} / {LEVELS.length}
                 </p>
                 <h1>{level.name}</h1>
@@ -598,13 +598,13 @@ export default function MistlightVoyageApp() {
               <span className="ml-difficulty-label">{difficultyDef.name}</span>
             </div>
             {tutorial !== null && (
-              <aside className="ml-onboarding" aria-label="实战领航">
+              <aside className="ml-onboarding" aria-label="실전 코드라이버">
                 <div>
                   <span className="ml-step">{tutorial + 1} / 3</span>
                   <div>
                     <strong>
                       {
-                        ['选一座镜塔', '看清光路，再转镜', '为归人发出信号'][
+                        ['거울탑 하나를 선택하세요', '빛길을 확인하고 거울을 돌리세요', '돌아오는 이를 위해 신호를 보내세요'][
                           tutorial
                         ]
                       }
@@ -612,9 +612,9 @@ export default function MistlightVoyageApp() {
                     <p>
                       {
                         [
-                          '点选海图中央 D5 的镜塔。光路虚线会显示旋转后的去向。',
-                          '再次点镜塔，或按「确认执行」。让金光抵达上方的 D2 灯塔。',
-                          '灯塔已接通。按「发出通航信号」，完成第一段航程。',
+                          '해도 한가운데 D5의 거울탑을 선택하세요. 빛길 점선이 회전 후의 방향을 보여줍니다.',
+                          '거울탑을 다시 누르거나 「확정 실행」을 누르세요. 금빛이 위쪽 D2 등대에 닿게 하세요.',
+                          '등대가 연결되었습니다. 「통항 신호 보내기」를 눌러 첫 항해를 마치세요.',
                         ][tutorial]
                       }
                     </p>
@@ -622,9 +622,9 @@ export default function MistlightVoyageApp() {
                 </div>
                 <div className="ml-onboard-tools">
                   <button type="button" onClick={demo}>
-                    示范这一步
+                    이 단계 시범 보기
                   </button>
-                  <ToolButton label="跳过引导" onClick={finishTutorial}>
+                  <ToolButton label="안내 건너뛰기" onClick={finishTutorial}>
                     <SkipForward size={17} />
                   </ToolButton>
                 </div>
@@ -633,7 +633,7 @@ export default function MistlightVoyageApp() {
             <div className="ml-play-layout">
               <section
                 className="ml-sea-region"
-                aria-label={`${level.name}海图`}
+                aria-label={`${level.name}해도`}
               >
                 <SeaBoard
                   level={level}
@@ -651,14 +651,14 @@ export default function MistlightVoyageApp() {
                 <div className="ml-board-caption">
                   <span>
                     <i className="ml-beam-key" />
-                    光路{preview ? ' · 虚线为预演' : ''}
+                    빛길{preview ? ' · 점선은 미리보기' : ''}
                   </span>
                   <span>
                     {hasTide(level)
                       ? run.tide
-                        ? '涨潮 · 潮礁已沉没'
-                        : '退潮 · 潮礁露出'
-                      : '点选镜塔，改变光的方向'}
+                        ? '밀물 · 조수 암초 잠김'
+                        : '썰물 · 조수 암초 노출'
+                      : '거울탑을 선택해 빛의 방향을 바꾸세요'}
                   </span>
                 </div>
               </section>
@@ -670,20 +670,20 @@ export default function MistlightVoyageApp() {
                     </div>
                     <p className="ml-section-label">
                       {completed === LEVELS.length
-                        ? '群岛的灯，全部亮了'
-                        : '这片海域已通航'}
+                        ? '군도의 등불이 모두 켜졌습니다'
+                        : '이 해역은 통항이 열렸습니다'}
                     </p>
                     <h2>
                       {completed === LEVELS.length
-                        ? '欢迎归航'
-                        : '远方，有了回应'}
+                        ? '귀항을 환영합니다'
+                        : '먼 곳에서 응답이 왔습니다'}
                     </h2>
                     <Stars count={starRating(level, run, difficulty)} />
                     <p>
-                      用 {run.moves} 步接通 {level.beacons.length} 座灯塔。
+                       {run.moves} 단계로 연결한 {level.beacons.length} 개 등대.
                       {run.hints
-                        ? `使用了 ${run.hints} 次提示。`
-                        : '没有借助提示。'}
+                        ? `사용한 힌트 ${run.hints} 회.`
+                        : '힌트 없이 풀었습니다.'}
                     </p>
                     <button
                       ref={nextRef}
@@ -696,8 +696,8 @@ export default function MistlightVoyageApp() {
                       }}
                     >
                       {levelIndex + 1 < LEVELS.length
-                        ? '驶向下一海域'
-                        : '回看完整航路'}
+                        ? '다음 해역으로 항해'
+                        : '전체 항로 돌아보기'}
                       <ArrowRight size={18} />
                     </button>
                     <button
@@ -706,17 +706,17 @@ export default function MistlightVoyageApp() {
                       onClick={() => goToLevel(levelIndex)}
                     >
                       <RotateCcw size={16} />
-                      再走一条更短的路
+                      더 짧은 길로 다시 가기
                     </button>
                   </section>
                 ) : (
                   <>
                     <div className="ml-objective">
-                      <span className="ml-section-label">本次航路</span>
+                      <span className="ml-section-label">이번 항로</span>
                       <p>{level.description}</p>
                     </div>
                     <div className="ml-status">
-                      <span>{preview ? '预演接通' : '接通灯塔'}</span>
+                      <span>{preview ? '미리보기 연결' : '연결된 등대'}</span>
                       <strong>
                         {shownTrace.lit.length}
                         <small> / {level.beacons.length}</small>
@@ -743,9 +743,9 @@ export default function MistlightVoyageApp() {
                               {beacon.color === 3 &&
                               shownTrace.received[beacon.id]
                                 ? shownTrace.received[beacon.id] === 1
-                                  ? '缺青光'
-                                  : '缺金光'
-                                : '待接通'}
+                                  ? '청빛 부족'
+                                  : '금빛 부족'
+                                : '연결 대기'}
                             </span>
                           )}
                         </div>
@@ -753,10 +753,10 @@ export default function MistlightVoyageApp() {
                     </div>
                     <div className="ml-move-count">
                       <span>
-                        转镜 / 转潮 <b>{run.moves}</b>
+                        거울 회전 / 조수 전환 <b>{run.moves}</b>
                       </span>
                       <span>
-                        三枚星 ≤ {optimum + difficultyDef.allowance} 步
+                        별 세 개 ≤ {optimum + difficultyDef.allowance} 단계
                       </span>
                     </div>
                     <div
@@ -765,18 +765,18 @@ export default function MistlightVoyageApp() {
                     >
                       <strong>
                         {preview
-                          ? `${actionLabel}之后`
+                          ? `${actionLabel}이후`
                           : trace.solved
-                            ? '所有灯塔已接通'
-                            : '先看光，再动手'}
+                            ? '모든 등대가 연결되었습니다'
+                            : '먼저 빛을 보고 나서 움직이세요'}
                       </strong>
                       <p>
                         {message ||
                           (preview
-                            ? `将接通 ${preview.lit.length} / ${level.beacons.length} 座灯塔。${preview.solved ? '整条航路就绪。' : '虚线显示完整变化。'}`
+                            ? `연결될 예정 ${preview.lit.length} / ${level.beacons.length} 개 등대.${preview.solved ? '전체 항로 준비 완료.' : '점선이 전체 변화를 보여줍니다.'}`
                             : trace.solved
-                              ? '发出信号，让航船穿过这片海域。'
-                              : '点选镜塔预演。触屏再点一次，或按确认执行。')}
+                              ? '신호를 보내 배가 이 해역을 지나가게 하세요.'
+                              : '거울탑을 선택해 미리 보세요. 터치는 한 번 더 누르거나 확정 실행을 누르세요.')}
                       </p>
                       {pending && (
                         <div className="ml-preview-actions">
@@ -786,9 +786,9 @@ export default function MistlightVoyageApp() {
                             onClick={() => execute(pending)}
                           >
                             <Check size={16} />
-                            确认执行
+                            확정 실행
                           </button>
-                          <ToolButton label="取消预演" onClick={clearPreview}>
+                          <ToolButton label="미리보기 취소" onClick={clearPreview}>
                             <X size={17} />
                           </ToolButton>
                         </div>
@@ -802,7 +802,7 @@ export default function MistlightVoyageApp() {
                         aria-pressed={pending?.type === 'tide'}
                       >
                         <Waves size={20} />
-                        <span>{run.tide ? '预演退潮' : '预演涨潮'}</span>
+                        <span>{run.tide ? '썰물 미리보기' : '밀물 미리보기'}</span>
                         <RotateCw size={15} />
                       </button>
                     )}
@@ -812,12 +812,12 @@ export default function MistlightVoyageApp() {
                       onClick={sendSignal}
                     >
                       <Send size={17} />
-                      发出通航信号
+                      통항 신호 보내기
                       <ArrowRight size={17} />
                     </button>
                     <div className="ml-bottom-tools">
                       <ToolButton
-                        label="撤回一步（Z）"
+                        label="한 단계 되돌리기 (Z)"
                         disabled={!run.history.length}
                         onClick={() => {
                           setRun(undo(run));
@@ -829,7 +829,7 @@ export default function MistlightVoyageApp() {
                         <Undo2 size={19} />
                       </ToolButton>
                       <ToolButton
-                        label="重新开始本关"
+                        label="이 스테이지 다시 시작"
                         disabled={!run.moves && !run.hints}
                         onClick={() => {
                           setRun(createRun(level));
@@ -849,8 +849,8 @@ export default function MistlightVoyageApp() {
                         <Lightbulb size={17} />
                         <span>
                           {difficulty === 'expert'
-                            ? '专家档不提供提示'
-                            : `提示${Number.isFinite(difficultyDef.hints) ? ` ${Math.max(0, difficultyDef.hints - run.hints)}` : ''}`}
+                            ? '전문가 난이도에서는 힌트가 없습니다'
+                            : `힌트${Number.isFinite(difficultyDef.hints) ? ` ${Math.max(0, difficultyDef.hints - run.hints)}` : ''}`}
                         </span>
                       </button>
                     </div>
@@ -863,13 +863,13 @@ export default function MistlightVoyageApp() {
         <footer className="ml-footer">
           <span>
             {screen === 'title'
-              ? '无需赶路，光会等你。'
-              : '每一次撤回，都是另一种可能。'}
+              ? '서두를 필요 없이 빛이 기다려 줍니다.'
+              : '되돌릴 때마다 또 다른 가능성이 열립니다.'}
           </span>
           <span>
             {storageFailed
-              ? '浏览器无法保存，当前航程仅在本次有效'
-              : '航程自动保存在此浏览器'}
+              ? '브라우저가 저장할 수 없어 현재 항해는 이번에만 유효합니다'
+              : '항해는 이 브라우저에 자동 저장됩니다'}
           </span>
         </footer>
       </div>
@@ -877,12 +877,12 @@ export default function MistlightVoyageApp() {
         <TutorialModal onClose={() => setModal(null)} onReplay={replay} />
       )}
       {modal === 'map' && (
-        <Modal title="群岛航路图" onClose={() => setModal(null)}>
+        <Modal title="군도 항로도" onClose={() => setModal(null)}>
           <p className="ml-muted">
-            已通航 {completed} / {LEVELS.length} 海域 · {totalStars} /{' '}
-            {LEVELS.length * 3} 枚星。完成前一片海域，即可继续向前。
+            통항한 {completed} / {LEVELS.length} 해역 · {totalStars} /{' '}
+            {LEVELS.length * 3} 개 별. 앞 해역을 완료하면 계속 나아갈 수 있습니다.
           </p>
-          {['初航', '潮间', '归航'].map((chapter) => (
+          {['첫 항해', '조수 사이', '귀항'].map((chapter) => (
             <section className="ml-map-chapter" key={chapter}>
               <h3>{chapter}</h3>
               <div className="ml-level-grid">

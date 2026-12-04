@@ -55,41 +55,41 @@ const RALLY_COACH_STEPS: Array<{
   detail: string;
 }> = [
   {
-    title: '领航带教 1/4 · 给油发车驶过 100m',
-    detail: '按住 W / ↑（手机按住右下「油门」）沿赛道加速，驶过前 100 米热身直道。',
+    title: '코드라이버 튜토리얼 1/4 · 스로틀로 출발해 100m 통과',
+    detail: 'W / ↑ 를 누르고 있으면(모바일은 오른쪽 아래 「스로틀」) 코스를 따라 가속해 처음 100m 워밍업 직선을 통과하세요.',
   },
   {
-    title: '领航带教 2/4 · 入弯前直线点刹移重',
-    detail: '观察上方领航路书牌，在直道按 S / ↓（或「刹车」）减速，把重心压向前轮再顺势打方向。',
+    title: '코드라이버 튜토리얼 2/4 · 코너 전 직선에서 브레이크로 무게 이동',
+    detail: '위쪽 페이스노트 표지를 보고, 직선에서 S / ↓ (또는 「브레이크」)로 감속해 무게를 앞바퀴에 싣고 핸들을 꺾으세요.',
   },
   {
-    title: '领航带教 3/4 · 切换四款驾驶视角 [C]',
-    detail: '按键盘 C 键或点击下方「切换视角 [C]」，在近追尾、远追尾、引擎盖与座舱视角间选择最顺手视野。',
+    title: '코드라이버 튜토리얼 3/4 · 4가지 주행 시점 전환 [C]',
+    detail: '키보드 C 키나 아래 「시점 전환 [C]」을 눌러 근접 추적, 원거리 추적, 보닛, 콕핏 시점 중 가장 편한 시야를 고르세요.',
   },
   {
-    title: '领航带教 4/4 · 听路书稳节奏冲线',
-    detail: '绿牌缓弯稳油、橙红急弯提前慢进快出；若不慎冲出路肩，随时按 R 键或右上「救援」一键复位。',
+    title: '코드라이버 튜토리얼 4/4 · 페이스노트를 듣고 리듬을 지켜 결승선으로',
+    detail: '초록 표지 완만한 코너는 스로틀 유지, 주황·빨강 급코너는 미리 천천히 들어가 빠르게 나오세요. 노견으로 나가면 언제든 R 키나 오른쪽 위 「구조」로 원터치 복귀할 수 있습니다.',
   },
 ];
 
 const WEATHER_OPTIONS: Array<{ id: WeatherType; label: string }> = [
-  { id: 'clear', label: '晴朗' },
-  { id: 'rain', label: '降雨' },
-  { id: 'fog', label: '浓雾' },
-  { id: 'snow', label: '风雪' },
+  { id: 'clear', label: '맑음' },
+  { id: 'rain', label: '비' },
+  { id: 'fog', label: '짙은 안개' },
+  { id: 'snow', label: '눈보라' },
 ];
 
 const TIME_OPTIONS: Array<{ id: TimeOfDay; label: string }> = [
-  { id: 'day', label: '正午' },
-  { id: 'dusk', label: '黄昏' },
-  { id: 'night', label: '暗夜' },
+  { id: 'day', label: '정오' },
+  { id: 'dusk', label: '황혼' },
+  { id: 'night', label: '한밤' },
 ];
 
 const CAMERA_LABELS_ZH: Record<CameraMode, string> = {
-  cockpit: '座舱',
-  hood: '引擎盖',
-  chase: '近追尾',
-  chase_far: '远追尾',
+  cockpit: '콕핏',
+  hood: '보닛',
+  chase: '근접 추적',
+  chase_far: '원거리 추적',
 };
 
 function zoneColorHex(damageFrac: number): string {
@@ -769,14 +769,14 @@ export default function ChronoStageApp() {
               </div>
 
               <p className="text-xs text-slate-300 leading-relaxed">
-                六站全球点对点硬核拉力模拟。四轮动态载荷转移、连续滑移率救车包络线、发车涡轮弹射起步、领航员自适应路书与车损继承锦标赛。
+                여섯 구간 전 세계 포인트 투 포인트 하드코어 랠리 시뮬레이션. 4륜 동적 하중 이동, 연속 슬립률 복구 한계 곡선, 터보 런치, 코드라이버 적응형 페이스노트, 차량 손상 이어받기 챔피언십.
               </p>
 
               {/* Event Mode & Transmission Preset Selectors */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
                 <div className="bg-[#0e131b] border border-slate-800 rounded p-2 space-y-1.5">
                   <div className="text-[10px] font-mono-num text-slate-400">
-                    赛事模式 (EVENT MODE)
+                    경기 모드 (EVENT MODE)
                   </div>
                   <div className="grid grid-cols-2 gap-1">
                     <button
@@ -788,7 +788,7 @@ export default function ChronoStageApp() {
                           : 'bg-[#141b25] text-slate-300 hover:text-white'
                       }`}
                     >
-                      单站计时挑战
+                      단일 구간 타임 어택
                     </button>
                     <button
                       type="button"
@@ -799,14 +799,14 @@ export default function ChronoStageApp() {
                           : 'bg-[#141b25] text-slate-300 hover:text-white'
                       }`}
                     >
-                      WRC 6站锦标赛
+                      WRC 6구간 챔피언십
                     </button>
                   </div>
                 </div>
 
                 <div className="bg-[#0e131b] border border-slate-800 rounded p-2 space-y-1.5">
                   <div className="text-[10px] font-mono-num text-slate-400">
-                    换挡模式 (TRANSMISSION · G键)
+                    변속 모드 (TRANSMISSION · G키)
                   </div>
                   <div className="grid grid-cols-2 gap-1">
                     <button
@@ -818,7 +818,7 @@ export default function ChronoStageApp() {
                           : 'bg-[#141b25] text-slate-300 hover:text-white'
                       }`}
                     >
-                      运动序列自动
+                      스포츠 시퀀셜 자동
                     </button>
                     <button
                       type="button"
@@ -829,7 +829,7 @@ export default function ChronoStageApp() {
                           : 'bg-[#141b25] text-slate-300 hover:text-white'
                       }`}
                     >
-                      硬核手排离合
+                      하드코어 수동 클러치
                     </button>
                   </div>
                 </div>
@@ -838,7 +838,7 @@ export default function ChronoStageApp() {
               {/* Three-Tier Difficulty Selector */}
               <div className="bg-[#0e131b] border border-slate-800 rounded p-2 space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono-num">
-                  <span className="text-slate-400">挑战难度 (DIFFICULTY)</span>
+                  <span className="text-slate-400">도전 난이도 (DIFFICULTY)</span>
                   <span className="text-[#fbbf24] truncate">{activeDiffDef.summaryZh}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-1">
@@ -873,8 +873,8 @@ export default function ChronoStageApp() {
                   className="px-4 py-2.5 text-sm font-bold bg-[#f59e0b] hover:bg-[#d97706] text-black rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {eventMode === 'championship'
-                    ? '开启 WRC 6站锦标赛'
-                    : '发车进入赛段 (START)'}
+                    ? 'WRC 6구간 챔피언십 시작'
+                    : '스테이지 진입 출발 (START)'}
                 </button>
                 <button
                   type="button"
@@ -884,7 +884,7 @@ export default function ChronoStageApp() {
                   }}
                   className="px-3 py-2.5 text-xs font-semibold bg-[#141a23] hover:bg-slate-800 text-slate-100 border border-slate-700 rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  底盘调校 ({tuning.drivetrain})
+                  섀시 세팅 ({tuning.drivetrain})
                 </button>
                 <button
                   type="button"
@@ -896,22 +896,22 @@ export default function ChronoStageApp() {
                   }}
                   className="px-3 py-2.5 text-xs font-semibold bg-[#141a23] hover:bg-slate-800 text-[#fbbf24] border border-[#f59e0b]/50 rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  路书与新手指引 [H]
+                  페이스노트와 초보 가이드 [H]
                 </button>
               </div>
 
               {/* Active Setup & Record Quick Summary */}
               <div className="pt-2.5 border-t border-slate-800/90 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-slate-400 font-mono-num">
-                <span>难度: {activeDiffDef.shortZh}</span>
+                <span>난이도: {activeDiffDef.shortZh}</span>
                 <span>·</span>
-                <span>驱动: {tuning.drivetrain}</span>
+                <span>구동: {tuning.drivetrain}</span>
                 <span>·</span>
-                <span>轮胎: {tuning.tireCompound.toUpperCase()}</span>
+                <span>타이어: {tuning.tireCompound.toUpperCase()}</span>
                 <span>·</span>
                 <span className="text-[#f59e0b]">
                   {activeStageBest
                     ? `PB ${formatRallyTime(activeStageBest.bestTimeSec)}`
-                    : `标杆 ${formatRallyTime(activeStage.targetParTimeSec)}`}
+                    : `기준 ${formatRallyTime(activeStage.targetParTimeSec)}`}
                 </span>
               </div>
             </div>
@@ -920,16 +920,16 @@ export default function ChronoStageApp() {
             <div className="w-full lg:w-[450px] bg-[#090b0e]/84 border border-slate-800/90 p-4 sm:p-5 rounded-lg pointer-events-auto shadow-2xl space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-display text-lg font-bold tracking-wide text-slate-100">
-                  全球 6 大特殊赛段 (SPECIAL STAGES)
+                  전 세계 6대 스페셜 스테이지 (SPECIAL STAGES)
                 </h2>
                 <span className="font-mono-num text-xs text-[#f59e0b]">
-                  {(activeStage.lengthM / 1000).toFixed(2)} KM · 落差 {activeStage.elevationGainM}m
+                  {(activeStage.lengthM / 1000).toFixed(2)} KM · 고저차 {activeStage.elevationGainM}m
                 </span>
               </div>
 
               {eventMode === 'championship' && (
                 <div className="px-3 py-1.5 rounded bg-[#f59e0b]/12 border border-[#f59e0b]/40 text-[11px] text-[#fbbf24]">
-                  锦标赛规则：依次征战 SS01–SS06 共 6 站，与 7 支厂队 AI 车组争夺总成绩榜首；车损跨站继承，每 2 站开放 45 分钟中心维修区。
+                  챔피언십 규칙: SS01~SS06 총 6구간을 차례로 달리며 7개 워크스 팀 AI 크루와 종합 1위를 다툽니다. 차량 손상은 구간을 넘어 이어지고 2구간마다 45분짜리 중앙 정비 구역이 열립니다.
                 </div>
               )}
 
@@ -984,7 +984,7 @@ export default function ChronoStageApp() {
               <div className="grid grid-cols-2 gap-3 pt-0.5">
                 <div>
                   <label className="block text-[11px] text-slate-400 mb-1">
-                    气象条件 (抓地与能见度)
+                    기상 조건 (그립과 가시성)
                   </label>
                   <div className="grid grid-cols-4 gap-1">
                     {WEATHER_OPTIONS.map((w) => (
@@ -1006,7 +1006,7 @@ export default function ChronoStageApp() {
 
                 <div>
                   <label className="block text-[11px] text-slate-400 mb-1">
-                    发车时段 (天空光影与射灯)
+                    출발 시간대 (하늘빛과 라이트)
                   </label>
                   <div className="grid grid-cols-3 gap-1">
                     {TIME_OPTIONS.map((t) => (
@@ -1031,7 +1031,7 @@ export default function ChronoStageApp() {
 
           {/* Flat Borderless Control Hint Line at Bottom Safe Margin */}
           <div className="w-full text-center text-xs text-slate-300 font-mono-num tracking-wide py-1.5 bg-[#090b0e]/80 rounded">
-            W/S 或 ↑/↓ 油门与刹车倒车 · A/D 或 ←/→ 精准转向 · Space 手刹甩尾 · R 一键回正脱困 · G 自动/手排 · C 切换四视角 · P 暂停抢修
+            W/S 또는 ↑/↓ 스로틀과 브레이크·후진 · A/D 또는 ←/→ 정밀 조향 · Space 핸드브레이크 드리프트 · R 원터치 정렬 탈출 · G 자동/수동 · C 4시점 전환 · P 일시정지 긴급 수리
           </div>
         </div>
       )}
@@ -1076,7 +1076,7 @@ export default function ChronoStageApp() {
                     </span>
                   )}
                   {activePacenote.distanceLinkM && (
-                    <span>接 {activePacenote.distanceLinkM}m</span>
+                    <span>다음 {activePacenote.distanceLinkM}m</span>
                   )}
                 </div>
               </div>
@@ -1085,7 +1085,7 @@ export default function ChronoStageApp() {
                 <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-slate-800 opacity-85">
                   <PacenoteSignSvg note={nextPacenote} size={34} />
                   <div className="text-[11px] text-slate-400 max-w-[100px] truncate">
-                    下一弯: {nextPacenote.calloutTextZh}
+                    다음 코너: {nextPacenote.calloutTextZh}
                   </div>
                 </div>
               )}
@@ -1110,7 +1110,7 @@ export default function ChronoStageApp() {
                       onClick={handleToggleCamera}
                       className="px-2 py-0.5 rounded bg-[#f59e0b] text-black text-[11px] font-bold cursor-pointer"
                     >
-                      切换视角 [C]
+                      시점 전환 [C]
                     </button>
                   )}
                   <button
@@ -1119,7 +1119,7 @@ export default function ChronoStageApp() {
                     onClick={handleOpenTutorialFromHud}
                     className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] border border-slate-700 cursor-pointer"
                   >
-                    图解
+                    도해
                   </button>
                   <button
                     type="button"
@@ -1127,7 +1127,7 @@ export default function ChronoStageApp() {
                     onClick={handleDismissOnboarding}
                     className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] border border-slate-700 cursor-pointer"
                   >
-                    {onboardingStep === 3 ? '完成带教' : '跳过'}
+                    {onboardingStep === 3 ? '튜토리얼 완료' : '건너뛰기'}
                   </button>
                 </div>
               </div>
@@ -1189,8 +1189,8 @@ export default function ChronoStageApp() {
                   }`}
                 >
                   {launchState.boostReady
-                    ? 'ANTI-LAG READY · 涡轮正压就绪！保持油门准备弹射'
-                    : '按住油门 (W / ↑) 憋出偏时点火涡轮正压触发完美弹射'}
+                    ? 'ANTI-LAG READY · 터보 정압 준비 완료! 스로틀을 유지하며 런치를 준비하세요'
+                    : '스로틀 (W / ↑)을 눌러 편시 점화 터보 정압을 쌓아 완벽한 런치를 발동하세요'}
                 </div>
               </div>
             ) : (
@@ -1217,7 +1217,7 @@ export default function ChronoStageApp() {
               {eventMode === 'championship' && champStanding ? ` · P${champStanding.rank}` : ''}
             </span>
             <span ref={surfaceBadgeElRef} className="text-[#f59e0b] font-semibold truncate">
-              砂石 (Gravel)
+              자갈 (Gravel)
             </span>
           </div>
 
@@ -1262,14 +1262,14 @@ export default function ChronoStageApp() {
             style={{ display: 'none' }}
             className="text-[11px] font-semibold text-amber-400 bg-amber-950/60 border border-amber-700/60 px-2 py-1 rounded"
           >
-            轮胎附着砂石脏污 · 柏油抓地下降
+            타이어에 자갈 흙이 묻음 · 아스팔트 그립 감소
           </div>
           <div
             ref={stallWarnElRef}
             style={{ display: 'none' }}
             className="text-[11px] font-bold text-rose-400 bg-rose-950/80 border border-rose-700 px-2 py-1 rounded"
           >
-            引擎熄火！踩离合(Shift)+油门(W)或按 I 点火
+            엔진이 꺼졌습니다! 클러치(Shift)+스로틀(W)을 밟거나 I로 시동을 거세요
           </div>
         </div>
 
@@ -1280,18 +1280,18 @@ export default function ChronoStageApp() {
               type="button"
               tabIndex={-1}
               data-testid="open-rally-tutorial-hud"
-              aria-label="路书与驾驶指引 (快捷键 H)"
+              aria-label="페이스노트와 주행 가이드 (단축키 H)"
               onClick={handleOpenTutorialFromHud}
               className="px-2 sm:px-2.5 h-8 sm:h-9 bg-[#090b0e]/90 hover:bg-slate-800 border border-[#f59e0b]/60 rounded text-[11px] sm:text-xs font-semibold text-[#fbbf24] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>指引</span>
+              <span>가이드</span>
               <span className="hidden sm:inline text-[10px] font-mono-num text-amber-300/80">[H]</span>
             </button>
 
             <button
               type="button"
               tabIndex={-1}
-              aria-label="切换自动或手动换挡 (Gearbox G)"
+              aria-label="자동/수동 변속 전환 (Gearbox G)"
               onClick={handleToggleTransmissionHud}
               className="hidden sm:flex px-2.5 h-9 bg-[#090b0e]/90 hover:bg-slate-800 border border-slate-700 rounded text-xs font-mono-num text-slate-200 items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
             >
@@ -1304,7 +1304,7 @@ export default function ChronoStageApp() {
             <button
               type="button"
               tabIndex={-1}
-              aria-label="切换视角 (Camera C)"
+              aria-label="시점 전환 (Camera C)"
               onClick={handleToggleCamera}
               className="px-2 sm:px-2.5 h-8 sm:h-9 bg-[#090b0e]/90 hover:bg-slate-800 border border-slate-700 rounded text-[11px] sm:text-xs font-mono-num text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
             >
@@ -1315,21 +1315,21 @@ export default function ChronoStageApp() {
             <button
               type="button"
               tabIndex={-1}
-              aria-label={`赛段救援复位 (快捷键 R, +${activeDiffDef.recoveryPenaltySec}秒罚时)`}
+              aria-label={`스테이지 구조 복귀 (단축키 R, +${activeDiffDef.recoveryPenaltySec}초 페널티)`}
               onClick={(e) => {
                 e.currentTarget.blur();
                 engineRef.current?.recoverCarToRoadWithPenalty();
               }}
               className="px-2 sm:px-2.5 h-8 sm:h-9 bg-[#090b0e]/90 hover:bg-slate-800 border border-slate-700 rounded text-[11px] sm:text-xs font-mono-num text-amber-400 flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>救援</span>
+              <span>구조</span>
               <span className="text-[10px]">+{activeDiffDef.recoveryPenaltySec}s</span>
             </button>
 
             <button
               type="button"
               tabIndex={-1}
-              aria-label={isMuted ? '取消静音 (Unmute M)' : '静音 (Mute M)'}
+              aria-label={isMuted ? '음소거 해제 (Unmute M)' : '음소거 (Mute M)'}
               onClick={handleToggleMute}
               className="w-8 h-8 sm:w-9 sm:h-9 bg-[#090b0e]/90 hover:bg-slate-800 border border-slate-700 rounded flex items-center justify-center text-slate-200 cursor-pointer shrink-0"
             >
@@ -1346,7 +1346,7 @@ export default function ChronoStageApp() {
             <button
               type="button"
               tabIndex={-1}
-              aria-label="暂停与维修设定 (Pause P)"
+              aria-label="일시정지와 정비 설정 (Pause P)"
               onClick={handleTogglePauseButton}
               className="w-8 h-8 sm:w-9 sm:h-9 bg-[#090b0e]/90 hover:bg-slate-800 border border-slate-700 rounded flex items-center justify-center text-slate-200 cursor-pointer shrink-0"
             >
@@ -1365,7 +1365,7 @@ export default function ChronoStageApp() {
               height="92"
               viewBox="0 0 64 114"
               className="shrink-0"
-              aria-label="赛车六分区机械损伤示意图"
+              aria-label="차량 6개 구역 기계 손상 도식"
             >
               {/* Chassis outline */}
               <rect
@@ -1448,12 +1448,12 @@ export default function ChronoStageApp() {
               <div className="grid grid-cols-2 gap-1 text-[11px] font-mono-num">
                 {(
                   [
-                    { k: 'steering', label: '转向' },
-                    { k: 'suspension', label: '悬挂' },
-                    { k: 'engine', label: '引擎' },
-                    { k: 'gearbox', label: '变速' },
-                    { k: 'tires', label: '轮胎' },
-                    { k: 'lights', label: '车灯' },
+                    { k: 'steering', label: '조향' },
+                    { k: 'suspension', label: '서스펜션' },
+                    { k: 'engine', label: '엔진' },
+                    { k: 'gearbox', label: '변속' },
+                    { k: 'tires', label: '타이어' },
+                    { k: 'lights', label: '라이트' },
                   ] as const
                 ).map((z) => {
                   const dmg = damage[z.k];
@@ -1600,21 +1600,21 @@ export default function ChronoStageApp() {
                   onClick={() => engineRef.current?.input.triggerTouchAction('shiftDown')}
                   className="py-1.5 px-2.5 bg-[#0f141d]/92 border border-slate-700 active:bg-[#f59e0b] active:text-black text-[11px] font-bold rounded text-slate-200 touch-none"
                 >
-                  降挡 [Q]
+                  시프트 다운 [Q]
                 </button>
                 <button
                   type="button"
                   onClick={() => engineRef.current?.input.triggerTouchAction('shiftUp')}
                   className="py-1.5 px-2.5 bg-[#0f141d]/92 border border-slate-700 active:bg-[#f59e0b] active:text-black text-[11px] font-bold rounded text-slate-200 touch-none"
                 >
-                  升挡 [E]
+                  시프트 업 [E]
                 </button>
               </div>
             )}
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label="向左转向"
+                aria-label="왼쪽 조향"
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture?.(e.pointerId);
                   if (engineRef.current) engineRef.current.input.touchSteer = -0.88;
@@ -1628,11 +1628,11 @@ export default function ChronoStageApp() {
                 className="w-16 h-16 sm:w-20 sm:h-18 bg-[#0f141d]/92 active:bg-[#f59e0b] active:text-black border border-slate-700 rounded-lg text-xs font-bold text-slate-100 flex flex-col items-center justify-center gap-0.5 touch-none select-none shadow-lg"
               >
                 <span className="text-base leading-none">◀</span>
-                <span>左转</span>
+                <span>좌회전</span>
               </button>
               <button
                 type="button"
-                aria-label="向右转向"
+                aria-label="오른쪽 조향"
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture?.(e.pointerId);
                   if (engineRef.current) engineRef.current.input.touchSteer = 0.88;
@@ -1646,7 +1646,7 @@ export default function ChronoStageApp() {
                 className="w-16 h-16 sm:w-20 sm:h-18 bg-[#0f141d]/92 active:bg-[#f59e0b] active:text-black border border-slate-700 rounded-lg text-xs font-bold text-slate-100 flex flex-col items-center justify-center gap-0.5 touch-none select-none shadow-lg"
               >
                 <span className="text-base leading-none">▶</span>
-                <span>右转</span>
+                <span>우회전</span>
               </button>
             </div>
           </div>
@@ -1655,7 +1655,7 @@ export default function ChronoStageApp() {
           <div className="flex items-end gap-1.5 sm:gap-2 pointer-events-auto">
             <button
               type="button"
-              aria-label="手刹甩尾"
+              aria-label="핸드브레이크 드리프트"
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture?.(e.pointerId);
                 if (engineRef.current) engineRef.current.input.touchHandbrake = 1;
@@ -1668,11 +1668,11 @@ export default function ChronoStageApp() {
               }}
               className="w-12 h-15 sm:w-14 sm:h-16 bg-amber-950/92 active:bg-amber-500 active:text-black border border-amber-600 rounded-lg text-xs font-bold text-amber-200 touch-none select-none shadow-lg"
             >
-              手刹
+              핸드브레이크
             </button>
             <button
               type="button"
-              aria-label="刹车与倒车"
+              aria-label="브레이크와 후진"
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture?.(e.pointerId);
                 if (engineRef.current) engineRef.current.input.touchBrake = 1;
@@ -1685,11 +1685,11 @@ export default function ChronoStageApp() {
               }}
               className="w-14 h-18 sm:w-16 sm:h-20 bg-rose-950/92 active:bg-rose-500 active:text-white border border-rose-600 rounded-lg text-xs font-bold text-rose-200 touch-none select-none shadow-lg"
             >
-              刹车
+              브레이크
             </button>
             <button
               type="button"
-              aria-label="油门加速"
+              aria-label="스로틀 가속"
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture?.(e.pointerId);
                 if (engineRef.current) engineRef.current.input.touchThrottle = 1;
@@ -1702,7 +1702,7 @@ export default function ChronoStageApp() {
               }}
               className="w-16 h-21 sm:w-18 sm:h-24 bg-emerald-950/92 active:bg-emerald-500 active:text-black border border-emerald-500 rounded-lg text-xs font-bold text-emerald-200 touch-none select-none shadow-lg"
             >
-              油门
+              스로틀
             </button>
           </div>
         </div>
@@ -1713,7 +1713,7 @@ export default function ChronoStageApp() {
         <div
           className="absolute inset-0 z-30 flex items-center justify-center bg-[#090b0e]/88 p-4 pointer-events-auto"
           role="dialog"
-          aria-label="比赛已暂停"
+          aria-label="경기가 일시정지되었습니다"
         >
           <div className="w-full max-w-md bg-[#0f1319] border border-slate-800 rounded-lg p-6 shadow-2xl space-y-4">
             <div>
@@ -1721,17 +1721,17 @@ export default function ChronoStageApp() {
                 {activeStage.code} · {activeStage.nameZh} · {activeDiffDef.labelZh}
               </div>
               <h2 className="font-display text-3xl font-bold text-white tracking-wide mt-0.5">
-                赛段暂停 (STAGE PAUSED)
+                스테이지 일시정지 (STAGE PAUSED)
               </h2>
             </div>
 
             <div className="grid grid-cols-2 gap-3 bg-[#131820] border border-slate-800 rounded p-3 text-xs font-mono-num">
               <div>
-                <div className="text-slate-400">维修剩余工时</div>
+                <div className="text-slate-400">남은 정비 작업 시간</div>
                 <div className="text-base font-bold text-[#f59e0b]">{serviceMinutesLeft} MIN</div>
               </div>
               <div>
-                <div className="text-slate-400">驱动与换挡</div>
+                <div className="text-slate-400">구동과 변속</div>
                 <div className="text-base font-bold text-slate-200">
                   {tuning.drivetrain} · {drivingPreset === 'sport' ? 'AUTO' : 'MANUAL'}
                 </div>
@@ -1744,7 +1744,7 @@ export default function ChronoStageApp() {
                 onClick={handleResumeStage}
                 className="w-full py-2.5 px-4 text-xs font-bold bg-[#f59e0b] hover:bg-[#d97706] text-black rounded transition-colors cursor-pointer"
               >
-                继续驾驶赛段 (Resume · Esc)
+                스테이지 주행 계속 (Resume · Esc)
               </button>
 
               <button
@@ -1752,7 +1752,7 @@ export default function ChronoStageApp() {
                 onClick={handleStartGuidedDrive}
                 className="w-full py-2 px-4 text-xs font-semibold bg-[#161c26] hover:bg-slate-800 text-[#fbbf24] border border-[#f59e0b]/50 rounded transition-colors cursor-pointer"
               >
-                重温四步领航实战带教
+                4단계 코드라이버 튜토리얼 다시 보기
               </button>
 
               <button
@@ -1764,7 +1764,7 @@ export default function ChronoStageApp() {
                 }}
                 className="w-full py-2 px-4 text-xs font-semibold bg-[#161c26] hover:bg-slate-800 text-slate-200 border border-slate-700 rounded transition-colors cursor-pointer"
               >
-                查阅领航路书与过弯指南 [H]
+                페이스노트와 코너링 가이드 보기 [H]
               </button>
 
               <button
@@ -1775,7 +1775,7 @@ export default function ChronoStageApp() {
                 }}
                 className="w-full py-2 px-4 text-xs font-semibold bg-[#161c26] hover:bg-slate-800 text-slate-100 border border-slate-700 rounded transition-colors cursor-pointer"
               >
-                进入维修车间抢修与调校 (Service &amp; Setup)
+                정비 작업장에서 긴급 수리와 세팅 (Service &amp; Setup)
               </button>
 
               <button
@@ -1783,7 +1783,7 @@ export default function ChronoStageApp() {
                 onClick={handleRestartCurrentStage}
                 className="w-full py-2 px-4 text-xs font-semibold bg-[#161c26] hover:bg-slate-800 text-slate-200 border border-slate-800 rounded transition-colors cursor-pointer"
               >
-                从起点重新发车 (Restart Stage)
+                출발선에서 다시 출발 (Restart Stage)
               </button>
 
               <button
@@ -1794,7 +1794,7 @@ export default function ChronoStageApp() {
                 }}
                 className="w-full py-2 px-4 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 rounded transition-colors cursor-pointer"
               >
-                退回赛事主界面 (Return to Title)
+                경기 메인 화면으로 돌아가기 (Return to Title)
               </button>
             </div>
           </div>

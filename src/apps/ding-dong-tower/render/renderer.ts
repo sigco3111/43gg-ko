@@ -70,7 +70,7 @@ export class Renderer {
     this.canvas.setAttribute('aria-hidden', 'true');
     host.appendChild(this.canvas);
     const ctx = this.canvas.getContext('2d');
-    if (!ctx) throw new Error('无法创建 2D 画布');
+    if (!ctx) throw new Error('2D 캔버스를 만들 수 없습니다');
     this.ctx = ctx;
     this.resize(this.layout.floors, this.layout.cars);
   }
@@ -161,7 +161,7 @@ export class Renderer {
           const y = b ? b.y : floorMidY(L, e.floor);
           this.fx.coin(x, y + 6, e.tip / 6);
           this.fx.text(x, y - 8, `+${e.tip}`, '#b9770f', 16);
-          if (e.combo >= 3) this.fx.text(x + 4, y - 28, `连击 ×${e.combo}`, COIN, 13);
+          if (e.combo >= 3) this.fx.text(x + 4, y - 28, `콤보 ×${e.combo}`, COIN, 13);
           this.fx.ripple(x, y + (b ? b.h / 2 : 0), CALM, 24);
           break;
         }
@@ -170,7 +170,7 @@ export class Renderer {
           const y = floorMidY(L, e.floor);
           const loss = PASSENGER_DEFS[e.kind].heartLoss;
           this.fx.puff(x, y, DANGER, 9);
-          this.fx.text(x + 16, y - 16, `气走 −${loss}`, DANGER, 15);
+          this.fx.text(x + 16, y - 16, `화나서 떠남 −${loss}`, DANGER, 15);
           this.fx.shake(5 + loss * 2);
           this.fx.flash(DANGER, 0.2);
           break;
@@ -194,24 +194,24 @@ export class Renderer {
           const b = car ? carBox(L, car.id, car.y) : null;
           const x = b ? b.x + b.w / 2 : L.roomX + L.roomW * 0.5;
           const y = b ? b.y - 10 : floorMidY(L, e.floor);
-          const msg = e.reason === 'full' ? '全满' : e.reason === 'same' ? '已在此层' : '派不了';
+          const msg = e.reason === 'full' ? '만석' : e.reason === 'same' ? '이미 이 층에 있음' : '배차 불가';
           this.fx.text(x, y, msg, INK, 13);
           if (b) this.fx.shake(2.5);
           break;
         }
         case 'perfect': {
           this.fx.burst(L.w, L.h, 70);
-          this.fx.text(L.w / 2, L.h * 0.36, `完美一天 +${e.bonus}`, '#b9770f', 22);
+          this.fx.text(L.w / 2, L.h * 0.36, `완벽한 하루 +${e.bonus}`, '#b9770f', 22);
           break;
         }
         case 'heal':
-          this.fx.text(L.w / 2, L.h * 0.42, '信誉 +1', HEART, 18);
+          this.fx.text(L.w / 2, L.h * 0.42, '평판 +1', HEART, 18);
           break;
         case 'upgrade':
           this.fx.burst(L.w, L.h, 30);
           break;
         case 'comboBreak':
-          if (e.combo >= 5) this.fx.text(L.w / 2, L.top + 30, `连击 ${e.combo} 中断`, WARN, 14);
+          if (e.combo >= 5) this.fx.text(L.w / 2, L.top + 30, `콤보 ${e.combo} 끊김`, WARN, 14);
           break;
         default:
           break;

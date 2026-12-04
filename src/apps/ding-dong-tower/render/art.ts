@@ -287,7 +287,7 @@ export function paintRoof(ctx: CanvasRenderingContext2D, L: Layout, u: number, t
   ctx.textBaseline = 'middle';
   const blink = 0.75 + 0.25 * Math.sin(time * 3);
   ctx.fillStyle = night > 0.4 ? `rgba(255,236,190,${blink})` : '#fff7ea';
-  ctx.fillText('叮咚大厦', sx + sw / 2, y - 18);
+  ctx.fillText('딩동 빌딩', sx + sw / 2, y - 18);
   if (night > 0.3) glow(ctx, sx + sw / 2, y - 18, sw * 0.6, 'rgba(255,170,120,0.6)', night * 0.5);
   // 屋顶护栏与天线
   ctx.strokeStyle = mix('#8d98a8', '#2c3258', night);

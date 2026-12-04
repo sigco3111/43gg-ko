@@ -34,8 +34,8 @@ function generateSeed(): string {
 }
 
 export function defaultHumanName(humanIndex: number, totalHumans: number): string {
-  if (totalHumans <= 1) return '山人';
-  return `玩家 ${humanIndex + 1}`;
+  if (totalHumans <= 1) return '산인';
+  return `플레이어 ${humanIndex + 1}`;
 }
 
 export function summarizeSeatCounts(seats: readonly { isBot: boolean }[]): {
@@ -54,9 +54,9 @@ export function summarizeSeatCounts(seats: readonly { isBot: boolean }[]): {
 
 export function formatSeatSummary(seats: readonly { isBot: boolean }[]): string {
   const { humans, bots } = summarizeSeatCounts(seats);
-  if (humans > 0 && bots > 0) return `${humans} 真人 · ${bots} 电脑`;
-  if (humans > 0) return `${humans} 真人同屏`;
-  return `${bots} 电脑观战`;
+  if (humans > 0 && bots > 0) return `${humans} 사람 · ${bots} 컴퓨터`;
+  if (humans > 0) return `${humans} 사람 한 화면`;
+  return `${bots} 컴퓨터 관전`;
 }
 
 /** Adjusts human count by delta (+1 or -1) while keeping total seats within 2..6. */
@@ -231,7 +231,7 @@ export function resolveLocalSeats(rawSeats: readonly SeatConfig[]): LocalSeat[] 
       const customName = cfg.name?.trim();
       const displayName = customName
         ? customName.slice(0, 16)
-        : `电脑 ${num} (${BOT_LEVEL_LABELS[level]})`;
+        : `컴퓨터 ${num} (${BOT_LEVEL_LABELS[level]})`;
       return {
         seatIndex,
         id: `bot-${seatIndex}`,
@@ -324,15 +324,15 @@ export function applyHumanFcAction(
   nowIso: string = new Date().toISOString(),
 ): { ok: true; match: FcLocalMatch } | { ok: false; error: string } {
   if (match.state.finished) {
-    return { ok: false, error: '对局已经结束' };
+    return { ok: false, error: '대국이 이미 끝났습니다' };
   }
   const pending = match.state.pending;
   const pendingSeat = pending ? match.seats[pending.player] ?? null : null;
   if (!pending || !pendingSeat || pendingSeat.isBot) {
-    return { ok: false, error: '当前由电脑思考中，请稍候' };
+    return { ok: false, error: '현재 컴퓨터가 생각 중입니다. 잠시 기다려 주세요' };
   }
   if (action.player !== pending.player) {
-    return { ok: false, error: `当前轮到 ${pendingSeat.displayName} 行动` };
+    return { ok: false, error: `현재 차례: ${pendingSeat.displayName} 행동` };
   }
   try {
     const nextState = applyAction(match.state, action, cat);
@@ -348,7 +348,7 @@ export function applyHumanFcAction(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : '无法执行该操作',
+      error: err instanceof Error ? err.message : '이 조작을 실행할 수 없습니다',
     };
   }
 }

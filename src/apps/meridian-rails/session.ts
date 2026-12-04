@@ -59,70 +59,70 @@ export function createSeededRng(seedInput: string | number): Rng {
 
 export function errorMessage(code: ApiErrorCode): string {
   const messages: Partial<Record<ApiErrorCode, string>> = {
-    MALFORMED_PAYMENT: '支付的卡牌格式不正确',
-    INSUFFICIENT_TRAINS: '剩余车厢不足',
-    WRONG_CARD_COUNT: '支付卡牌数量不正确',
-    MIXED_COLORS: '同一组支付不能混用多种颜色',
-    WRONG_COLOR: '支付颜色与路线不匹配',
-    NOT_ENOUGH_LOCOMOTIVES: '渡轮需要更多万能牌',
-    CARDS_NOT_IN_HAND: '手牌中没有足够的卡牌',
-    ROUTE_ALREADY_CLAIMED: '这条路线已被占领',
-    DOUBLE_ROUTE_CLOSED: '双线中的另一条已被占领，本线关闭',
-    DOUBLE_ROUTE_SAME_PLAYER: '不能同时占领同一组双线',
-    NO_STATIONS_REMAINING: '没有剩余车站',
-    STATION_CITY_OCCUPIED: '该城市已有车站',
-    INVALID_TICKET_SELECTION: '车票选择无效',
-    NO_TICKETS_REMAINING: '目的地车票已经抽完',
-    NO_CARDS_AVAILABLE: '牌堆中没有可抽的卡牌',
-    FACE_UP_LOCOMOTIVE_NOT_ALLOWED: '第二张牌不能拿取明牌万能牌',
-    NOT_A_PARTICIPANT: '你不是这局游戏的玩家',
-    NOT_YOUR_TURN: '现在不是你的回合',
-    ILLEGAL_PHASE: '当前阶段不能执行这个操作',
-    UNKNOWN_ROUTE: '未知路线',
-    UNKNOWN_CITY: '未知城市',
-    INVALID_PAYLOAD: '请求参数无效',
+    MALFORMED_PAYMENT: '낸 카드의 형식이 올바르지 않습니다',
+    INSUFFICIENT_TRAINS: '남은 객차가 부족합니다',
+    WRONG_CARD_COUNT: '낸 카드 수가 올바르지 않습니다',
+    MIXED_COLORS: '같은 묶음의 지불에 여러 색을 섞을 수 없습니다',
+    WRONG_COLOR: '지불한 색이 노선과 맞지 않습니다',
+    NOT_ENOUGH_LOCOMOTIVES: '여객선에는 와일드 카드가 더 필요합니다',
+    CARDS_NOT_IN_HAND: '손패에 충분한 카드가 없습니다',
+    ROUTE_ALREADY_CLAIMED: '이 노선은 이미 점령되었습니다',
+    DOUBLE_ROUTE_CLOSED: '복선의 다른 하나가 이미 점령되어 이 노선은 닫혔습니다',
+    DOUBLE_ROUTE_SAME_PLAYER: '같은 복선 묶음을 동시에 점령할 수 없습니다',
+    NO_STATIONS_REMAINING: '남은 역이 없습니다',
+    STATION_CITY_OCCUPIED: '이 도시에는 이미 역이 있습니다',
+    INVALID_TICKET_SELECTION: '승차권 선택이 유효하지 않습니다',
+    NO_TICKETS_REMAINING: '목적지 승차권이 모두 소진되었습니다',
+    NO_CARDS_AVAILABLE: '더미에 뽑을 수 있는 카드가 없습니다',
+    FACE_UP_LOCOMOTIVE_NOT_ALLOWED: '두 번째 카드로는 공개된 와일드 카드를 가져갈 수 없습니다',
+    NOT_A_PARTICIPANT: '당신은 이 게임의 플레이어가 아닙니다',
+    NOT_YOUR_TURN: '지금은 당신 차례가 아닙니다',
+    ILLEGAL_PHASE: '현재 단계에서는 이 조작을 할 수 없습니다',
+    UNKNOWN_ROUTE: '알 수 없는 노선',
+    UNKNOWN_CITY: '알 수 없는 도시',
+    INVALID_PAYLOAD: '요청 매개변수가 올바르지 않습니다',
   };
   return messages[code] ?? code;
 }
 
 export function summarizeEvent(event: PublicEvent, state: AuthoritativeGameState): string {
-  const name = state.players.find((player) => player.id === event.playerId)?.displayName ?? '系统';
+  const name = state.players.find((player) => player.id === event.playerId)?.displayName ?? '시스템';
   const route = typeof event.detail.routeId === 'string' ? ROUTE_BY_ID.get(event.detail.routeId) : null;
   switch (event.actionType) {
     case 'CHOOSE_INITIAL_TICKETS':
-      return `${name} 保留了 ${event.detail.kept ?? '?'} 张初始车票`;
+      return `${name} 남겼습니다 ${event.detail.kept ?? '?'} 장의 초기 승차권`;
     case 'DRAW_TRAIN_CARD': {
       const card = event.detail.card;
       if (typeof card === 'string' && card in CARD_COLOR_NAME) {
-        return `${name} 从明牌区拿取了一张${CARD_COLOR_NAME[card as keyof typeof CARD_COLOR_NAME]}卡`;
+        return `${name} 공개 카드 구역에서 한 장 가져갔습니다${CARD_COLOR_NAME[card as keyof typeof CARD_COLOR_NAME]}카드`;
       }
-      return `${name} 从牌堆摸了一张牌`;
+      return `${name} 더미에서 카드 한 장을 뽑았습니다`;
     }
     case 'CLAIM_ROUTE': {
-      const title = route ? routeTitle(route) : '一条路线';
+      const title = route ? routeTitle(route) : '(나)';
       const surcharge = typeof event.detail.surcharge === 'number' ? event.detail.surcharge : null;
       if (surcharge !== null && surcharge > 0) {
-        return `${name} 开凿隧道 ${title}，翻出 ${surcharge} 张需加付的牌`;
+        return `${name} 터널 뚫기 ${title}, 뒤집은 ${surcharge} 장 추가로 낼 카드`;
       }
-      if (surcharge === 0) return `${name} 顺利打通隧道，占领了 ${title}`;
+      if (surcharge === 0) return `${name} 터널을 무사히 뚫고 점령했습니다 ${title}`;
       return route
-        ? `${name} 占领了 ${title}（${ROUTE_COLOR_NAME[route.color]} · ${route.length} 节）`
-        : `${name} 占领了一条路线`;
+        ? `${name} 역을 지었습니다 ${title}（${ROUTE_COLOR_NAME[route.color]} · ${route.length} 량)`
+        : `${name} 노선 하나를 점령했습니다`;
     }
     case 'CONFIRM_TUNNEL':
-      return route ? `${name} 支付隧道加付，占领了 ${routeTitle(route)}` : `${name} 打通了隧道`;
+      return route ? `${name} 터널 추가 지불로 점령했습니다 ${routeTitle(route)}` : `${name} 터널을 뚫었습니다`;
     case 'CANCEL_TUNNEL':
-      return `${name} 放弃了这条隧道，收回了手牌`;
+      return `${name} 이 터널을 포기하고 손패를 되찾았습니다`;
     case 'BUILD_STATION':
-      return `${name} 在${typeof event.detail.cityId === 'string' ? cityName(event.detail.cityId) : '城市'}建造了车站`;
+      return `${name} 에${typeof event.detail.cityId === 'string' ? cityName(event.detail.cityId) : '도시'}역을 지었습니다`;
     case 'DRAW_TICKETS':
-      return `${name} 抽取了 ${event.detail.offered ?? 3} 张目的地车票`;
+      return `${name} 뽑았습니다 ${event.detail.offered ?? 3} 장의 목적지 승차권`;
     case 'CHOOSE_TICKETS':
-      return `${name} 保留了 ${event.detail.kept ?? '?'} 张目的地车票`;
+      return `${name} 남겼습니다 ${event.detail.kept ?? '?'} 장의 목적지 승차권`;
     case 'TIMEOUT_PASS':
-      return `${name} 无可行动作，自动跳过回合`;
+      return `${name} 할 수 있는 행동이 없어 턴을 자동으로 넘깁니다`;
     default:
-      return `${name} 执行了操作`;
+      return `${name} 조작을 실행했습니다`;
   }
 }
 
@@ -166,7 +166,7 @@ export function createLocalMatch(
   }
 
   const humanPlayerId = 'human-1';
-  const humanName = config.playerName.trim() || '旅人';
+  const humanName = config.playerName.trim() || '경위철도';
   const seated: SeatedPlayer[] = [
     {
       id: humanPlayerId,
@@ -182,7 +182,7 @@ export function createLocalMatch(
       isBot: true,
       botLevel: level,
       color: PLAYER_COLORS[index + 1],
-      displayName: `电脑 ${index + 1} (${BOT_LEVEL_LABELS[level]})`,
+      displayName: `나 ${index + 1} (${BOT_LEVEL_LABELS[level]})`,
     })),
   ];
 
@@ -210,7 +210,7 @@ export function createLocalMatch(
       playerName: humanName,
       actorKind: 'SYSTEM',
       actionType: 'START_GAME',
-      summary: `单机对局开始（共 ${seated.length} 位玩家），请选择初始目的地车票`,
+      summary: `싱글 대국 시작 (총 ${seated.length} 명의 플레이어), 초기 목적지 승차권을 고르세요`,
       detail: null,
       createdAt: nowIso,
     },
@@ -282,8 +282,8 @@ export function applyHumanAction(
       { actionType: 'GAME_OVER', playerId: null, detail: null },
       'SYSTEM',
       winners.length > 1
-        ? `游戏结束，${winners.map((w) => w.displayName).join('、')} 并列获胜`
-        : `游戏结束，${winners[0]?.displayName ?? '—'} 获胜`,
+        ? `게임 종료,${winners.map((w) => w.displayName).join('、')} 승리 달성`
+        : `게임 종료,${winners[0]?.displayName ?? '—'} 획득 점수:`,
       nowIso,
     );
   }
@@ -383,8 +383,8 @@ export function stepLocalBot(
       { actionType: 'GAME_OVER', playerId: null, detail: null },
       'SYSTEM',
       winners.length > 1
-        ? `游戏结束，${winners.map((w) => w.displayName).join('、')} 并列获胜`
-        : `游戏结束，${winners[0]?.displayName ?? '—'} 获胜`,
+        ? `게임 종료,${winners.map((w) => w.displayName).join('、')} 승리 달성`
+        : `게임 종료,${winners[0]?.displayName ?? '—'} 획득 점수:`,
       nowIso,
     );
   }

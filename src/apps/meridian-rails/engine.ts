@@ -18,9 +18,9 @@ export const PLAYER_COLORS: readonly PlayerColor[] = ['RED', 'BLUE', 'GREEN', 'Y
 export type BotLevel = 'EASY' | 'MEDIUM' | 'ADVANCED';
 export const BOT_LEVEL_ORDER: readonly BotLevel[] = ['EASY', 'MEDIUM', 'ADVANCED'];
 export const BOT_LEVEL_LABELS: Readonly<Record<BotLevel, string>> = {
-  EASY: '轻松',
-  MEDIUM: '标准',
-  ADVANCED: '宗师',
+  EASY: '쉬움',
+  MEDIUM: '표준',
+  ADVANCED: '마스터',
 };
 export type RouteTrackType = 'REGULAR' | 'FERRY' | 'TUNNEL';
 export type GameStatus = 'LOBBY' | 'SETUP_TICKETS' | 'IN_PROGRESS' | 'GAME_OVER' | 'ABANDONED';
@@ -1405,7 +1405,7 @@ export interface LobbyState {
 
 export type LobbyResult = { ok: true; lobby: LobbyState } | { ok: false; error: ApiErrorCode };
 
-export const BOT_NAME_PREFIX = '电脑';
+export const BOT_NAME_PREFIX = '나';
 
 function hostOnlyInLobby(lobby: LobbyState, requesterUserId: string): ApiErrorCode | null {
   if (lobby.status !== 'LOBBY') return 'ILLEGAL_PHASE';

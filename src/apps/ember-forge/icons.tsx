@@ -60,9 +60,9 @@ export const EmberForgeTitleEmblem: React.FC<{ className?: string }> = ({
       fontSize="38"
       fontWeight="800"
       letterSpacing="8"
-      fontFamily="'Noto Sans SC', 'Plus Jakarta Sans', sans-serif"
+      fontFamily="'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Plus Jakarta Sans', sans-serif"
     >
-      炽穹弹炉
+      치궁탄로
     </text>
     <text
       x="180"
@@ -72,9 +72,9 @@ export const EmberForgeTitleEmblem: React.FC<{ className?: string }> = ({
       fontSize="11.5"
       fontWeight="600"
       letterSpacing="4"
-      fontFamily="'Noto Sans SC', system-ui, sans-serif"
+      fontFamily="'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif"
     >
-      物理弹射 · 鼓风控球 · 熔炉构筑
+      물리 튕기기 · 송풍 공 컨트롤 · 용광로 빌드
     </text>
   </svg>
 );

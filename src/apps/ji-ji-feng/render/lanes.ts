@@ -6,7 +6,7 @@ import { GOLD, GOLD_DEEP, INK, IVORY, SERIF, VERMILION, circle, glow, paint, pol
 import { laneX, type Layout } from './layout.ts';
 
 export const LANE_COLORS = ['#f2e2c0', '#e0483a', '#f0b63c', '#3fb8a8'] as const;
-const GLYPHS = ['板', '鼓', '锣', '钹'] as const;
+const GLYPHS = ['판', '북', '징', '바라'] as const;
 const KEY_HINTS = ['D', 'F', 'J', 'K'] as const;
 
 export interface LaneFx {
@@ -119,7 +119,7 @@ function token(ctx: CanvasRenderingContext2D, n: Note, x: number, y: number, r: 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = IVORY;
-    ctx.fillText('杀', x, y + r * 0.06);
+    ctx.fillText('살', x, y + r * 0.06);
     return;
   }
   circle(ctx, x, y, r);

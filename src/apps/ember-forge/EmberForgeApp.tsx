@@ -158,20 +158,20 @@ const ONBOARDING_COPY: Record<
   { title: string; detail: string }
 > = {
   1: {
-    title: '实战指引 1/4 · 瞄准并打出首枚炽铁球',
-    detail: '移动指针或拖动炉膛观察反弹虚线，点击发射（手机点底部「发射」键），或点右侧示范。',
+    title: '실전 가이드 1/4 · 조준해서 첫 달군 쇠공 쏘기',
+    detail: '포인터를 움직이거나 화덕을 끌어 반사 점선을 확인하고, 클릭해 발사하세요 (모바일은 아래 「발사」 키). 오른쪽 시범도 누를 수 있습니다.',
   },
   2: {
-    title: '实战指引 2/4 · 半空发动「鼓风磁冲」',
-    detail: '铁球弹跳下落时，按空格 / 右键或点击「鼓风磁冲」，将铁球托举回符钉阵继续攒连击！',
+    title: '실전 가이드 2/4 · 공중에서 「송풍 자기 충격」 발동',
+    detail: '쇠공이 튕겨 떨어질 때 Space / 우클릭이나 「송풍 자기 충격」을 눌러 쇠공을 못판으로 다시 띄워 콤보를 이어 쌓으세요!',
   },
   3: {
-    title: '实战指引 3/4 · 撞响金铃暴击与倍增鼓',
-    detail: '瞄准高亮的金铃（暴击×2）或火鼓（+0.5x），叠高火候后让铁球落底齐射破敌。',
+    title: '실전 가이드 3/4 · 금방울을 울려 치명타와 배율 북',
+    detail: '강조된 금방울 (치명타 ×2)이나 불북 (+0.5x)을 노려 화력을 높게 쌓은 뒤 쇠공이 바닥에 떨어지면 일제 사격으로 적을 쓰러뜨리세요.',
   },
   4: {
-    title: '实战指引 4/4 · 肃清敌军并在铁砧强化',
-    detail: '击败上方傩偶后，可在铁砧三选一锻造新弹丸或铭刻炉火圣物，祝你通关三幕！',
+    title: '실전 가이드 4/4 · 적군 소탕 후 모루에서 강화',
+    detail: '위쪽 나례 인형을 쓰러뜨리면 모루에서 셋 중 하나로 새 탄환을 단련하거나 화덕 성물을 새길 수 있습니다. 3막 클리어를 기원합니다!',
   },
 };
 
@@ -511,8 +511,8 @@ export default function EmberForgeApp() {
         }
         const mobileStr =
           run.shotTally.hits > 0
-            ? `${run.shotTally.hits}连 · ${expectedDmg}伤`
-            : '瞄准出球';
+            ? `${run.shotTally.hits}콤보 · ${expectedDmg}피해`
+            : '조준 발사';
         if (mobileDmgElRef.current && mobileDmgElRef.current.textContent !== mobileStr) {
           mobileDmgElRef.current.textContent = mobileStr;
         }
@@ -726,7 +726,7 @@ export default function EmberForgeApp() {
                 ref={mobileDmgElRef}
                 className="text-xs font-mono font-bold text-[#F59E0B] tabular-nums mr-1"
               >
-                瞄准出球
+                조준 발사
               </span>
               <button
                 type="button"
@@ -735,7 +735,7 @@ export default function EmberForgeApp() {
                   e.currentTarget.blur();
                   handleToggleMute();
                 }}
-                aria-label={meta.muted ? '开启音效' : '静音'}
+                aria-label={meta.muted ? '효과음 켜기' : '음소거'}
                 className="w-8 h-8 flex items-center justify-center rounded-md bg-[#231B18] border border-[#3E312B] text-[#E6DAD0] cursor-pointer"
               >
                 {meta.muted ? (
@@ -751,7 +751,7 @@ export default function EmberForgeApp() {
                   e.currentTarget.blur();
                   setShowHandbook(true);
                 }}
-                aria-label="打开锻造手册"
+                aria-label="단련 설명서 열기"
                 className="w-8 h-8 flex items-center justify-center rounded-md bg-[#231B18] border border-[#3E312B] text-[#E6DAD0] cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
@@ -763,7 +763,7 @@ export default function EmberForgeApp() {
                   e.currentTarget.blur();
                   setScreenMode((m) => (m === 'paused' ? 'playing' : 'paused'));
                 }}
-                aria-label="暂停游戏"
+                aria-label="게임 일시정지"
                 className="w-8 h-8 flex items-center justify-center rounded-md bg-[#231B18] border border-[#3E312B] text-[#E6DAD0] cursor-pointer"
               >
                 <Pause className="w-3.5 h-3.5" aria-hidden="true" />
@@ -780,15 +780,15 @@ export default function EmberForgeApp() {
             <div>
               <div className="text-[11px] font-medium text-[#D6B594]">
                 {hud.isEndless
-                  ? `无尽熔炉 · 第 ${hud.stageIndex + 1} 阵`
-                  : `${ACT_NAMES[stageDef.act]} · 第 ${hud.stageIndex + 1}/${CAMPAIGN_STAGE_COUNT} 阵`}
+                  ? `무한 용광로 · 제 ${hud.stageIndex + 1} 진`
+                  : `${ACT_NAMES[stageDef.act]} · 제 ${hud.stageIndex + 1}/${CAMPAIGN_STAGE_COUNT} 진`}
               </div>
               <h1 className="mt-0.5 text-lg font-bold text-[#FAF5EE] tracking-tight">
                 {stageDef.name}
               </h1>
               <div className="mt-1 flex items-center justify-between text-xs text-[#C7B8AC] tabular-nums">
-                <span>难度 · {DIFFICULTY_DEFS[hud.difficulty].name}</span>
-                <span>总分 {hud.score}</span>
+                <span>난이도 · {DIFFICULTY_DEFS[hud.difficulty].name}</span>
+                <span>총점 {hud.score}</span>
               </div>
             </div>
 
@@ -797,7 +797,7 @@ export default function EmberForgeApp() {
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#E6DAD0] inline-flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 text-[#E85D26]" aria-hidden="true" />
-                  炉心耐久
+                  화로 중심 내구도
                 </span>
                 <span className="font-mono font-bold text-[#FAF5EE] tabular-nums">
                   {hud.hp} / {hud.maxHp}
@@ -812,7 +812,7 @@ export default function EmberForgeApp() {
               <div className="mt-2 flex items-center justify-between text-xs text-[#93C5FD] tabular-nums">
                 <span className="inline-flex items-center gap-1">
                   <Shield className="w-3.5 h-3.5" aria-hidden="true" />
-                  炉壁护盾
+                  화로 벽 보호막
                 </span>
                 <span className="font-mono font-bold">{hud.shield}</span>
               </div>
@@ -821,11 +821,11 @@ export default function EmberForgeApp() {
             {/* Live 60Hz Shot Output Meter */}
             <div className="p-3.5 rounded-lg bg-[#1E1715] border border-[#362A24]">
               <div className="text-[11px] font-semibold text-[#D6B594]">
-                本发齐射火候
+                이번 발 일제 사격 화력
               </div>
               <div className="mt-2 grid grid-cols-3 gap-2 text-center">
                 <div className="p-2 rounded bg-[#14100E] border border-[#2D231E]">
-                  <div className="text-[10px] text-[#A89B90]">连击</div>
+                  <div className="text-[10px] text-[#A89B90]">콤보</div>
                   <span
                     ref={comboElRef}
                     className="block mt-0.5 text-lg font-mono font-bold text-[#FAF5EE] tabular-nums"
@@ -834,7 +834,7 @@ export default function EmberForgeApp() {
                   </span>
                 </div>
                 <div className="p-2 rounded bg-[#14100E] border border-[#2D231E]">
-                  <div className="text-[10px] text-[#A89B90]">倍率</div>
+                  <div className="text-[10px] text-[#A89B90]">배율</div>
                   <span
                     ref={multElRef}
                     className="block mt-0.5 text-lg font-mono font-bold text-[#FB923C] tabular-nums"
@@ -843,7 +843,7 @@ export default function EmberForgeApp() {
                   </span>
                 </div>
                 <div className="p-2 rounded bg-[#14100E] border border-[#2D231E]">
-                  <div className="text-[10px] text-[#A89B90]">预计伤害</div>
+                  <div className="text-[10px] text-[#A89B90]">예상 피해</div>
                   <span
                     ref={dmgElRef}
                     className="block mt-0.5 text-lg font-mono font-bold text-[#FDE047] tabular-nums"
@@ -859,7 +859,7 @@ export default function EmberForgeApp() {
               <div className="flex items-center justify-between text-xs font-semibold text-[#D6B594] mb-2">
                 <span className="inline-flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
-                  已铭刻炉火圣物
+                  새겨진 화덕 성물
                 </span>
                 <span className="font-mono text-[#A89B90] tabular-nums">
                   {hud.relics.length}
@@ -867,7 +867,7 @@ export default function EmberForgeApp() {
               </div>
               {hud.relics.length === 0 ? (
                 <div className="p-3 rounded-lg bg-[#1B1513] border border-[#2D231E] text-xs text-[#9C8E82]">
-                  肃清炉阵后，可在铁砧挑选改写规则的圣物。
+                  화로 진을 소탕하면 모루에서 규칙을 바꾸는 성물을 고를 수 있습니다.
                 </div>
               ) : (
                 <ul className="space-y-1.5">
@@ -938,7 +938,7 @@ export default function EmberForgeApp() {
                       onClick={handleDemoShot}
                       className="px-2.5 py-1 rounded bg-[#E85D26] hover:bg-[#C2410C] text-[11px] font-semibold text-white cursor-pointer whitespace-nowrap"
                     >
-                      一键示范
+                      원터치 시범
                     </button>
                   )}
                   <button
@@ -946,7 +946,7 @@ export default function EmberForgeApp() {
                     onClick={completeTutorial}
                     className="px-2 py-1 rounded bg-[#2F241F] hover:bg-[#3F312B] border border-[#524036] text-[11px] text-[#D6C7B9] cursor-pointer whitespace-nowrap"
                   >
-                    跳过
+                    건너뛰기
                   </button>
                 </div>
               </div>
@@ -981,8 +981,8 @@ export default function EmberForgeApp() {
                   e.currentTarget.blur();
                   handleToggleMute();
                 }}
-                aria-label={meta.muted ? '开启音效' : '静音'}
-                title="音效开关 [M]"
+                aria-label={meta.muted ? '효과음 켜기' : '음소거'}
+                title="효과음 스위치 [M]"
                 className="w-8 h-8 flex items-center justify-center rounded-md bg-[#221B18] hover:bg-[#302621] border border-[#3E312B] focus:outline-none focus-visible:border-[#F59E0B] text-[#E6DAD0] cursor-pointer"
               >
                 {meta.muted ? (
@@ -998,8 +998,8 @@ export default function EmberForgeApp() {
                   e.currentTarget.blur();
                   setShowHandbook(true);
                 }}
-                aria-label="打开锻造手册"
-                title="锻造手册"
+                aria-label="단련 설명서 열기"
+                title="단련 설명서"
                 className="w-8 h-8 flex items-center justify-center rounded-md bg-[#221B18] hover:bg-[#302621] border border-[#3E312B] focus:outline-none focus-visible:border-[#F59E0B] text-[#E6DAD0] cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
@@ -1011,8 +1011,8 @@ export default function EmberForgeApp() {
                   e.currentTarget.blur();
                   setScreenMode((m) => (m === 'paused' ? 'playing' : 'paused'));
                 }}
-                aria-label="暂停游戏"
-                title="暂停 [P / Esc]"
+                aria-label="게임 일시정지"
+                title="일시정지 [P / Esc]"
                 className="w-8 h-8 flex items-center justify-center rounded-md bg-[#221B18] hover:bg-[#302621] border border-[#3E312B] focus:outline-none focus-visible:border-[#F59E0B] text-[#E6DAD0] cursor-pointer"
               >
                 <Pause className="w-4 h-4" aria-hidden="true" />
@@ -1024,7 +1024,7 @@ export default function EmberForgeApp() {
               <div className="flex items-center justify-between text-xs mb-2">
                 <span className="font-bold text-[#2DD4BF] inline-flex items-center gap-1.5">
                   <Wind className="w-3.5 h-3.5" aria-hidden="true" />
-                  鼓风磁冲
+                  송풍 자기 충격
                 </span>
                 <span className="font-mono text-[#FAF5EE] tabular-nums">
                   {hud.bellowsCharges} / {hud.maxBellowsCharges}
@@ -1063,19 +1063,19 @@ export default function EmberForgeApp() {
                 <Zap className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
                   {hud.phase === 'firing'
-                    ? '引爆鼓风气浪 [Space]'
-                    : '铁球飞行中可用 [Space]'}
+                    ? '송풍 기류 폭발 [Space]'
+                    : '쇠공이 날아가는 중 사용 가능 [Space]'}
                 </span>
               </button>
               <p className="mt-2 text-[11px] text-[#B8A99D] leading-snug">
-                半空托举铁球重返高倍金铃区，并震响周边 84px 内全部符钉。
+                공중에서 쇠공을 높은 배율의 금방울 구역으로 띄워 올리고, 주변 84px 안의 모든 못을 울립니다.
               </p>
             </div>
 
             {/* Orb Arsenal Switcher */}
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#D6B594] mb-2">
-                <span>弹囊切换 [1-{hud.deck.length}]</span>
+                <span>탄창 전환 [1-{hud.deck.length}]</span>
                 <span className="text-[11px] text-[#A89B90]">Q / E</span>
               </div>
               <div className="space-y-1.5">
@@ -1122,7 +1122,7 @@ export default function EmberForgeApp() {
           </div>
 
           <div className="pt-3 border-t border-[#2E241F] text-[11px] text-[#9C8E82]">
-            左键瞄准发射 · 空格/右键鼓风 · 点击上方敌军切换锁定
+            좌클릭 조준 발사 · Space/우클릭 송풍 · 위쪽 적군을 눌러 고정 대상 전환
           </div>
         </aside>
         )}
@@ -1168,7 +1168,7 @@ export default function EmberForgeApp() {
                   className="flex-1 h-11 rounded-lg bg-[#0F766E] active:bg-[#14B8A6] disabled:opacity-45 border border-[#5EEAD4] text-sm font-bold text-white inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Wind className="w-4 h-4" aria-hidden="true" />
-                  <span>鼓风磁冲（剩余 {hud.bellowsCharges} 次）</span>
+                  <span>송풍 자기 충격 (남은 {hud.bellowsCharges} 회)</span>
                 </button>
               ) : (
                 <button
@@ -1181,8 +1181,8 @@ export default function EmberForgeApp() {
                   <Flame className="w-4 h-4" aria-hidden="true" />
                   <span>
                     {hud.phase === 'aiming'
-                      ? `发射 · ${activeOrbDef.name}`
-                      : '火候结算中…'}
+                      ? `발사 · ${activeOrbDef.name}`
+                      : '화력 정산 중…'}
                   </span>
                 </button>
               )}
@@ -1201,7 +1201,7 @@ export default function EmberForgeApp() {
             <button
               type="button"
               onClick={handleToggleMute}
-              aria-label={meta.muted ? '开启音效' : '静音'}
+              aria-label={meta.muted ? '효과음 켜기' : '음소거'}
               className="w-9 h-9 flex items-center justify-center rounded-md bg-[#1D1614] hover:bg-[#2B221E] border border-[#46372E] focus:outline-none focus-visible:border-[#F59E0B] text-[#E6DAD0] cursor-pointer"
             >
               {meta.muted ? (
@@ -1216,7 +1216,7 @@ export default function EmberForgeApp() {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#1D1614] hover:bg-[#2B221E] border border-[#46372E] focus:outline-none focus-visible:border-[#F59E0B] text-xs font-medium text-[#FAF5EE] cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>锻造手册</span>
+              <span>단련 설명서</span>
             </button>
           </div>
 
@@ -1226,7 +1226,7 @@ export default function EmberForgeApp() {
             {/* 3-Tier Difficulty Selector */}
             <div
               role="group"
-              aria-label="选择炉火难度"
+              aria-label="화덕 난이도 선택"
               className="mt-6 w-full grid grid-cols-3 gap-2"
             >
               {DIFFICULTY_ORDER.map((diffId) => {
@@ -1246,7 +1246,7 @@ export default function EmberForgeApp() {
                   >
                     <div className="text-sm font-bold">{d.name}</div>
                     <div className="text-[11px] text-[#D6B594] mt-0.5 tabular-nums">
-                      炉心 {d.startHp}
+                      화로 중심 {d.startHp}
                     </div>
                   </button>
                 );
@@ -1265,7 +1265,7 @@ export default function EmberForgeApp() {
                 className="w-full sm:flex-1 h-12 px-5 rounded-lg bg-[#E85D26] hover:bg-[#C2410C] focus:outline-none focus-visible:border-[#FDE047] border border-[#FB923C] text-sm font-bold text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>开炉锻打</span>
+                <span>화로 가동</span>
               </button>
 
               {hasSavedRun && (
@@ -1274,20 +1274,20 @@ export default function EmberForgeApp() {
                   onClick={resumeSavedRun}
                   className="w-full sm:w-auto h-12 px-5 rounded-lg bg-[#231B18] hover:bg-[#312621] border border-[#5C493E] focus:outline-none focus-visible:border-[#F59E0B] text-sm font-semibold text-[#FAF5EE] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>继续上次炉阵</span>
+                  <span>지난 화로 진 이어하기</span>
                 </button>
               )}
             </div>
 
             {meta.bestScore > 0 && (
               <div className="mt-4 text-xs text-[#B8A99D] tabular-nums">
-                最高纪录 {meta.bestScore} 分 · 最高 {meta.bestCombo} 连击 · 通关 {meta.victories} 次
+                최고 기록 {meta.bestScore} 점 · 최고 {meta.bestCombo} 콤보 · 클리어 {meta.victories} 회
               </div>
             )}
           </div>
 
           <div className="text-xs text-[#9C8E82] text-center">
-            鼠标瞄准发射 · 空格/右键半空鼓风磁冲 · 1-6 切换弹丸 · P 暂停
+            마우스 조준 발사 · Space/우클릭 공중 송풍 자기 충격 · 1-6 탄환 전환 · P 일시정지
           </div>
         </div>
       )}
@@ -1311,10 +1311,10 @@ export default function EmberForgeApp() {
         >
           <div className="w-full max-w-sm rounded-xl bg-[#1A1412] border border-[#524036] p-6 text-center">
             <h2 id="ef-pause-title" className="text-lg font-bold text-[#FAF5EE]">
-              炉火暂歇
+              화덕 잠시 쉼
             </h2>
             <p className="mt-1 text-xs text-[#C7B8AC] tabular-nums">
-              {stageDef.name} · 总分 {hud.score} · 炉心 {hud.hp}/{hud.maxHp}
+              {stageDef.name} · 총점 {hud.score} · 화로 중심 {hud.hp}/{hud.maxHp}
             </p>
             <div className="mt-5 space-y-2.5">
               <button
@@ -1322,7 +1322,7 @@ export default function EmberForgeApp() {
                 onClick={() => setScreenMode('playing')}
                 className="w-full h-10 rounded-lg bg-[#E85D26] hover:bg-[#C2410C] text-sm font-bold text-white cursor-pointer"
               >
-                继续锻打
+                단련 계속
               </button>
               <button
                 type="button"
@@ -1330,14 +1330,14 @@ export default function EmberForgeApp() {
                 className="w-full h-10 rounded-lg bg-[#261E1B] hover:bg-[#352A25] border border-[#4D3D34] text-sm font-semibold text-[#FAF5EE] inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>重开本局</span>
+                <span>이번 판 다시 시작</span>
               </button>
               <button
                 type="button"
                 onClick={() => setScreenMode('title')}
                 className="w-full h-10 rounded-lg bg-transparent hover:bg-[#241C19] border border-[#3A2E28] text-sm font-medium text-[#C7B8AC] cursor-pointer"
               >
-                返回标题页
+                타이틀 화면으로 돌아가기
               </button>
             </div>
           </div>
@@ -1363,31 +1363,31 @@ export default function EmberForgeApp() {
                 }`}
               >
                 {hud.summary.outcome === 'victory'
-                  ? '玄铁饕餮伏诛 · 熔金贯穹'
-                  : '炉火熄灭 · 锻造中断'}
+                  ? '현철 도철 토벌 · 녹은 금이 하늘을 꿰뚫다'
+                  : '화덕 꺼짐 · 단련 중단'}
               </div>
               <h2
                 id="ef-outcome-title"
                 className="mt-1 text-2xl font-bold text-[#FAF5EE]"
               >
-                {hud.summary.outcome === 'victory' ? '三幕大捷' : '再炼一炉'}
+                {hud.summary.outcome === 'victory' ? '3막 대승' : '한 번 더 달구기'}
               </h2>
 
               <div className="mt-5 grid grid-cols-3 gap-2.5 text-center">
                 <div className="p-3 rounded-lg bg-[#231B18] border border-[#382C25]">
-                  <div className="text-[11px] text-[#B8A99D]">总分</div>
+                  <div className="text-[11px] text-[#B8A99D]">총점</div>
                   <div className="mt-1 text-lg font-mono font-bold text-[#FDE047] tabular-nums">
                     {hud.summary.score}
                   </div>
                 </div>
                 <div className="p-3 rounded-lg bg-[#231B18] border border-[#382C25]">
-                  <div className="text-[11px] text-[#B8A99D]">最高连击</div>
+                  <div className="text-[11px] text-[#B8A99D]">최고 콤보</div>
                   <div className="mt-1 text-lg font-mono font-bold text-[#FB923C] tabular-nums">
                     {hud.summary.bestCombo}
                   </div>
                 </div>
                 <div className="p-3 rounded-lg bg-[#231B18] border border-[#382C25]">
-                  <div className="text-[11px] text-[#B8A99D]">抵达阵数</div>
+                  <div className="text-[11px] text-[#B8A99D]">도달 진 수</div>
                   <div className="mt-1 text-lg font-mono font-bold text-[#FAF5EE] tabular-nums">
                     {hud.summary.stageReached}/{hud.summary.totalStages}
                   </div>
@@ -1401,7 +1401,7 @@ export default function EmberForgeApp() {
                     onClick={handleEnterEndless}
                     className="w-full h-11 rounded-lg bg-[#0F766E] hover:bg-[#14B8A6] border border-[#5EEAD4] text-sm font-bold text-white cursor-pointer"
                   >
-                    乘胜进入无尽熔炉
+                    승세를 타고 무한 용광로로
                   </button>
                 )}
                 <button
@@ -1410,14 +1410,14 @@ export default function EmberForgeApp() {
                   onClick={() => startFreshRun(hud.difficulty, false)}
                   className="w-full h-11 rounded-lg bg-[#E85D26] hover:bg-[#C2410C] text-sm font-bold text-white cursor-pointer"
                 >
-                  再来一局
+                  한 판 더
                 </button>
                 <button
                   type="button"
                   onClick={() => setScreenMode('title')}
                   className="w-full h-10 rounded-lg bg-[#241C19] hover:bg-[#322722] border border-[#42342D] text-xs font-medium text-[#D6C7B9] cursor-pointer"
                 >
-                  返回标题页
+                  타이틀 화면으로 돌아가기
                 </button>
               </div>
             </div>

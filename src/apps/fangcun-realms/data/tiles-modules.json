@@ -1,8 +1,8 @@
 {
- "note": "可选规则模块的地块。地块格式同 tiles-core.json；驿使密函与隐士模块不带新地块。",
+ "note": "선택 규칙 모듈의 타일. 타일 형식은 tiles-core.json과 같으며, 역사 밀서와 은자 모듈은 새 타일이 없습니다.",
  "modules": {
   "stream": {
-   "name_zh": "溪流开局",
+   "name_zh": "시냇물 시작",
    "tiles": [
     {
      "tile_type": "STR_01",
@@ -602,7 +602,7 @@
    ]
   },
   "pavilions": {
-   "name_zh": "茶亭与钟楼",
+   "name_zh": "찻집과 종루",
    "tiles": [
     {
      "tile_type": "PAV_01",
@@ -1468,7 +1468,7 @@
    ]
   },
   "markets": {
-   "name_zh": "集市与工匠",
+   "name_zh": "시장과 장인",
    "tiles": [
     {
      "tile_type": "MKT_01",
@@ -2688,7 +2688,7 @@
    ]
   },
   "kites": {
-   "name_zh": "纸鸢",
+   "name_zh": "종이연",
    "tiles": [
     {
      "tile_type": "KITE_01",
@@ -3050,10 +3050,10 @@
    ]
   },
   "couriers": {
-   "name_zh": "驿使密函"
+   "name_zh": "역사 밀서"
   },
   "crossings": {
-   "name_zh": "渡口",
+   "name_zh": "나루",
    "tiles": [
     {
      "tile_type": "CRS_01",
@@ -3222,7 +3222,7 @@
    ]
   },
   "silver": {
-   "name_zh": "银窖",
+   "name_zh": "은 창고",
    "tiles": [
     {
      "tile_type": "SLV_01",
@@ -3609,7 +3609,7 @@
    ]
   },
   "omens": {
-   "name_zh": "福星与煞星",
+   "name_zh": "복성과 살성",
    "tiles": [
     {
      "tile_type": "OMN_01",
@@ -4027,7 +4027,7 @@
    ]
   },
   "brokers": {
-   "name_zh": "掮客",
+   "name_zh": "중개인",
    "tiles": [
     {
      "tile_type": "BRK_01",
@@ -4304,7 +4304,7 @@
    ]
   },
   "banners": {
-   "name_zh": "号令旗",
+   "name_zh": "호령기",
    "tiles": [
     {
      "tile_type": "BNR_01",
@@ -4588,7 +4588,7 @@
    ]
   },
   "hermit": {
-   "name_zh": "隐士与园林"
+   "name_zh": "은자와 정원"
   }
  }
 }

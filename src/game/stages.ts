@@ -385,15 +385,15 @@ function buildProceduralStage(
     if (sev >= 1) {
       const isRight = rf.curvature > 0;
       direction = isRight ? 'right' : 'left';
-      const dirZh = isRight ? '右' : '左';
+      const dirZh = isRight ? '우' : '좌';
       if (sev === 1 && arcRad >= 1.75) {
         type = isRight ? 'hairpin_right' : 'hairpin_left';
-        labelCore = `${dirZh}发卡弯`;
-        speechCore = `${dirZh}发卡弯`;
+        labelCore = `${dirZh}헤어핀`;
+        speechCore = `${dirZh}헤어핀`;
       } else if (sev === 1 || (sev === 2 && rf.lenM <= 48 && arcRad >= 1.3)) {
         type = isRight ? 'square_right' : 'square_left';
-        labelCore = `${dirZh}直角弯`;
-        speechCore = `${dirZh}直角`;
+        labelCore = `${dirZh}직각 코너`;
+        speechCore = `${dirZh}직각`;
       } else {
         type = `${direction}_${sev}` as PacenoteItem['type'];
         labelCore = `${dirZh} ${sev}`;
@@ -401,28 +401,28 @@ function buildProceduralStage(
       }
     } else if (bp.jump) {
       type = 'jump';
-      labelCore = '大飞跳';
-      speechCore = '坡顶大飞跳';
+      labelCore = '대형 점프';
+      speechCore = '언덕 정상 대형 점프';
     } else if (bp.narrowBridge) {
       type = 'narrow_bridge';
-      labelCore = '窄桥通过';
-      speechCore = '注意窄桥';
+      labelCore = '좁은 다리 통과';
+      speechCore = '좁은 다리 주의';
     } else if (bp.waterSplash) {
       type = 'water_splash';
-      labelCore = '涉水浅滩';
-      speechCore = '注意涉水';
+      labelCore = '얕은 여울 통과';
+      speechCore = '여울 주의';
     } else if (bp.crest) {
       type = 'crest';
-      labelCore = '坡顶全油';
-      speechCore = '坡顶全油';
+      labelCore = '언덕 정상 풀 스로틀';
+      speechCore = '언덕 정상 풀 스로틀';
     }
 
     const mods: string[] = [];
-    if (bp.caution) mods.push('重刹注意');
-    if (bp.dontCut) mods.push('切勿切弯');
-    if (bp.narrowBridge && sev >= 1) mods.push('变窄过桥');
-    if ((bp.jump || bp.crest) && sev >= 1) mods.push('过坡顶');
-    if (rf.lenM >= 100 && sev >= 2) mods.push('长弯');
+    if (bp.caution) mods.push('강한 브레이크 주의');
+    if (bp.dontCut) mods.push('코너 안쪽 절대 금지');
+    if (bp.narrowBridge && sev >= 1) mods.push('좁아지는 다리 통과');
+    if ((bp.jump || bp.crest) && sev >= 1) mods.push('언덕 정상 넘기');
+    if (rf.lenM >= 100 && sev >= 2) mods.push('롱 코너');
 
     let distanceLinkM: number | undefined;
     for (let look = fIdx + 1; look < resolvedFeatures.length - 1; look++) {
@@ -460,8 +460,8 @@ function buildProceduralStage(
     type: 'finish',
     severity: 0,
     direction: 'center',
-    calloutTextZh: '冲刺终点龙门架！全油冲线',
-    calloutSpeechZh: '前方终点冲线',
+    calloutTextZh: '결승선 게이트! 풀 스로틀로 골인',
+    calloutSpeechZh: '전방 결승선 돌진',
   });
 
   // Build Non-Overlapping Roadside Props
@@ -854,15 +854,15 @@ const BUILT_STAGES: StageDefinition[] = [
     {
       id: 'finland_jumps',
       code: 'SS01 · FIN',
-      nameZh: '奥宁波亚千湖飞跳',
+      nameZh: '오닝바야 천 호수 점프',
       nameEn: 'Ouninpohja Flying Gravel',
-      country: '芬兰 · 于韦斯屈莱',
+      country: '핀란드 · 유바스퀼레',
       primarySurface: 'gravel',
-      surfaceMixLabel: '96% 高速砂石 / 4% 木桥',
+      surfaceMixLabel: '96% 고속 자갈 / 4% 목교',
       defaultWeather: 'clear',
       defaultTimeOfDay: 'day',
       recommendedTire: 'gravel',
-      descriptionZh: '标志性芬兰森林极速砂石赛段，连续坡顶盲跳与高倾角流畅弯道考验全油门胆识与落地姿态控制。',
+      descriptionZh: '상징적인 핀란드 숲 초고속 자갈 스테이지. 연속되는 언덕 블라인드 점프와 높은 뱅크의 매끄러운 코너가 풀 스로틀 배짱과 착지 자세 제어를 시험합니다.',
       seedOffset: 11,
     },
     FINLAND_FEATURES,
@@ -871,15 +871,15 @@ const BUILT_STAGES: StageDefinition[] = [
     {
       id: 'turini_tarmac',
       code: 'SS02 · MCO',
-      nameZh: '图里尼山口混合冰雪',
+      nameZh: '튀리니 고개 혼합 눈얼음',
       nameEn: 'Col de Turini Mixed Pass',
-      country: '摩纳哥 · 阿尔卑斯',
+      country: '모나코 · 알프스',
       primarySurface: 'tarmac',
-      surfaceMixLabel: '68% 山地柏油 / 32% 山顶冰雪暗冰',
+      surfaceMixLabel: '68% 산악 아스팔트 / 32% 산정 눈·블랙 아이스',
       defaultWeather: 'clear',
       defaultTimeOfDay: 'dusk',
       recommendedTire: 'tarmac_dry',
-      descriptionZh: '从干地峡谷柏油连续发卡弯一路爬升至阿尔卑斯山顶冰雪与镜面暗冰路段，极具轮胎策略挑战。',
+      descriptionZh: '마른 협곡 아스팔트의 연속 헤어핀에서 알프스 정상의 눈과 거울 같은 블랙 아이스 구간까지 올라가며 타이어 전략을 강하게 시험합니다.',
       seedOffset: 23,
     },
     TURINI_FEATURES,
@@ -888,15 +888,15 @@ const BUILT_STAGES: StageDefinition[] = [
     {
       id: 'sweden_snow',
       code: 'SS03 · SWE',
-      nameZh: '韦姆兰科林坡顶雪道',
+      nameZh: '베름란드 콜린 언덕 눈길',
       nameEn: 'Vargåsen Colin Crest',
-      country: '瑞典 · 韦姆兰',
+      country: '스웨덴 · 베름란드',
       primarySurface: 'snow',
-      surfaceMixLabel: '74% 压实雪道 / 26% 镜面冰面',
+      surfaceMixLabel: '74% 다져진 눈길 / 26% 거울 빙판',
       defaultWeather: 'snow',
       defaultTimeOfDay: 'day',
       recommendedTire: 'snow',
-      descriptionZh: '北欧纯白高速冰雪林道，换装钨钢钉胎后可在雪墙边缘借力完成华丽四轮全动力漂移。',
+      descriptionZh: '북유럽의 새하얀 고속 눈얼음 숲길. 텅스텐 스터드 타이어로 바꾸면 눈 벽 가장자리를 딛고 화려한 4륜 풀파워 드리프트를 할 수 있습니다.',
       seedOffset: 37,
     },
     SWEDEN_FEATURES,
@@ -905,15 +905,15 @@ const BUILT_STAGES: StageDefinition[] = [
     {
       id: 'acropolis_rock',
       code: 'SS04 · GRC',
-      nameZh: '雅典卫城乱石山脊',
+      nameZh: '아테네 아크로폴리스 자갈 능선',
       nameEn: 'Elatia Rocky Ridge',
-      country: '希腊 · 拉米亚',
+      country: '그리스 · 라미아',
       primarySurface: 'gravel',
-      surfaceMixLabel: '92% 粗砺碎石 / 8% 涉水浅滩',
+      surfaceMixLabel: '92% 거친 자갈 / 8% 얕은 여울',
       defaultWeather: 'clear',
       defaultTimeOfDay: 'day',
       recommendedTire: 'gravel',
-      descriptionZh: '地中海烈日下的高落差碎石悬崖山脊，包含涉水浅滩与乱石内侧禁切发卡弯，极度考验悬挂调校。',
+      descriptionZh: '지중해의 뙤약볕 아래 고저차가 큰 자갈 절벽 능선입니다. 얕은 여울과 코너 안쪽 진입 금지 헤어핀이 있어 서스펜션 세팅을 극도로 시험합니다.',
       seedOffset: 53,
     },
     ACROPOLIS_FEATURES,
@@ -922,15 +922,15 @@ const BUILT_STAGES: StageDefinition[] = [
     {
       id: 'wales_mud',
       code: 'SS05 · GBR',
-      nameZh: '威尔士哈弗伦浓雾泥林',
+      nameZh: '웨일스 하프렌 짙은 안개 진흙 숲',
       nameEn: 'Sweet Lamb Hafren Mud',
-      country: '英国 · 威尔士',
+      country: '영국 · 웨일스',
       primarySurface: 'gravel',
-      surfaceMixLabel: '80% 湿滑泥泞砂石 / 20% 脏柏油与积水',
+      surfaceMixLabel: '80% 미끄러운 진흙 자갈 / 20% 더러운 아스팔트와 물웅덩이',
       defaultWeather: 'rain',
       defaultTimeOfDay: 'dusk',
       recommendedTire: 'gravel',
-      descriptionZh: '阴雨浓雾笼罩的松林泥泞砂石道，穿插积水深坑与村镇湿滑柏油窄桥，抓地力瞬息万变。',
+      descriptionZh: '비와 짙은 안개가 덮인 소나무 숲의 진흙 자갈길. 깊은 물웅덩이와 마을의 미끄러운 아스팔트 좁은 다리가 섞여 그립이 순식간에 변합니다.',
       seedOffset: 71,
     },
     WALES_FEATURES,
@@ -939,15 +939,15 @@ const BUILT_STAGES: StageDefinition[] = [
     {
       id: 'corsica_cliff',
       code: 'SS06 · FRA',
-      nameZh: '科西嘉万弯海岸悬崖',
+      nameZh: '코르시카 만 개의 굽이 해안 절벽',
       nameEn: 'Cap Corse 10,000 Corners',
-      country: '法国 · 科西嘉岛',
+      country: '프랑스 · 코르시카 섬',
       primarySurface: 'tarmac',
-      surfaceMixLabel: '90% 海岸柏油 / 10% 碎石带脏柏油',
+      surfaceMixLabel: '90% 해안 아스팔트 / 10% 자갈 섞인 더러운 아스팔트',
       defaultWeather: 'clear',
       defaultTimeOfDay: 'dusk',
       recommendedTire: 'tarmac_dry',
-      descriptionZh: '零长直道喘息的海岸悬崖连续技术柏油弯道，精准循迹刹车与重心转移是刷出紫段的唯一秘诀。',
+      descriptionZh: '숨 돌릴 직선이 없는 해안 절벽의 연속 기술 아스팔트 코너. 정확한 라인 트레이스 브레이킹과 무게 이동이 보라색 기록을 내는 유일한 비결입니다.',
       seedOffset: 89,
     },
     CORSICA_FEATURES,

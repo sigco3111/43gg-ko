@@ -62,16 +62,16 @@ export function ActionGuide({
       <GuideShell
         tone="brass"
         icon={Trophy}
-        eyebrow="对局结束"
-        title={iWon ? '恭喜，你赢了！' : `${winners.map((p) => p.displayName).join('、')} 获胜`}
+        eyebrow="순위"
+        title={iWon ? '모든 승차권이 공개되어 점수가 매겨졌습니다. 각자의 점수 내역을 보거나 바로 한 판 더 하세요.' : `${winners.map((p) => p.displayName).join('、')} 획득 점수:`}
       >
-        <p>所有车票已经翻开计分。看看每个人的得分明细，或者马上再来一局。</p>
+        <p>정산 보기</p>
         <div className="mt-3 flex gap-2">
           <Button size="sm" onClick={onShowScores} className="flex-1">
-            <Trophy className="size-3.5" /> 查看结算
+            <Trophy className="size-3.5" /> 준비 단계
           </Button>
           <Button size="sm" variant="secondary" onClick={onRematch} className="flex-1">
-            <TrainFront className="size-3.5" /> 再来一局
+            <TrainFront className="size-3.5" /> 당신과 상대가 공동 1위입니다!
           </Button>
         </div>
       </GuideShell>
@@ -81,11 +81,11 @@ export function ActionGuide({
   if (pub.status === 'SETUP_TICKETS') {
     const pending = self?.pendingTicketOffer.length ?? 0;
     return (
-      <GuideShell tone="sky" icon={Ticket} eyebrow="准备阶段" title={pending > 0 ? '先挑选你的目的地车票' : '准备开局'}>
-        <p>车票上的两座城市就是你这局的目标。开局抽到 4 张车票，至少保留 2 张。</p>
+      <GuideShell tone="sky" icon={Ticket} eyebrow="먼저 목적지 승차권을 고르세요" title={pending > 0 ? '시작 준비' : '승차권의 두 도시가 이번 판의 목표입니다. 시작할 때 승차권을 4장 뽑으며 최소 2장을 남깁니다.'}>
+        <p>승차권 고르기 (</p>
         {pending > 0 && (
           <Button size="sm" className="mt-3 w-full animate-attention" onClick={onOpenTickets}>
-            <Ticket className="size-3.5" /> 挑选车票（{pending} 张）
+            <Ticket className="size-3.5" /> 장){pending} 라운드
           </Button>
         )}
       </GuideShell>
@@ -97,21 +97,21 @@ export function ActionGuide({
       <GuideShell
         tone="neutral"
         icon={active?.isBot ? Bot : Hand}
-        eyebrow={`第 ${pub.turnNumber} 回合`}
-        title={`${active?.displayName ?? '对手'} 正在思考…`}
+        eyebrow={`단계, 총 ${pub.turnNumber} 생각 중…`}
+        title={`${active?.displayName ?? '의 차례이며, 당신 차례가 되어야 점령할 수 있습니다.'} 기다리는 동안 노선을 계획해 보세요: 승차권에 마우스를 올리면 (모바일은 한 번 누르기) 지도에 최단 연결안이 표시됩니다.`}
         accent={active ? PLAYER_COLOR_HEX[active.color] : undefined}
       >
-        <p>等待的时候可以规划路线：把鼠标移到车票上（手机点一下），版图会标出最短连通方案。</p>
+        <p>최소 1장을 남기고 나머지는 승차권 더미 맨 아래에 돌려놓으세요.</p>
       </GuideShell>
     );
   }
 
   if (phase === 'SELECTING_TICKETS') {
     return (
-      <GuideShell tone="sky" icon={Ticket} eyebrow="轮到你了" title="挑选要保留的车票">
-        <p>至少保留 1 张，其余放回车票堆底部。</p>
+      <GuideShell tone="sky" icon={Ticket} eyebrow="이번이 마지막 행동입니다" title="승차권은 이번 판의 목표입니다: 자신의 철도로 승차권에 적힌 두 도시를 연결하세요.">
+        <p>승차권 보기</p>
         <Button size="sm" className="mt-3 w-full animate-attention" onClick={onOpenTickets}>
-          <Ticket className="size-3.5" /> 查看车票
+          <Ticket className="size-3.5" /> 추가로 내야 함:
         </Button>
       </GuideShell>
     );
@@ -121,10 +121,10 @@ export function ActionGuide({
     const challenge = pub.tunnelChallenge;
     const route = challenge ? ROUTE_BY_ID.get(challenge.routeId) : null;
     return (
-      <GuideShell tone="amber" icon={Mountain} eyebrow="隧道" title={`需要再付 ${challenge?.surcharge ?? 0} 张牌`}>
-        <p>{route ? routeTitle(route) : '这条隧道'} 翻出了同色牌。补付就能占领，也可以放弃并收回已出的牌。</p>
+      <GuideShell tone="amber" icon={Mountain} eyebrow="터널" title={`이 터널 ${challenge?.surcharge ?? 0} 터널이 무사히 뚫렸습니다`}>
+        <p>{route ? routeTitle(route) : '에서 같은 색 카드가 나왔습니다. 추가로 내면 점령할 수 있고, 포기하고 낸 카드를 되찾을 수도 있습니다.'} 터널 처리</p>
         <Button size="sm" className="mt-3 w-full animate-attention" onClick={onOpenTunnel}>
-          <Mountain className="size-3.5" /> 处理隧道
+          <Mountain className="size-3.5" /> 카드 1장 더 뽑기
         </Button>
       </GuideShell>
     );
@@ -132,16 +132,16 @@ export function ActionGuide({
 
   if (phase === 'DRAWING_SECOND_CARD') {
     return (
-      <GuideShell tone="brass" icon={Layers} eyebrow="轮到你了" title="再摸 1 张牌">
-        <p>从下方明牌或牌堆再拿一张。第二张不能拿明牌里的万能牌。</p>
+      <GuideShell tone="brass" icon={Layers} eyebrow="이번이 마지막 행동입니다" title="아래 공개 카드나 더미에서 한 장 더 가져가세요. 두 번째 장으로는 공개된 와일드 카드를 가져갈 수 없습니다.">
+        <p>지도에서 빛나는 도시 누르기</p>
       </GuideShell>
     );
   }
 
   if (stationMode) {
     return (
-      <GuideShell tone="green" icon={Warehouse} eyebrow="建造车站" title="点击版图上发光的城市">
-        <p>车站能借用对手的一条路线来连通你的车票。再点一次“取消建站”可以退出。</p>
+      <GuideShell tone="green" icon={Warehouse} eyebrow="역 짓기" title="역은 상대의 노선 하나를 빌려 승차권을 잇게 해 줍니다. “역 짓기 취소”를 한 번 더 누르면 나갈 수 있습니다.">
+        <p>넷 중 하나: 카드 뽑기, 빛나는 노선 점령 (</p>
       </GuideShell>
     );
   }
@@ -152,29 +152,29 @@ export function ActionGuide({
   const nextStationCost = me ? 4 - me.stationsRemaining : 1;
 
   return (
-    <GuideShell tone="brass" icon={TrainFront} eyebrow="轮到你了" title="选择一个行动" highlight>
+    <GuideShell tone="brass" icon={TrainFront} eyebrow="이번이 마지막 행동입니다" title="승차권 완성:" highlight>
       <p className="lg:hidden">
-        四选一：摸牌、占领发光的路线（{affordableCount} 条可占）、拿新车票或建车站。
+        개 가능), 새 승차권 받기, 역 짓기.{affordableCount} 객차 카드 2장 뽑기
       </p>
       <ul className="mt-1 hidden space-y-1.5 lg:block">
-        <GuideOption icon={Layers} ok={canDraw} title="摸 2 张车厢卡" body={canDraw ? '点下方的明牌或牌堆' : '没有牌可摸了'} />
+        <GuideOption icon={Layers} ok={canDraw} title="아래 공개 카드나 더미를 누르세요" body={canDraw ? '뽑을 카드가 없습니다' : '노선 하나 점령'} />
         <GuideOption
           icon={TrainFront}
           ok={affordableCount > 0}
-          title="占领一条路线"
-          body={affordableCount > 0 ? `版图上发光的 ${affordableCount} 条路线现在就能占` : '手牌还不够，先摸牌攒同色牌'}
+          title="지도에서 빛나는"
+          body={affordableCount > 0 ? `개 노선을 지금 점령할 수 있습니다 ${affordableCount} 손패가 아직 모자라니 먼저 카드를 뽑아 같은 색 카드를 모으세요` : '새 승차권 받기'}
         />
-        <GuideOption icon={Ticket} ok={canTickets} title="拿新车票" body={canTickets ? '抽 3 张，至少留 1 张' : '车票已经抽完了'} />
+        <GuideOption icon={Ticket} ok={canTickets} title="3장 뽑고 최소 1장 남기기" body={canTickets ? '승차권이 모두 소진되었습니다' : '역 짓기'} />
         <GuideOption
           icon={Warehouse}
           ok={canStation}
-          title="建车站"
+          title="역 3개를 모두 지었습니다"
           body={
             me && me.stationsRemaining === 0
-              ? '3 座车站都已建好'
+              ? '이번에는'
               : canStation
-                ? `这座要 ${nextStationCost} 张同色牌`
-                : `需要 ${nextStationCost} 张同色牌`
+                ? `장의 같은 색 카드가 ${nextStationCost} 필요:`
+                : `카드 뽑기 구역 ${nextStationCost} 필요:`
           }
         />
       </ul>
@@ -296,14 +296,14 @@ export function Market({
     >
       <header className="flex items-center justify-between gap-2 px-4 pt-3.5">
         <h2 className="flex items-center gap-2 mer-display text-base text-(--mer-paper-50)">
-          <Layers className="size-4 text-(--mer-brass-300)" /> 摸牌区
+          <Layers className="size-4 text-(--mer-brass-300)" /> 1장 더 가져가기
         </h2>
         <p className={cn('text-[11px]', live ? 'font-semibold text-(--mer-brass-200)' : 'text-(--mer-paper-500)')}>
           {live
             ? phase === 'DRAWING_SECOND_CARD'
-              ? '再拿 1 张'
-              : '点一张牌拿走'
-            : '每回合可摸 2 张'}
+              ? '카드 한 장을 눌러 가져가세요'
+              : '한 턴에 2장 뽑을 수 있습니다'
+            : '비어 있음'}
         </p>
       </header>
 
@@ -317,7 +317,7 @@ export function Market({
                   key={`empty-${index}`}
                   className="grid h-16 place-items-center rounded-md border border-dashed border-white/10 text-[10px] text-(--mer-paper-500)"
                 >
-                  空
+                  이 와일드 카드를 가져가기 (이번 턴은 이 1장만 가져감)
                 </div>
               );
             }
@@ -340,7 +340,7 @@ export function Market({
                       ? () =>
                           tap(
                             `face-${index}`,
-                            card === 'LOCOMOTIVE' ? '拿这张万能牌（本回合只拿这 1 张）' : `拿这张${CARD_COLOR_NAME[card]}牌`,
+                            card === 'LOCOMOTIVE' ? '이것 가져가기' : `이 와일드 카드를 가져가기 (가져가면 이번 턴은 이 1장만 가져갈 수 있음)${CARD_COLOR_NAME[card]}와 같아서 추가로 내야 합니다:`,
                             () => onDrawCard('FACE_UP', index),
                           )
                       : undefined
@@ -348,16 +348,16 @@ export function Market({
                   label={
                     legal
                       ? card === 'LOCOMOTIVE'
-                        ? '拿这张万能牌（拿了本回合就只能拿这 1 张）'
-                        : `拿这张${CARD_COLOR_NAME[card]}牌`
+                        ? '두 번째 장으로는 공개된 와일드 카드를 가져갈 수 없습니다'
+                        : `이 와일드 카드를 가져가기 (가져가면 이번 턴은 이 1장만 가져갈 수 있음)${CARD_COLOR_NAME[card]}와 같아서 추가로 내야 합니다:`
                       : blockedLoco
-                        ? '第二张不能拿明牌万能牌'
+                        ? '가져갈 수 없음'
                         : CARD_COLOR_NAME[card]
                   }
                 />
                 {card === 'LOCOMOTIVE' && (
                   <span className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-(--mer-ink-950)/90 px-1 text-[9px] font-bold text-(--mer-brass-200)">
-                    {blockedLoco ? '不可拿' : '算 2 张'}
+                    {blockedLoco ? '2장으로 계산' : '더미에서 한 장 뽑기'}
                   </span>
                 )}
               </div>
@@ -366,17 +366,17 @@ export function Market({
           <button
             type="button"
             disabled={!canDraw || !deckAvailable || acting}
-            onClick={() => tap('deck', '从牌堆摸一张', () => onDrawCard('DECK'))}
+            onClick={() => tap('deck', '더미에서 카드 한 장 뽑기 (남은', () => onDrawCard('DECK'))}
             className={cn(
               'card-back group flex h-16 w-full flex-col items-center justify-center text-[10px] font-bold text-(--mer-brass-100) transition',
               armed?.key === 'deck' && '-translate-y-1.5 ring-2 ring-(--mer-brass-300)',
               canDraw && deckAvailable && !acting ? 'hover:-translate-y-1 cursor-pointer' : 'cursor-default opacity-80',
             )}
-            aria-label={`从牌堆摸一张牌（剩 ${pub.trainDeckCount} 张）`}
-            title={`从牌堆摸一张不知道颜色的牌。牌堆剩 ${pub.trainDeckCount} 张，弃牌 ${pub.trainDiscardCount} 张会在牌堆摸完后洗回。`}
+            aria-label={`더미에서 색을 모르는 카드를 한 장 뽑습니다. 더미에 남은 ${pub.trainDeckCount} 라운드`}
+            title={`장, 버린 카드 ${pub.trainDeckCount} 장은 더미가 다 떨어지면 다시 섞여 들어갑니다. ${pub.trainDiscardCount} 확정`}
           >
             <span className="relative z-[1] text-sm tabular-nums">{pub.trainDeckCount}</span>
-            <span className="relative z-[1]">牌堆</span>
+            <span className="relative z-[1]">공개 카드</span>
           </button>
         </div>
         {armed && (
@@ -384,7 +384,7 @@ export function Market({
             <span className="min-w-0 truncate text-[11px] text-(--mer-paper-200)">{armed.label}？</span>
             <span className="flex shrink-0 gap-1.5">
               <Button size="sm" variant="ghost" onClick={() => setArmed(null)}>
-                取消
+                취소
               </Button>
               <Button
                 size="sm"
@@ -394,13 +394,13 @@ export function Market({
                   run();
                 }}
               >
-                <Check className="size-3.5" /> 确认
+                <Check className="size-3.5" /> 뽑을 수 있는 카드가 없으니 다른 행동을 고르세요.
               </Button>
             </span>
           </div>
         )}
         {canDraw && !deckAvailable && !pub.faceUpTrainCards.some((card) => canTakeFaceUp(phase, card)) && (
-          <p className="mt-2 text-[11px] leading-5 text-amber-200/90">没有可以摸的牌了，请选择其他行动。</p>
+          <p className="mt-2 text-[11px] leading-5 text-amber-200/90">새 승차권 3장 뽑기 (이번 턴 사용)</p>
         )}
       </div>
 
@@ -408,7 +408,7 @@ export function Market({
         <button
           type="button"
           disabled={!canTickets || acting}
-          onClick={() => tap('tickets', '抽 3 张新车票（用掉这一回合）', onDrawTickets)}
+          onClick={() => tap('tickets', '승차권 더미에서 목적지 승차권 3장을 뽑아 최소 1장을 남깁니다', onDrawTickets)}
           className={cn(
             'flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition cursor-pointer disabled:cursor-default',
             armed?.key === 'tickets' && 'ring-2 ring-(--mer-brass-300)',
@@ -416,14 +416,14 @@ export function Market({
               ? 'border-sky-400/30 bg-sky-400/[0.06] hover:border-sky-300/60 hover:bg-sky-400/[0.12]'
               : 'border-white/[0.06] bg-white/[0.015] opacity-60',
           )}
-          title="从车票堆抽 3 张目的地车票，至少保留 1 张"
+          title="3장 뽑고 ≥1 남기기"
         >
           <span className="ticket-back card-back relative grid h-10 w-8 shrink-0 place-items-center rounded-md text-[10px] font-bold text-white">
             <span className="relative z-[1] tabular-nums">{pub.ticketDeckCount}</span>
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-semibold text-(--mer-paper-100)">拿新车票</span>
-            <span className="block text-[10px] text-(--mer-paper-400)">抽 3 留 ≥1</span>
+            <span className="block text-xs font-semibold text-(--mer-paper-100)">3장 뽑고 최소 1장 남기기</span>
+            <span className="block text-[10px] text-(--mer-paper-400)">역이 없는 도시에 역을 하나 지으면, 정산 때 상대의 노선 하나를 빌려 쓸 수 있습니다</span>
           </span>
         </button>
         <button
@@ -438,14 +438,14 @@ export function Market({
                 ? 'border-emerald-400/30 bg-emerald-400/[0.05] hover:border-emerald-300/60 hover:bg-emerald-400/[0.1]'
                 : 'border-white/[0.06] bg-white/[0.015] opacity-60',
           )}
-          title="在没有车站的城市建一座车站，结算时可借用对手的一条路线"
+          title="역 짓기 취소"
         >
           <span className="grid h-10 w-8 shrink-0 place-items-center rounded-md bg-black/25 text-emerald-200">
             <MapPin className="size-4" />
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-semibold text-(--mer-paper-100)">{stationMode ? '取消建站' : '建车站'}</span>
-            <span className="block text-[10px] text-(--mer-paper-400)">剩 {me?.stationsRemaining ?? 0} 座</span>
+            <span className="block text-xs font-semibold text-(--mer-paper-100)">{stationMode ? '남음' : '역 3개를 모두 지었습니다'}</span>
+            <span className="block text-[10px] text-(--mer-paper-400)">개 {me?.stationsRemaining ?? 0} 개</span>
           </span>
         </button>
       </div>

@@ -42,7 +42,7 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="星盘天球 · 转生星宿天赋"
+      aria-label="성반 천구 · 환생 성수 재능"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75"
     >
       <div className="w-full max-w-3xl bg-[#0B1222] border border-[#C89B54] rounded-xl shadow-2xl overflow-hidden text-[#F8FAFC] flex flex-col max-h-[88vh]">
@@ -50,15 +50,15 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
         <div className="px-6 py-4 bg-[#070C18] border-b border-[#243452] flex items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-[#FDE68A]">
-              天枢星盘 · 星宿重铸与永恒铭刻
+              천추 성반 · 성수 재주조와 영원 새김
             </h2>
             <p className="text-xs text-[#94A3B8] mt-0.5">
-              每枚未消耗的天枢星尘常驻提供 +12% 全局星辉产出 · 重铸将完整保留您的【发条智械】编程规则 · 已重铸 {meta.ascensionCount} 次
+              쓰지 않은 천추 성진 하나마다 상시 +12% 전체 별빛 산출을 주며 · 재주조는 당신의 【태엽 지능】 프로그래밍 규칙을 온전히 유지합니다 · 재주조함 {meta.ascensionCount} 회
             </p>
           </div>
           <button
             type="button"
-            aria-label="关闭星盘天球窗口"
+            aria-label="성반 천구 창 닫기"
             onClick={onClose}
             className="p-2 rounded-lg bg-[#131F36] hover:bg-[#1E2F52] border border-[#334155] text-[#F8FAFC] cursor-pointer"
           >
@@ -73,12 +73,12 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
             <div className="flex items-center justify-between text-xs text-[#CBD5E1] mb-2">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#E0E7FF]">
                 <ResourceGlyphSvg kind="stardust" className="w-4 h-4" />
-                当前可用星尘：
+                현재 사용 가능한 성진:
                 <span className="font-mono-num text-sm text-white">
                   {formatNum(meta.stardust)}
                 </span>
               </span>
-              <span className="text-[#94A3B8]">点击星宿节点查看详情</span>
+              <span className="text-[#94A3B8]">성수 노드를 눌러 상세 보기</span>
             </div>
 
             <div className="relative w-full aspect-[4/3]">
@@ -163,7 +163,7 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
                   {selectedDef.name}
                 </h3>
                 <span className="text-xs font-mono-num font-semibold text-[#A5B4FC]">
-                  {isUnlocked ? '已铭刻' : `${selectedDef.costStardust} 星尘`}
+                  {isUnlocked ? '새김됨' : `${selectedDef.costStardust} 성진`}
                 </span>
               </div>
 
@@ -174,7 +174,7 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
               {selectedDef.requires &&
                 !meta.ascensionNodes[selectedDef.requires] && (
                   <p className="text-xs text-[#FBBF24] mt-2">
-                    前置星宿：{ASCENSION_NODES_BY_ID[selectedDef.requires].name}
+                    선행 성수:{ASCENSION_NODES_BY_ID[selectedDef.requires].name}
                   </p>
                 )}
 
@@ -191,23 +191,23 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
                 }`}
               >
                 {isUnlocked
-                  ? '该星宿已永久激活'
+                  ? '이 성수는 영구히 활성화되었습니다'
                   : canAfford
-                    ? `铭刻【${selectedDef.name}】`
-                    : '星尘不足或未解锁前置'}
+                    ? `새기기 【${selectedDef.name}】`
+                    : '성진이 부족하거나 선행 조건이 해금되지 않았습니다'}
               </button>
             </div>
 
             {/* Ascension Prestige Trigger Box */}
             <div className="p-4 rounded-xl bg-[#09101E] border border-[#293B5C]">
               <div className="flex items-center justify-between text-xs text-[#94A3B8]">
-                <span>本局累计星辉</span>
+                <span>이번 판 누적 별빛</span>
                 <span className="font-mono-num font-semibold text-[#F8FAFC]">
                   {formatNum(run.totalLuminanceRun)}
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs text-[#94A3B8] mt-1.5">
-                <span>重铸可获天枢星尘</span>
+                <span>재주조로 얻을 천추 성진</span>
                 <span className="font-mono-num font-bold text-[#A5B4FC] text-sm">
                   +{formatNum(pendingStardust)}
                 </span>
@@ -215,7 +215,7 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
 
               {pendingStardust <= 0 ? (
                 <p className="text-xs text-[#64748B] mt-3">
-                  本局累计达到 {formatNum(ASCENSION_MIN_LUMINANCE)} 星辉后即可开启星盘重铸。
+                  이번 판 누적이 {formatNum(ASCENSION_MIN_LUMINANCE)} 별빛에 도달하면 성반 재주조를 열 수 있습니다.
                 </p>
               ) : !confirmingReset ? (
                 <button
@@ -224,7 +224,7 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
                   className="mt-3 w-full py-2.5 px-4 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#090D16] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>重铸星盘（收获 +{formatNum(pendingStardust)} 星尘）</span>
+                  <span>성반 재주조 (획득 +{formatNum(pendingStardust)} 성진)</span>
                 </button>
               ) : (
                 <div className="mt-3 flex items-center gap-2">
@@ -236,14 +236,14 @@ export const AstrolabeModal: React.FC<AstrolabeModalProps> = ({
                     }}
                     className="flex-1 py-2 px-3 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold cursor-pointer whitespace-nowrap"
                   >
-                    确认重铸开启新周目
+                    재주조 확인 후 새 회차 시작
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmingReset(false)}
                     className="py-2 px-3 rounded-lg bg-[#162136] border border-[#334155] text-xs font-medium text-[#CBD5E1] cursor-pointer whitespace-nowrap"
                   >
-                    取消
+                    취소
                   </button>
                 </div>
               )}

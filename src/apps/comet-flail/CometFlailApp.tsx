@@ -395,7 +395,7 @@ const CometFlailApp: React.FC = () => {
       }
       set('score', s.score.toLocaleString('zh-CN'));
       const left = s.queue.length + s.enemies.filter((e) => e.hp > 0).length;
-      set('left', ENCOUNTERS[s.encounter].boss ? '' : left > 0 ? `余 ${left}` : '');
+      set('left', ENCOUNTERS[s.encounter].boss ? '' : left > 0 ? `잔여 ${left}` : '');
       const combo = el.combo;
       if (combo) {
         const show = s.combo >= 3 ? 'true' : 'false';
@@ -411,7 +411,7 @@ const CometFlailApp: React.FC = () => {
         wrap.hidden = !boss;
         if (boss) {
           set('bossName', ENEMY_DEFS[boss.kind].name);
-          set('bossNote', boss.state === 'stunned' ? '破绽' : boss.kind === 'lion' && boss.armor > 0 ? `石甲 ${boss.armor} 层` : '');
+          set('bossNote', boss.state === 'stunned' ? '빈틈' : boss.kind === 'lion' && boss.armor > 0 ? `석갑 ${boss.armor} 층` : '');
           bar('bossFill', boss.hp / boss.maxHp);
         }
       }
@@ -605,11 +605,11 @@ const CometFlailApp: React.FC = () => {
       <div ref={stageRef} className="cf-stage" />
 
       {screen === 'title' && overlay === 'none' && (
-        <section className="cf-title" aria-label="曳星 标题">
+        <section className="cf-title" aria-label="예성 타이틀">
           <div className="cf-title-inner">
-            <h1 className="cf-logo">曳星</h1>
-            <p className="cf-tagline">天狗食月之夜，用铁链抡起一颗坠星。</p>
-            <div className="cf-segment" role="group" aria-label="难度">
+            <h1 className="cf-logo">예성</h1>
+            <p className="cf-tagline">천구가 달을 먹는 밤, 쇠사슬로 떨어지는 별을 휘두르세요.</p>
+            <div className="cf-segment" role="group" aria-label="난이도">
               {DIFFICULTY_ORDER.map((id) => (
                 <button key={id} type="button" aria-pressed={difficulty === id} onClick={() => chooseDifficulty(id)}>
                   {DIFFICULTY_DEFS[id].label}
@@ -622,32 +622,32 @@ const CometFlailApp: React.FC = () => {
                 <button type="button" className="cf-btn cf-primary" data-testid="cf-continue" onClick={resumeRun}>
                   <Play size={18} />
                   <span>
-                    继续夜巡 · {ENCOUNTERS[checkpoint.encounter].title}（{DIFFICULTY_DEFS[checkpoint.difficulty].label}）
+                    야경 이어가기 · {ENCOUNTERS[checkpoint.encounter].title}（{DIFFICULTY_DEFS[checkpoint.difficulty].label}）
                   </span>
                 </button>
               )}
               <button type="button" className={`cf-btn ${checkpoint ? '' : 'cf-primary'}`} data-testid="cf-start" onClick={begin}>
                 <Swords size={18} />
-                <span>{checkpoint ? '重新开局' : '开始夜巡'}</span>
+                <span>{checkpoint ? '새로 시작' : '야경 시작'}</span>
               </button>
               <div className="cf-row">
                 <button type="button" className="cf-btn cf-quiet" onClick={startTutorial}>
                   <GraduationCap size={16} />
-                  <span>实战带教</span>
+                  <span>실전 튜토리얼</span>
                 </button>
                 <button type="button" className="cf-btn cf-quiet" onClick={openHandbook}>
                   <BookOpen size={16} />
-                  <span>手册</span>
+                  <span>설명서</span>
                 </button>
-                <button type="button" className="cf-btn cf-quiet cf-icon" onClick={toggleMute} aria-label={meta.muted ? '开启声音' : '静音'} title={meta.muted ? '开启声音' : '静音'}>
+                <button type="button" className="cf-btn cf-quiet cf-icon" onClick={toggleMute} aria-label={meta.muted ? '소리 켜기' : '음소거'} title={meta.muted ? '소리 켜기' : '음소거'}>
                   {meta.muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
                 </button>
               </div>
             </div>
             {meta.runs > 0 && (
               <p className="cf-record">
-                最高 {meta.bestScore.toLocaleString('zh-CN')} 分
-                {meta.victories > 0 ? ` · 通关 ${meta.victories} 次 · 最快 ${formatTime(meta.bestTime)}` : meta.furthest > 0 ? ` · 最远「${ENCOUNTERS[meta.furthest - 1].title}」` : ''}
+                최고 {meta.bestScore.toLocaleString('zh-CN')} 점
+                {meta.victories > 0 ? ` · 클리어 ${meta.victories} 회 · 최단 ${formatTime(meta.bestTime)}` : meta.furthest > 0 ? ` · 최대 도달 「${ENCOUNTERS[meta.furthest - 1].title}」` : ''}
               </p>
             )}
           </div>
@@ -664,14 +664,14 @@ const CometFlailApp: React.FC = () => {
           <div className="cf-bar cf-energy" ref={hudRef('energy')}>
             <i ref={hudRef('energyFill')} />
             <span>
-              星坠<kbd>E</kbd>
+              별 낙하<kbd>E</kbd>
             </span>
           </div>
           {screen === 'run' && owned.length > 0 && (
-            <ul className="cf-owned" aria-label="已得星赋">
+            <ul className="cf-owned" aria-label="획득한 별의 재능">
               {owned.map((id) => {
                 const Icon = BOON_ICONS[id];
-                const label = `${BOON_DEFS[id].name}${(boons[id] ?? 0) > 1 ? ` ${boons[id]} 层` : ''}：${BOON_DEFS[id].text}`;
+                const label = `${BOON_DEFS[id].name}${(boons[id] ?? 0) > 1 ? ` ${boons[id]} 층` : ''}：${BOON_DEFS[id].text}`;
                 return (
                   <li key={id} tabIndex={0} aria-label={label} data-tip={label}>
                     <Icon size={15} />
@@ -702,10 +702,10 @@ const CometFlailApp: React.FC = () => {
         )}
 
         <div className="cf-corner">
-          <button type="button" className="cf-chip" onClick={toggleMute} aria-label={meta.muted ? '开启声音' : '静音'} title={meta.muted ? '开启声音' : '静音'}>
+          <button type="button" className="cf-chip" onClick={toggleMute} aria-label={meta.muted ? '소리 켜기' : '음소거'} title={meta.muted ? '소리 켜기' : '음소거'}>
             {meta.muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
           </button>
-          <button type="button" className="cf-chip" data-testid="cf-pause" onClick={togglePause} aria-label="暂停" title="暂停（Esc）">
+          <button type="button" className="cf-chip" data-testid="cf-pause" onClick={togglePause} aria-label="일시정지" title="일시정지 (Esc)">
             <Pause size={17} />
           </button>
           {screen === 'run' && <span className="cf-score" ref={hudRef('score')} />}
@@ -713,7 +713,7 @@ const CometFlailApp: React.FC = () => {
 
         <div className="cf-combo" ref={hudRef('combo')} data-show="false">
           <strong ref={hudRef('comboN')} />
-          <span>连星</span>
+          <span>연성</span>
         </div>
       </div>
 
@@ -724,13 +724,13 @@ const CometFlailApp: React.FC = () => {
             <strong>{encounter.title}</strong>
           </div>
           <div className="cf-banner cf-cleared" ref={hudRef('cleared')} data-show="false">
-            <strong>清场</strong>
+            <strong>전멸</strong>
           </div>
         </>
       )}
 
       {screen === 'tutorial' && overlay === 'none' && (
-        <aside className="cf-guide" aria-label="实战带教">
+        <aside className="cf-guide" aria-label="실전 튜토리얼">
           {tutorialStep < TUTORIAL_DONE ? (
             <>
               <div className="cf-guide-text" aria-live="polite">
@@ -758,24 +758,24 @@ const CometFlailApp: React.FC = () => {
                   }}
                 >
                   <Play size={15} />
-                  <span>{demoing ? '停止示范' : '示范'}</span>
+                  <span>{demoing ? '시범 중지' : '시범'}</span>
                 </button>
                 <button type="button" className="cf-btn cf-quiet" data-testid="cf-skip" onClick={finishTutorial}>
                   <Wind size={15} />
-                  <span>跳过</span>
+                  <span>건너뛰기</span>
                 </button>
               </div>
             </>
           ) : (
             <>
               <div className="cf-guide-text">
-                <strong>可以出阵了</strong>
-                <p>另有两招：{touch ? '「踏步」闪开红色预警；蓄满后「星坠」砸向一片。' : '空格或右键踏步闪开红色预警；蓄满后按 E 星坠砸向指针处。'}</p>
+                <strong>출진할 준비가 되었습니다</strong>
+                <p>두 가지 기술이 더 있습니다:{touch ? '「스텝」으로 붉은 경고를 피하고, 가득 차면 「별 낙하」로 한 구역을 내리찍으세요.' : 'Space나 우클릭 스텝으로 붉은 경고를 피하고, 가득 차면 E로 별 낙하를 포인터 위치에 내리찍으세요.'}</p>
               </div>
               <div className="cf-guide-actions">
                 <button type="button" className="cf-btn cf-primary" onClick={finishTutorial}>
                   <Swords size={16} />
-                  <span>开始夜巡</span>
+                  <span>야경 시작</span>
                 </button>
               </div>
             </>
@@ -786,8 +786,8 @@ const CometFlailApp: React.FC = () => {
       {touch && inGame && overlay === 'none' && <TouchControls input={inputRef.current} audio={audioRef} ultRef={hudRef('ultTouch')} />}
 
       {overlay === 'boon' && (
-        <Dialog label="选择星赋">
-          <h2>拾取一道星赋</h2>
+        <Dialog label="별의 재능 선택">
+          <h2>별의 재능 하나 줍기</h2>
           <div className="cf-boons">
             {offers.map((id) => {
               const Icon = BOON_ICONS[id];
@@ -799,7 +799,7 @@ const CometFlailApp: React.FC = () => {
                   </span>
                   <strong>{BOON_DEFS[id].name}</strong>
                   <span className="cf-boon-text">{BOON_DEFS[id].text}</span>
-                  {have > 0 && <small>叠至 {have + 1} 层</small>}
+                  {have > 0 && <small>중첩 {have + 1} 층</small>}
                 </button>
               );
             })}
@@ -808,78 +808,78 @@ const CometFlailApp: React.FC = () => {
       )}
 
       {overlay === 'pause' && (
-        <Dialog label="暂停">
-          <h2>暂停</h2>
+        <Dialog label="일시정지">
+          <h2>일시정지</h2>
           <Controls touch={touch} />
           <div className="cf-actions cf-menu">
             <button type="button" className="cf-btn cf-primary" autoFocus onClick={togglePause}>
               <Play size={17} />
-              <span>继续</span>
+              <span>계속</span>
             </button>
             <button type="button" className="cf-btn" onClick={openHandbook}>
               <BookOpen size={16} />
-              <span>手册</span>
+              <span>설명서</span>
             </button>
             <button type="button" className="cf-btn" onClick={startTutorial}>
               <GraduationCap size={16} />
-              <span>实战带教</span>
+              <span>실전 튜토리얼</span>
             </button>
             <button type="button" className="cf-btn" onClick={toTitle}>
               <House size={16} />
-              <span>回到标题</span>
+              <span>타이틀로 돌아가기</span>
             </button>
           </div>
         </Dialog>
       )}
 
       {overlay === 'handbook' && (
-        <Dialog label="手册" onClose={closeHandbook}>
-          <h2>夜巡手册</h2>
+        <Dialog label="설명서" onClose={closeHandbook}>
+          <h2>야경 설명서</h2>
           <Controls touch={touch} />
-          <h3>抡、掷、接</h3>
-          <p>按住抡星，焰色由金到橙再到青白，威力与射程随之增长。星转进金色弧段时松手是「顺势」：伤害大增，青白焰的出手能击碎虎牌与石甲。</p>
-          <p>飞出的星会自行收回，也可再按一下提前收链。星将到手的一瞬再按住是「接星」，带着热度直接开抡。</p>
-          <h3>敌人</h3>
+          <h3>휘두르고, 던지고, 받기</h3>
+          <p>누르고 있으면 별을 휘두르며, 불꽃 색이 금색에서 주황, 청백색으로 바뀌고 위력과 사거리도 함께 커집니다. 별이 금색 호 구간에 들어갈 때 손을 떼면 「기세」: 피해가 크게 늘고, 청백색 불꽃 투척은 호랑이 방패와 석갑을 부숩니다.</p>
+          <p>날아간 별은 스스로 돌아오며, 한 번 더 눌러 미리 사슬을 거둘 수도 있습니다. 별이 막 손에 닿는 순간 다시 누르면 「별 받기」로, 열기를 유지한 채 바로 휘두르기 시작합니다.</p>
+          <h3>적</h3>
           <ul>
-            <li>焚灯鬼挨一击就变成飞出去的炸弹，朝人堆里打。</li>
-            <li>虎牌力士正面格挡，绕后、让回收的星从背后扫，或用青白焰顺势砸开。</li>
-            <li>鸮首弓手的箭和天狗吐出的蚀珠都能用星弹回去。</li>
-            <li>石狮冲撞撞上台边会晕眩；天狗连扑三次后会力竭。</li>
+            <li>불등 귀신은 한 대 맞으면 날아가는 폭탄이 되니 사람 무리 속으로 쳐 보내세요.</li>
+            <li>호랑이 방패 역사는 정면을 막습니다. 뒤로 돌거나, 돌아오는 별로 등 뒤를 쓸거나, 청백색 불꽃의 기세로 부수세요.</li>
+            <li>올빼미 머리 궁수의 화살과 천구가 뱉는 월식 구슬은 별로 되받아칠 수 있습니다.</li>
+            <li>석사자는 돌진하다 무대 가장자리에 부딪히면 기절하고, 천구는 세 번 덮친 뒤 기진합니다.</li>
           </ul>
           <div className="cf-actions cf-menu">
             <button type="button" className="cf-btn cf-primary" autoFocus onClick={closeHandbook}>
               <X size={16} />
-              <span>合上手册</span>
+              <span>설명서 닫기</span>
             </button>
           </div>
         </Dialog>
       )}
 
       {(overlay === 'victory' || overlay === 'defeat') && summary && (
-        <Dialog label={summary.victory ? '胜利' : '落败'} tone={summary.victory ? 'dawn' : 'dusk'}>
-          <h2 className="cf-end">{summary.victory ? '月出' : '星熄'}</h2>
-          <p className="cf-end-line">{summary.victory ? '天狗吐出了月亮，山河重新亮起。' : `止步于「${ENCOUNTERS[summary.encounter].title}」。`}</p>
+        <Dialog label={summary.victory ? '승리' : '패배'} tone={summary.victory ? 'dawn' : 'dusk'}>
+          <h2 className="cf-end">{summary.victory ? '달이 뜸' : '별이 꺼짐'}</h2>
+          <p className="cf-end-line">{summary.victory ? '천구가 달을 토해 냈고, 산하가 다시 밝아졌습니다.' : `멈춘 곳 「${ENCOUNTERS[summary.encounter].title}」。`}</p>
           <dl className="cf-stats">
             <div>
-              <dt>得分{summary.record ? '（新纪录）' : ''}</dt>
+              <dt>점수{summary.record ? '(신기록)' : ''}</dt>
               <dd>{summary.score.toLocaleString('zh-CN')}</dd>
             </div>
             <div>
-              <dt>击破</dt>
+              <dt>격파</dt>
               <dd>{summary.kills}</dd>
             </div>
             <div>
-              <dt>最长连星</dt>
+              <dt>최장 연성</dt>
               <dd>{summary.bestCombo}</dd>
             </div>
             <div>
-              <dt>顺势 / 接星</dt>
+              <dt>기세 / 별 받기</dt>
               <dd>
                 {summary.perfects} / {summary.catches}
               </dd>
             </div>
             <div>
-              <dt>用时</dt>
+              <dt>소요 시간</dt>
               <dd>{formatTime(summary.time)}</dd>
             </div>
           </dl>
@@ -887,16 +887,16 @@ const CometFlailApp: React.FC = () => {
             {!summary.victory && checkpoint && (
               <button type="button" className="cf-btn cf-primary" autoFocus onClick={resumeRun}>
                 <RotateCcw size={16} />
-                <span>从本阵再战</span>
+                <span>이 진영에서 재도전</span>
               </button>
             )}
             <button type="button" className={`cf-btn ${summary.victory || !checkpoint ? 'cf-primary' : ''}`} onClick={() => startRun(difficulty)}>
               <Swords size={16} />
-              <span>重新开局</span>
+              <span>새로 시작</span>
             </button>
             <button type="button" className="cf-btn" onClick={toTitle}>
               <House size={16} />
-              <span>回到标题</span>
+              <span>타이틀로 돌아가기</span>
             </button>
           </div>
         </Dialog>
@@ -939,16 +939,16 @@ const Dialog: React.FC<{ label: string; tone?: 'dawn' | 'dusk'; onClose?: () => 
 const Controls: React.FC<{ touch: boolean }> = ({ touch }) => {
   const rows: Array<[string, string]> = touch
     ? [
-        ['走动', '左下摇杆'],
-        ['抡星与掷星', '按住「抡星」，拖动定向，抬手掷出'],
-        ['踏步', '「踏步」键'],
-        ['星坠', '蓄满后点「星坠」'],
+        ['이동', '왼쪽 아래 조이스틱'],
+        ['별 휘두르기와 던지기', '「별 휘두르기」를 누른 채 드래그로 방향을 잡고 손을 떼 던지세요'],
+        ['스텝', '「스텝」 키'],
+        ['별 낙하', '가득 차면 「별 낙하」 누르기'],
       ]
     : [
-        ['走动', 'W A S D / 方向键'],
-        ['抡星与掷星', '按住左键，松开掷向指针'],
-        ['踏步', '空格 / 右键'],
-        ['星坠', '蓄满后按 E 或 Q'],
+        ['이동', 'W A S D / 방향키'],
+        ['별 휘두르기와 던지기', '왼쪽 버튼을 누르고 있다가 떼면 포인터 쪽으로 던집니다'],
+        ['스텝', 'Space / 우클릭'],
+        ['별 낙하', '가득 차면 E 또는 Q'],
       ];
   return (
     <dl className="cf-controls">
@@ -1037,7 +1037,7 @@ const TouchControls: React.FC<{ input: InputHub; audio: React.RefObject<CometAud
       <div
         className="cf-stick"
         role="application"
-        aria-label="移动摇杆"
+        aria-label="조이스틱 이동"
         onPointerDown={(e) => {
           capture(e);
           const r = e.currentTarget.getBoundingClientRect();
@@ -1053,7 +1053,7 @@ const TouchControls: React.FC<{ input: InputHub; audio: React.RefObject<CometAud
       <button
         type="button"
         className="cf-pad cf-pad-whirl"
-        aria-label="抡星"
+        aria-label="별 휘두르기"
         onPointerDown={(e) => {
           capture(e);
           whirl.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -1065,24 +1065,24 @@ const TouchControls: React.FC<{ input: InputHub; audio: React.RefObject<CometAud
         onPointerCancel={endWhirl}
       >
         <i ref={aimKnob} />
-        <span>抡星</span>
+        <span>별 휘두르기</span>
       </button>
       <button
         type="button"
         className="cf-pad cf-pad-dash"
-        aria-label="踏步"
+        aria-label="스텝"
         onPointerDown={(e) => {
           capture(e);
           input.dash();
         }}
       >
         <Footprints size={20} />
-        <span>踏步</span>
+        <span>스텝</span>
       </button>
       <button
         type="button"
         className="cf-pad cf-pad-ult"
-        aria-label="星坠"
+        aria-label="별 낙하"
         ref={ultRef}
         onPointerDown={(e) => {
           capture(e);
@@ -1090,7 +1090,7 @@ const TouchControls: React.FC<{ input: InputHub; audio: React.RefObject<CometAud
         }}
       >
         <Star size={20} />
-        <span>星坠</span>
+        <span>별 낙하</span>
       </button>
     </div>
   );

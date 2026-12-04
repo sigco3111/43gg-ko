@@ -46,18 +46,18 @@ export const GuideModal: React.FC<GuideModalProps> = ({ onClose }) => {
               id="ink-blade-guide-title"
               className="text-lg font-bold tracking-tight text-[#1C1917] whitespace-nowrap"
             >
-              剑谱心法
+              검보 심법
             </h2>
             <div
               role="tablist"
-              aria-label="剑谱章节"
+              aria-label="검보 장"
               className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#E6E0D3]"
             >
               {(
                 [
-                  ['mechanics', '核心招式'],
-                  ['enemies', '敌阵图谱'],
-                  ['boons', '刀铭秘传'],
+                  ['mechanics', '핵심 초식'],
+                  ['enemies', '적진 도감'],
+                  ['boons', '도명 비전'],
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -80,7 +80,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ onClose }) => {
 
           <button
             type="button"
-            aria-label="关闭剑谱"
+            aria-label="검보 닫기"
             onClick={onClose}
             className="w-8 h-8 rounded-md bg-white hover:bg-[#EFECE5] border border-[#D6D0C4] flex items-center justify-center text-[#1C1917] cursor-pointer focus:outline-none focus-visible:border-[#C2410C] shrink-0"
           >
@@ -94,43 +94,43 @@ export const GuideModal: React.FC<GuideModalProps> = ({ onClose }) => {
             <div className="space-y-4 text-sm leading-relaxed text-[#292524]">
               <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
                 <h3 className="font-bold text-[#1C1917] mb-1">
-                  疾斩与一闪刷新（左键点击 / J 键）
+                  질참과 일섬 갱신 (좌클릭 / J 키)
                 </h3>
                 <p className="text-[#57534E]">
-                  朝准星方向化作墨光瞬身突进并斩击沿途所有敌军。凡凭疾斩直接
-                  <strong className="text-[#C2410C] font-semibold"> 击杀任一敌人 </strong>
-                  或
-                  <strong className="text-[#C2410C] font-semibold"> 破除敌方重盾</strong>
-                  ，疾斩冷却将瞬间清零并回复心眼锋芒，实现行云流水的连续一闪收割。
+                  조준 방향으로 먹빛이 되어 순간이동하며 경로의 모든 적을 벱니다. 질참으로 직접
+                  <strong className="text-[#C2410C] font-semibold"> 적 하나를 처치하거나 </strong>
+                  또는
+                  <strong className="text-[#C2410C] font-semibold"> 적의 중방패를 부수면</strong>
+                  질참 쿨다운이 즉시 초기화되고 심안 칼끝이 회복되어, 물 흐르듯 이어지는 연속 일섬으로 수확할 수 있습니다.
                 </p>
               </div>
 
               <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
                 <h3 className="font-bold text-[#1C1917] mb-1">
-                  心眼慢镜（长按左键 / 长按 J 键松开出刀）
+                  심안 슬로모션 (좌클릭 길게 / J 키 길게 후 떼면 베기)
                 </h3>
                 <p className="text-[#57534E]">
-                  疾斩就绪时长按攻击键可消耗「心眼锋芒」令全场时间减缓至四分之一，同时标出刀路终点与可斩杀目标（朱砂圆环为必中，虚线灰环为被正面重盾阻挡），松开按键即刻出刀。
+                  질참이 준비되었을 때 공격 키를 길게 누르면 「심안 칼끝」을 소모해 전장 시간을 4분의 1로 늦추고, 칼길 끝과 벨 수 있는 대상을 표시합니다 (주사색 고리는 확정 명중, 점선 회색 고리는 정면 중방패에 막힘). 키를 떼면 즉시 베어 냅니다.
                 </p>
               </div>
 
               <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
                 <h3 className="font-bold text-[#1C1917] mb-1">
-                  刹那弹反与踏影（右键 / Space / K 键）
+                  찰나 패링과 그림자 밟기 (우클릭 / Space / K 키)
                 </h3>
                 <p className="text-[#57534E]">
-                  展开金色护身剑围并向移动方向轻踏一步（可穿过玄甲卫绕至其背后）。剑围展开瞬间若迎上敌方弩箭、火雷或近战红光突刺，即触发
-                  <strong className="text-[#D97706] font-semibold"> 刹那弹反</strong>
-                  ：将箭矢倍速奉还破甲杀敌、震晕近战袭击者，并立即刷新疾斩冷却。
+                  금색 호신 검진을 펼치며 이동 방향으로 한 걸음 가볍게 내딛습니다 (현갑위를 통과해 등 뒤로 돌 수 있음). 검진이 펼쳐지는 순간 적의 석궁 화살, 화뢰, 근접 붉은 빛 찌르기와 맞으면
+                  <strong className="text-[#D97706] font-semibold"> 찰나 패링</strong>
+                  이 발동합니다. 화살을 배속으로 돌려보내 갑옷을 부수고 적을 처치하며, 근접 공격자를 기절시키고 즉시 질참 쿨다운을 갱신합니다.
                 </p>
               </div>
 
               <div className="p-4 rounded-lg bg-white border border-[#E4DFD5]">
                 <h3 className="font-bold text-[#1C1917] mb-1">
-                  庭院机关与火药瓮
+                  뜰 장치와 화약 항아리
                 </h3>
                 <p className="text-[#57534E]">
-                  石柱可阻挡弩手视线；挥刀掠过庭院中的朱红「火药瓮」可将其引爆，大范围轰碎敌群的玄甲重盾并触发连锁爆炸。
+                  돌기둥은 석궁수의 시선을 막고, 칼을 휘둘러 지나가며 뜰의 주홍 「화약 항아리」를 터뜨리면 넓은 범위에서 적 무리의 현갑 중방패를 부수고 연쇄 폭발을 일으킵니다.
                 </p>
               </div>
             </div>
@@ -155,7 +155,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ onClose }) => {
                       </span>
                     </div>
                     <span className="text-xs text-[#78716C] font-mono-num whitespace-nowrap">
-                      气血 {e.maxHp} · {e.roleLabel}
+                      체력 {e.maxHp} · {e.roleLabel}
                     </span>
                   </div>
                   <p className="text-xs text-[#57534E] leading-relaxed">

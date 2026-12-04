@@ -159,14 +159,14 @@ test('supports all 11 rule modules in local match initialization and first steps
 
 test('seat roster helpers support any n humans + m bots within 2..6 players', () => {
   let seats: SeatConfig[] = [
-    { isBot: false, name: '山人' },
+    { isBot: false, name: '산인' },
     { isBot: true, botLevel: 'NORMAL' },
   ];
 
   // Floor swap: reducing bots at total 2 converts bot into human (2 humans + 0 bots)
   seats = adjustBotCount(seats, -1, 'NORMAL');
   assert.deepEqual(summarizeSeatCounts(seats), { total: 2, humans: 2, bots: 0 });
-  assert.equal(formatSeatSummary(seats), '2 真人同屏');
+  assert.equal(formatSeatSummary(seats), '2 사람 한 화면');
 
   // Adding humans up to 6
   for (let i = 0; i < 4; i++) seats = adjustHumanCount(seats, 1, 'NORMAL');
@@ -180,33 +180,33 @@ test('seat roster helpers support any n humans + m bots within 2..6 players', ()
   assert.deepEqual(summarizeSeatCounts(seats), { total: 6, humans: 5, bots: 1 });
   assert.equal(seats[5].isBot, true);
   assert.equal(seats[5].botLevel, 'HARD');
-  assert.equal(formatSeatSummary(seats), '5 真人 · 1 电脑');
+  assert.equal(formatSeatSummary(seats), '5 사람 · 1 컴퓨터');
 
   // Reducing humans below 6 removes human seats until floor 2, then swaps to bots
   for (let i = 0; i < 5; i++) seats = adjustHumanCount(seats, -1, 'EASY');
   assert.deepEqual(summarizeSeatCounts(seats), { total: 2, humans: 0, bots: 2 });
-  assert.equal(formatSeatSummary(seats), '2 电脑观战');
+  assert.equal(formatSeatSummary(seats), '2 컴퓨터 관전');
 
   // Toggle individual seat preserves index and assigns sensible default name/level
   const toggled = toggleSeatType(seats, 1, 'NORMAL');
   assert.equal(toggled[0].isBot, true);
   assert.equal(toggled[1].isBot, false);
-  assert.equal(toggled[1].name, '山人');
+  assert.equal(toggled[1].name, '산인');
 
   // Resolve seats validates boundaries and assigns unique colors and default names
   assert.throws(() => resolveLocalSeats([{ isBot: false }]));
   assert.throws(() => resolveLocalSeats(Array.from({ length: 7 }, () => ({ isBot: false }))));
   const resolved = resolveLocalSeats([
-    { isBot: false, name: '小明' },
+    { isBot: false, name: '민수' },
     { isBot: true, botLevel: 'EASY' },
     { isBot: false, name: '' },
     { isBot: true, botLevel: 'HARD' },
   ]);
   assert.equal(resolved.length, 4);
-  assert.equal(resolved[0].displayName, '小明');
-  assert.equal(resolved[1].displayName, '电脑 1 (轻松)');
-  assert.equal(resolved[2].displayName, '玩家 2');
-  assert.equal(resolved[3].displayName, '电脑 2 (宗师)');
+  assert.equal(resolved[0].displayName, '민수');
+  assert.equal(resolved[1].displayName, '컴퓨터 1 (쉬움)');
+  assert.equal(resolved[2].displayName, '플레이어 2');
+  assert.equal(resolved[3].displayName, '컴퓨터 2 (마스터)');
   assert.equal(new Set(resolved.map((s) => s.color)).size, 4);
 });
 
@@ -215,7 +215,7 @@ test('simulates a complete mixed 2 humans + 1 bot local match and enforces turn 
   let match = createLocalFcMatch(
     {
       seats: [
-        { isBot: false, name: '小明' },
+        { isBot: false, name: '민수' },
         { isBot: false, name: '小红' },
         { isBot: true, botLevel: 'EASY' },
       ],

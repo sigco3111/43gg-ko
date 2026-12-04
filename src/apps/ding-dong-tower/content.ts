@@ -43,8 +43,8 @@ export const DIFFICULTY_ORDER: ReadonlyArray<Difficulty> = ['casual', 'standard'
 export const DIFFICULTY_DEFS: Readonly<Record<Difficulty, DifficultyDef>> = {
   casual: {
     id: 'casual',
-    name: '轻松',
-    blurb: '客流慢、大家脾气好，六颗信誉心。适合第一次开门。',
+    name: '쉬움',
+    blurb: '손님이 느리고 모두 성격이 좋으며 평판 하트는 여섯 개입니다. 처음 문을 열 때 알맞습니다.',
     cars: 2,
     floors: 5,
     maxCars: 4,
@@ -57,8 +57,8 @@ export const DIFFICULTY_DEFS: Readonly<Record<Difficulty, DifficultyDef>> = {
   },
   standard: {
     id: 'standard',
-    name: '标准',
-    blurb: '早午晚三波高峰照常轰炸，五颗信誉心。',
+    name: '표준',
+    blurb: '아침·점심·저녁 세 번의 피크가 평소처럼 몰아치며 평판 하트는 다섯 개입니다.',
     cars: 2,
     floors: 6,
     maxCars: 4,
@@ -71,8 +71,8 @@ export const DIFFICULTY_DEFS: Readonly<Record<Difficulty, DifficultyDef>> = {
   },
   hard: {
     id: 'hard',
-    name: '硬核',
-    blurb: '客流翻倍、耐心更短，四颗心，小费也更高。',
+    name: '하드코어',
+    blurb: '손님은 두 배, 인내심은 더 짧고 하트는 네 개, 팁도 더 높습니다.',
     cars: 2,
     floors: 7,
     maxCars: 4,
@@ -105,8 +105,8 @@ export const PASSENGER_KINDS: ReadonlyArray<PassengerKind> = ['worker', 'courier
 export const PASSENGER_DEFS: Readonly<Record<PassengerKind, PassengerDef>> = {
   worker: {
     kind: 'worker',
-    name: '上班族',
-    blurb: '脾气最好，人也最多。',
+    name: '직장인',
+    blurb: '성격이 가장 좋고 사람도 가장 많습니다.',
     patience: 26,
     tip: 10,
     slots: 1,
@@ -115,8 +115,8 @@ export const PASSENGER_DEFS: Readonly<Record<PassengerKind, PassengerDef>> = {
   },
   courier: {
     kind: 'courier',
-    name: '外卖员',
-    blurb: '等不了几秒，但小费给得最痛快。',
+    name: '배달원',
+    blurb: '몇 초도 못 기다리지만 팁은 가장 시원하게 줍니다.',
     patience: 13,
     tip: 30,
     slots: 1,
@@ -125,8 +125,8 @@ export const PASSENGER_DEFS: Readonly<Record<PassengerKind, PassengerDef>> = {
   },
   boss: {
     kind: 'boss',
-    name: '老板',
-    blurb: '不拼梯：只上空轿厢。小费丰厚，气走了扣两颗心。',
+    name: '사장님',
+    blurb: '합승 안 함: 빈 칸에만 탑니다. 팁은 두둑하고, 화나서 떠나면 하트가 둘 깎입니다.',
     patience: 21,
     tip: 46,
     slots: 1,
@@ -135,8 +135,8 @@ export const PASSENGER_DEFS: Readonly<Record<PassengerKind, PassengerDef>> = {
   },
   mover: {
     kind: 'mover',
-    name: '搬家工',
-    blurb: '扛着纸箱占两个名额。',
+    name: '이삿짐 일꾼',
+    blurb: '종이상자를 메고 두 자리를 차지합니다.',
     patience: 30,
     tip: 26,
     slots: 2,
@@ -165,15 +165,15 @@ export const UPGRADE_IDS: ReadonlyArray<UpgradeId> = [
 ];
 
 export const UPGRADE_DEFS: Readonly<Record<UpgradeId, UpgradeDef>> = {
-  shaft: { id: 'shaft', name: '加装电梯', desc: '多一部电梯井（最多四部）。', max: 2 },
-  speed: { id: 'speed', name: '高速曳引', desc: '电梯速度 +18%。', max: 4 },
-  capacity: { id: 'capacity', name: '宽敞轿厢', desc: '每部电梯多载 1 人。', max: 3 },
-  door: { id: 'door', name: '感应快门', desc: '开关门与上下客都快一截。', max: 3 },
-  patience: { id: 'patience', name: '中央空调', desc: '所有乘客的耐心 +18%。', max: 3 },
-  tips: { id: 'tips', name: '扫码打赏', desc: '全部小费 +25%。', max: 4 },
-  chain: { id: 'chain', name: '顺路红包', desc: '同乘一梯的人越多，红包越厚。', max: 3 },
-  auto: { id: 'auto', name: '智能调度', desc: '空闲的电梯会自己去接最着急的乘客。', max: 1 },
-  rep: { id: 'rep', name: '危机公关', desc: '立刻补回 1 点信誉。', max: 99 },
+  shaft: { id: 'shaft', name: '엘리베이터 증설', desc: '엘리베이터 샤프트 하나 추가 (최대 네 대).', max: 2 },
+  speed: { id: 'speed', name: '고속 권상기', desc: '엘리베이터 속도 +18%.', max: 4 },
+  capacity: { id: 'capacity', name: '넓은 승강기', desc: '엘리베이터마다 1명 더 탑승합니다.', max: 3 },
+  door: { id: 'door', name: '감응 셔터', desc: '문 여닫기와 승하차가 한결 빨라집니다.', max: 3 },
+  patience: { id: 'patience', name: '중앙 에어컨', desc: '모든 승객의 인내심 +18%.', max: 3 },
+  tips: { id: 'tips', name: 'QR 팁', desc: '모든 팁 +25%.', max: 4 },
+  chain: { id: 'chain', name: '가는 길 보너스', desc: '한 엘리베이터에 탄 사람이 많을수록 보너스가 두둑합니다.', max: 3 },
+  auto: { id: 'auto', name: '스마트 배차', desc: '놀고 있는 엘리베이터가 알아서 가장 급한 승객에게 갑니다.', max: 1 },
+  rep: { id: 'rep', name: '위기 홍보', desc: '즉시 평판 1점을 채웁니다.', max: 99 },
 };
 
 export type DayPhase = 'morning' | 'noon' | 'evening' | 'overtime';
@@ -284,32 +284,32 @@ export interface DayEventDef {
 export const DAY_EVENTS: ReadonlyArray<DayEventDef> = [
   {
     id: 'lobby-rush',
-    name: '大堂排队',
-    blurb: '一拨人同时涌进大堂。',
+    name: '로비 줄서기',
+    blurb: '한 무리가 동시에 로비로 몰려듭니다.',
     waves: [{ count: 6, from: 'lobby', to: 'random', kind: 'worker', spread: 3 }],
   },
   {
     id: 'rooftop-party',
-    name: '天台派对',
-    blurb: '顶楼开派对，电梯要往最高层送人。',
+    name: '옥상 파티',
+    blurb: '꼭대기 층에서 파티가 열려 엘리베이터가 최고층까지 사람을 실어 날라야 합니다.',
     waves: [{ count: 5, from: 'random', to: 'top', kind: 'worker', spread: 3 }],
   },
   {
     id: 'parcel-wave',
-    name: '快递高峰',
-    blurb: '一串外卖员冲进楼里，个个火急火燎。',
+    name: '택배 피크',
+    blurb: '배달원 한 무리가 건물로 뛰어들고, 모두 몹시 급합니다.',
     waves: [{ count: 4, from: 'random', to: 'random', kind: 'courier', spread: 3 }],
   },
   {
     id: 'vip-visit',
-    name: '贵宾来访',
-    blurb: '两位老板从大堂上楼，各自要独享一梯。',
+    name: 'VIP 방문',
+    blurb: '사장님 두 분이 로비에서 올라가며 각자 엘리베이터를 독차지하려 합니다.',
     waves: [{ count: 2, from: 'lobby', to: 'top', kind: 'boss', spread: 2 }],
   },
   {
     id: 'moving-day',
-    name: '搬家日',
-    blurb: '搬家工扛着纸箱来了，每个占两个名额。',
+    name: '이삿날',
+    blurb: '이삿짐 일꾼들이 종이상자를 메고 오는데 각자 두 자리를 차지합니다.',
     waves: [{ count: 3, from: 'random', to: 'random', kind: 'mover', spread: 4 }],
   },
 ];
@@ -323,16 +323,16 @@ export interface FloorTheme {
 }
 
 export const FLOOR_THEMES: ReadonlyArray<FloorTheme> = [
-  { id: 'lobby', name: '大堂', wall: '#f3d9b8', trim: '#c9853f', accent: '#e0563b' },
-  { id: 'cafe', name: '咖啡厅', wall: '#f6e3c5', trim: '#9c6b43', accent: '#3f9c8f' },
-  { id: 'office', name: '办公室', wall: '#dfe8ee', trim: '#6d8ba3', accent: '#3d6fb8' },
-  { id: 'gym', name: '健身房', wall: '#e6e0f2', trim: '#7a63b8', accent: '#e8567f' },
-  { id: 'flat', name: '公寓', wall: '#f7dfd6', trim: '#c9785f', accent: '#e9a23b' },
-  { id: 'books', name: '书店', wall: '#e9e1cf', trim: '#7c6248', accent: '#b5443c' },
-  { id: 'clinic', name: '诊所', wall: '#dff0ec', trim: '#4f9c8f', accent: '#e2574c' },
-  { id: 'studio', name: '录音棚', wall: '#e3e0f0', trim: '#5b55a8', accent: '#f0a93a' },
-  { id: 'gallery', name: '画廊', wall: '#f2f0ea', trim: '#8b8474', accent: '#d2452f' },
-  { id: 'bar', name: '天台酒吧', wall: '#f4dccf', trim: '#b0596b', accent: '#2fb7a8' },
+  { id: 'lobby', name: '로비', wall: '#f3d9b8', trim: '#c9853f', accent: '#e0563b' },
+  { id: 'cafe', name: '카페', wall: '#f6e3c5', trim: '#9c6b43', accent: '#3f9c8f' },
+  { id: 'office', name: '사무실', wall: '#dfe8ee', trim: '#6d8ba3', accent: '#3d6fb8' },
+  { id: 'gym', name: '헬스장', wall: '#e6e0f2', trim: '#7a63b8', accent: '#e8567f' },
+  { id: 'flat', name: '아파트', wall: '#f7dfd6', trim: '#c9785f', accent: '#e9a23b' },
+  { id: 'books', name: '서점', wall: '#e9e1cf', trim: '#7c6248', accent: '#b5443c' },
+  { id: 'clinic', name: '진료소', wall: '#dff0ec', trim: '#4f9c8f', accent: '#e2574c' },
+  { id: 'studio', name: '녹음실', wall: '#e3e0f0', trim: '#5b55a8', accent: '#f0a93a' },
+  { id: 'gallery', name: '갤러리', wall: '#f2f0ea', trim: '#8b8474', accent: '#d2452f' },
+  { id: 'bar', name: '옥상 바', wall: '#f4dccf', trim: '#b0596b', accent: '#2fb7a8' },
 ];
 
 const MIDDLE_THEMES = FLOOR_THEMES.filter((t) => t.id !== 'lobby' && t.id !== 'bar');
@@ -365,24 +365,24 @@ export interface TutorialStep {
 
 export const TUTORIAL_STEPS: ReadonlyArray<TutorialStep> = [
   {
-    title: '把电梯拖过去',
-    body: '有客人站在 3 楼等电梯。按住左边的电梯井，上下拖到 3 楼松手。',
-    hint: '也可以直接点一下楼层，让最近的空梯去接。',
+    title: '엘리베이터를 끌어 가세요',
+    body: '손님이 3층에서 엘리베이터를 기다립니다. 왼쪽 엘리베이터 샤프트를 누른 채 3층까지 위아래로 끌어 놓으세요.',
+    hint: '층을 한 번 눌러도 됩니다. 가장 가까운 빈 엘리베이터가 태우러 갑니다.',
   },
   {
-    title: '送人不用你管',
-    body: '客人上了车，电梯会自己把他们送到想去的楼层。小费越快越多。',
-    hint: '车里的客人越多，顺路红包越厚。',
+    title: '내려 주는 건 신경 쓰지 마세요',
+    body: '손님이 타면 엘리베이터가 알아서 원하는 층에 내려 줍니다. 빠를수록 팁이 많아집니다.',
+    hint: '엘리베이터 안에 손님이 많을수록 가는 길 보너스가 두둑합니다.',
   },
   {
-    title: '看头顶的圈',
-    body: '头顶的圈是耐心。圈空了，客人会气走，扣一颗信誉心。',
-    hint: '信誉归零就停业；一整天没人气走，会补回一颗心。',
+    title: '머리 위 원을 보세요',
+    body: '머리 위 원은 인내심입니다. 원이 비면 손님이 화나서 떠나고 평판 하트가 하나 깎입니다.',
+    hint: '평판이 0이 되면 폐업이며, 하루 종일 화나서 떠난 사람이 없으면 하트가 하나 채워집니다.',
   },
   {
-    title: '四种客人',
-    body: '外卖员最急但小费高；老板要独享一梯；搬家工占两个名额。',
-    hint: '把这两位送到，今天就可以正式开门了。',
+    title: '네 종류의 손님',
+    body: '배달원은 가장 급하지만 팁이 높고, 사장님은 엘리베이터를 독차지하려 하며, 이삿짐 일꾼은 두 자리를 차지합니다.',
+    hint: '이 두 분을 모셔다 드리면 오늘부터 정식으로 문을 열 수 있습니다.',
   },
 ];
 

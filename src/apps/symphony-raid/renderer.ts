@@ -1105,13 +1105,13 @@ export class SymphonyRaidRenderer {
         case 'backstab_crit':
           this.spawnSparkBurst3D(ev.x, ev.y, 12, 0xfde047, 3.0, 8.2, 1.15, 0.36);
           if (ev.value) {
-            this.spawnCallout2D(ev.x, ev.y, `背刺暴击 ${ev.value}!`, '#FDE047', 1.08, 2.4);
+            this.spawnCallout2D(ev.x, ev.y, `등 찌르기 치명타 ${ev.value}!`, '#FDE047', 1.08, 2.4);
           }
           break;
         case 'beam_reflect':
           this.spawnShockwave3D(ev.x, ev.y, 0xfbbf24, 0.7, 3.4, 0.42);
           this.spawnSparkBurst3D(ev.x, ev.y, 18, 0xfef08a, 3.5, 9.5, 1.25, 0.42);
-          this.spawnCallout2D(ev.x, ev.y, '圣盾折射!', '#FEF08A', 1.16, 2.2);
+          this.spawnCallout2D(ev.x, ev.y, '성방패 굴절!', '#FEF08A', 1.16, 2.2);
           break;
         case 'gate_split':
           this.spawnSparkBurst3D(ev.x, ev.y, 7, 0xf472b6, 2.0, 5.2, 0.9, 0.26);
@@ -1122,7 +1122,7 @@ export class SymphonyRaidRenderer {
           this.spawnCallout2D(
             ev.x,
             ev.y,
-            '双印同调 · 巨像破甲 ×2.0!',
+            '이중 인장 동조 · 거상 파갑 ×2.0!',
             '#FDE047',
             1.32,
             3.6,
@@ -1134,7 +1134,7 @@ export class SymphonyRaidRenderer {
           this.spawnCallout2D(
             ev.x,
             ev.y,
-            `${ev.value ?? 2}人同心分摊!`,
+            `${ev.value ?? 2}한마음 분담!`,
             '#6EE7B7',
             1.2,
             2.5,
@@ -1143,12 +1143,12 @@ export class SymphonyRaidRenderer {
         case 'causal_revive':
           this.spawnShockwave3D(ev.x, ev.y, 0x10b981, 0.6, 3.8, 0.58);
           this.spawnSparkBurst3D(ev.x, ev.y, 24, 0x6ee7b7, 2.4, 7.6, 1.25, 0.6);
-          this.spawnCallout2D(ev.x, ev.y, '逆命复苏!', '#6EE7B7', 1.24, 2.4);
+          this.spawnCallout2D(ev.x, ev.y, '역명 소생!', '#6EE7B7', 1.24, 2.4);
           break;
         case 'boss_phase_break':
           this.spawnShockwave3D(ev.x, ev.y, 0xf43f5e, 1.2, 8.6, 0.75);
           this.spawnSparkBurst3D(ev.x, ev.y, 38, 0xfb7185, 4.5, 13.0, 1.6, 0.72);
-          this.spawnCallout2D(ev.x, ev.y, '二阶段 · 万籁齐鸣!', '#FDA4AF', 1.36, 3.8);
+          this.spawnCallout2D(ev.x, ev.y, '2단계 · 만뢰 합창!', '#FDA4AF', 1.36, 3.8);
           break;
         case 'loop_rewind':
           this.spawnShockwave3D(500, 500, 0xfbbf24, 2.0, 11.2, 0.55);
@@ -1762,12 +1762,12 @@ export class SymphonyRaidRenderer {
         const label =
           seal.id === 'west'
             ? seal.occupied
-              ? '西印 · 已共鸣'
-              : '西印 · 待驻守'
+              ? '서쪽 인장 · 공명됨'
+              : '서쪽 인장 · 주둔 대기'
             : seal.occupied
-              ? '东印 · 已共鸣'
-              : '东印 · 待驻守';
-        ctx.font = '700 12px "Noto Sans SC", sans-serif';
+              ? '동쪽 인장 · 공명됨'
+              : '동쪽 인장 · 주둔 대기';
+        ctx.font = '700 12px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
         ctx.textAlign = 'center';
         ctx.lineWidth = 3;
         ctx.strokeStyle = 'rgba(7, 11, 20, 0.92)';
@@ -1788,9 +1788,9 @@ export class SymphonyRaidRenderer {
       );
       if (pt.visible) {
         const txt = safe
-          ? `同心分摊 (${soak.heroesInside}人就绪)`
-          : `集合分摊圣陨 (${soak.heroesInside}/2人)`;
-        ctx.font = '700 12.5px "Noto Sans SC", sans-serif';
+          ? `한마음 분담 (${soak.heroesInside}명 준비)`
+          : `성운 분담 집결 (${soak.heroesInside}/2명)`;
+        ctx.font = '700 12.5px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
         ctx.textAlign = 'center';
         ctx.lineWidth = 3.2;
         ctx.strokeStyle = 'rgba(7, 11, 20, 0.94)';
@@ -1808,8 +1808,8 @@ export class SymphonyRaidRenderer {
         simToWorldZ(boss.y),
       );
       if (pt.visible) {
-        const txt = `破甲硬直 ×2.0 (${boss.armorBrokenTimer.toFixed(1)}s)`;
-        ctx.font = '700 13px "Noto Sans SC", sans-serif';
+        const txt = `파갑 경직 ×2.0 (${boss.armorBrokenTimer.toFixed(1)}s)`;
+        ctx.font = '700 13px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
         ctx.textAlign = 'center';
         ctx.lineWidth = 3.5;
         ctx.strokeStyle = 'rgba(7, 11, 20, 0.95)';
@@ -1840,13 +1840,13 @@ export class SymphonyRaidRenderer {
       ctx.fillRect(bx, by, barW * Math.max(0, h.hp / h.maxHp), barH);
 
       const tag = h.downed
-        ? '灵体待复苏'
+        ? '영체 소생 대기'
         : h.isEcho
-          ? `第${h.slotIndex + 1}轨`
-          : '当世';
+          ? `제${h.slotIndex + 1}트랙`
+          : '현세';
       ctx.font = h.isEcho
-        ? '600 10.5px "Noto Sans SC", sans-serif'
-        : '700 11px "Noto Sans SC", sans-serif';
+        ? '600 10.5px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif'
+        : '700 11px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
       ctx.textAlign = 'center';
       ctx.lineWidth = 2.8;
       ctx.strokeStyle = 'rgba(7, 11, 20, 0.92)';
@@ -1862,7 +1862,7 @@ export class SymphonyRaidRenderer {
       if (!pt.visible) continue;
       ctx.save();
       ctx.globalAlpha = Math.min(1, (c.life / c.maxLife) * 1.45);
-      ctx.font = `700 ${Math.round(13.5 * c.scale)}px "Noto Sans SC", sans-serif`;
+      ctx.font = `700 ${Math.round(13.5 * c.scale)}px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
       ctx.textAlign = 'center';
       ctx.lineWidth = 3.2;
       ctx.strokeStyle = 'rgba(7, 11, 20, 0.94)';

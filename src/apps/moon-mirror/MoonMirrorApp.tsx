@@ -60,7 +60,7 @@ function sameAction(a: PuzzleAction | null, b: PuzzleAction): boolean {
 }
 
 function actionText(action: PuzzleAction): string {
-  return action.kind === 'rotate' ? '旋转银镜九十度' : '将银镜移到高亮位置';
+  return action.kind === 'rotate' ? '은거울을 90도 회전' : '은거울을 강조된 위치로 이동';
 }
 
 function MoonGardenEmblem() {
@@ -132,7 +132,7 @@ export default function MoonMirrorApp() {
   const [tutorialStep, setTutorialStep] = useState<TutorialStep>(
     !autostart && !save.tutorialCompleted ? 1 : null,
   );
-  const [notice, setNotice] = useState('点选一枚银镜，开始整理光路。');
+  const [notice, setNotice] = useState('은거울을 하나 선택해 빛길을 정리하세요.');
   const audioRef = useRef<MoonMirrorAudio | null>(null);
   const completionRef = useRef<string | null>(null);
   const attemptRef = useRef(0);
@@ -174,7 +174,7 @@ export default function MoonMirrorApp() {
     setPuzzle(createPuzzleState(LEVELS[safeIndex]));
     setHistory([]);
     clearInteraction();
-    setNotice('点选一枚银镜，开始整理光路。');
+    setNotice('은거울을 하나 선택해 빛길을 정리하세요.');
     setScreen('playing');
     setShowManual(false);
     setTutorialStep(withTutorial || (!save.tutorialCompleted && safeIndex === 0 && !autostart) ? 1 : null);
@@ -185,7 +185,7 @@ export default function MoonMirrorApp() {
     if (screen !== 'playing' || puzzle.status !== 'playing') return;
     const next = applyPuzzleAction(level, puzzle, action, difficulty);
     if (next === puzzle) {
-      setNotice('这里无法执行该动作，请选择高亮位置。');
+      setNotice('여기서는 이 동작을 할 수 없습니다. 강조된 위치를 선택하세요.');
       audioRef.current?.playError();
       return;
     }
@@ -193,7 +193,7 @@ export default function MoonMirrorApp() {
     setHistory((items) => [...items, puzzle].slice(-80));
     setPuzzle(next);
     clearInteraction();
-    setNotice(next.status === 'won' ? '所有花铃都已醒来。' : action.kind === 'rotate' ? '镜面已转动，光路重新汇流。' : '银镜已移位，检查新的光路。');
+    setNotice(next.status === 'won' ? '모든 꽃방울이 깨어났습니다.' : action.kind === 'rotate' ? '거울이 돌았고 빛길이 다시 합류합니다.' : '은거울이 옮겨졌습니다. 새 빛길을 확인하세요.');
     if (action.kind === 'rotate') audioRef.current?.playRotate();
     else audioRef.current?.playMove();
 
@@ -207,7 +207,7 @@ export default function MoonMirrorApp() {
   const undo = useCallback(() => {
     const previous = history[history.length - 1];
     if (!previous) {
-      setNotice('已经回到本关最初的状态。');
+      setNotice('이 스테이지의 처음 상태로 돌아왔습니다.');
       audioRef.current?.playError();
       return;
     }
@@ -215,7 +215,7 @@ export default function MoonMirrorApp() {
     setHistory((items) => items.slice(0, -1));
     clearInteraction();
     completionRef.current = null;
-    setNotice('已撤销上一步，步数与花铃状态一同恢复。');
+    setNotice('직전 동작을 취소했고 단계 수와 꽃방울 상태도 함께 복원되었습니다.');
     audioRef.current?.playSelect();
   }, [clearInteraction, history]);
 
@@ -280,7 +280,7 @@ export default function MoonMirrorApp() {
           setMoveMode(false);
           setPendingAction(rotateAction);
           setHoverAction(null);
-          setNotice('正在预演旋转，再点同一枚银镜或按确认执行。');
+          setNotice('회전 미리보기 중입니다. 같은 은거울을 다시 누르거나 확정 실행을 누르세요.');
           audioRef.current?.playSelect();
         }
       } else {
@@ -288,7 +288,7 @@ export default function MoonMirrorApp() {
         setMoveMode(false);
         setPendingAction(null);
         setHoverAction(null);
-        setNotice(piece.movable ? '可以旋转镜面，或进入移动模式。' : '这枚银镜位置固定，可以旋转镜面。');
+        setNotice(piece.movable ? '거울을 돌리거나 이동 모드로 들어갈 수 있습니다.' : '이 은거울은 위치가 고정되어 있어 거울만 돌릴 수 있습니다.');
         audioRef.current?.playSelect();
       }
       return;
@@ -302,7 +302,7 @@ export default function MoonMirrorApp() {
           if (sameAction(pendingAction, action)) commitAction(action);
           else {
             setPendingAction(action);
-            setNotice('正在预演移动，再点同一格或按确认执行。');
+            setNotice('이동 미리보기 중입니다. 같은 칸을 다시 누르거나 확정 실행을 누르세요.');
             audioRef.current?.playSelect();
           }
         } else {
@@ -311,7 +311,7 @@ export default function MoonMirrorApp() {
         return;
       }
     }
-    setNotice(moveMode ? '只能移到相邻的空格，虚线光圈标出了可行位置。' : '先点选一枚银镜。');
+    setNotice(moveMode ? '인접한 빈 칸으로만 이동할 수 있으며 점선 광환이 가능한 위치를 표시합니다.' : '먼저 은거울을 하나 선택하세요.');
   };
 
   const handleCellHover = (r: number, c: number) => {
@@ -332,7 +332,7 @@ export default function MoonMirrorApp() {
     if (hintsRemaining <= 0 || puzzle.status !== 'playing') return;
     const hint = getHint(level, puzzle);
     if (!hint) {
-      setNotice('当前光路较复杂，可以撤销几步或重开本关。');
+      setNotice('현재 빛길이 복잡합니다. 몇 단계 취소하거나 스테이지를 다시 시작하세요.');
       audioRef.current?.playError();
       return;
     }
@@ -343,7 +343,7 @@ export default function MoonMirrorApp() {
     if (tutorialStep === 1) {
       setSelectedPieceId('a');
       setTutorialStep(2);
-      setNotice('已选中金镜，下一步旋转它。');
+      setNotice('금거울이 선택되었습니다. 다음에 회전하세요.');
       audioRef.current?.playSelect();
       return;
     }
@@ -421,33 +421,33 @@ export default function MoonMirrorApp() {
     return (
       <main className="mm-app mm-title-screen">
         <header className="mm-title-nav">
-          <div className="mm-wordmark"><Moon size={20} /><span>月镜庭</span></div>
+          <div className="mm-wordmark"><Moon size={20} /><span>월경정</span></div>
           <div className="mm-nav-actions">
-            <button type="button" className="mm-text-button" onClick={() => setShowManual(true)}><BookOpen size={16} />观月手册</button>
-            <button type="button" className="mm-icon-button" onClick={() => setSave((previous) => ({ ...previous, muted: !previous.muted }))} aria-label={save.muted ? '开启声音' : '静音'} title={save.muted ? '开启声音' : '静音'}>{save.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
+            <button type="button" className="mm-text-button" onClick={() => setShowManual(true)}><BookOpen size={16} />달맞이 설명서</button>
+            <button type="button" className="mm-icon-button" onClick={() => setSave((previous) => ({ ...previous, muted: !previous.muted }))} aria-label={save.muted ? '소리 켜기' : '음소거'} title={save.muted ? '소리 켜기' : '음소거'}>{save.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
           </div>
         </header>
 
         <div className="mm-title-content">
           <section className="mm-hero">
             <div className="mm-hero-copy">
-              <p className="mm-kicker">光学机关解谜</p>
-              <h1>月镜庭</h1>
-              <p className="mm-hero-tagline">转动一束月光，<br />唤醒一座夜庭。</p>
-              <p className="mm-hero-description">推移银镜，折转光路。九座手工机关庭园，从第一面镜子到三色合光，每一次改变都清晰可见。</p>
+              <p className="mm-kicker">광학 장치 퍼즐</p>
+              <h1>월경정</h1>
+              <p className="mm-hero-tagline">달빛 한 줄기를 돌려<br />밤 정원 하나를 깨우세요.</p>
+              <p className="mm-hero-description">은거울을 밀고 빛길을 꺾으세요. 수제 장치 정원 아홉 곳, 첫 거울부터 3색 합광까지 모든 변화가 또렷하게 보입니다.</p>
               <div className="mm-hero-actions">
                 <button type="button" className="mm-primary-button mm-start-button" onClick={() => startLevel(continueIndex)} data-testid="start-game">
-                  <Play size={18} fill="currentColor" />{completedCount > 0 ? `继续 · ${LEVELS[continueIndex].name}` : '走进夜庭'}<ChevronRight size={18} />
+                  <Play size={18} fill="currentColor" />{completedCount > 0 ? `이어하기 · ${LEVELS[continueIndex].name}` : '밤 정원으로 들어가기'}<ChevronRight size={18} />
                 </button>
-                <button type="button" className="mm-secondary-button" onClick={() => startLevel(0, true)}><Sparkles size={17} />实战带教</button>
+                <button type="button" className="mm-secondary-button" onClick={() => startLevel(0, true)}><Sparkles size={17} />실전 튜토리얼</button>
               </div>
               <div className="mm-difficulty-picker">
-                <div className="mm-section-label"><span>游园节奏</span><span>{difficultyDef.description}</span></div>
-                <div className="mm-difficulty-options" role="group" aria-label="难度选择">
+                <div className="mm-section-label"><span>정원 산책 리듬</span><span>{difficultyDef.description}</span></div>
+                <div className="mm-difficulty-options" role="group" aria-label="난이도 선택">
                   {(Object.keys(DIFFICULTY_DEFS) as DifficultyTier[]).map((tier) => (
                     <button key={tier} type="button" aria-pressed={difficulty === tier} className={difficulty === tier ? 'is-active' : ''} onClick={() => selectDifficulty(tier)}>
                       <span>{DIFFICULTY_DEFS[tier].label}</span>
-                      <small>{tier === 'casual' ? '宽裕步数 · 三次提示' : tier === 'standard' ? '三步余量 · 一次提示' : '最优步数 · 无提示'}</small>
+                      <small>{tier === 'casual' ? '넉넉한 단계 · 힌트 세 번' : tier === 'standard' ? '여유 세 단계 · 힌트 한 번' : '최적 단계 · 힌트 없음'}</small>
                     </button>
                   ))}
                 </div>
@@ -458,8 +458,8 @@ export default function MoonMirrorApp() {
 
           <section className="mm-level-atlas" aria-labelledby="mm-atlas-title">
             <header>
-              <div><p className="mm-kicker">夜庭图册</p><h2 id="mm-atlas-title">九次月升</h2></div>
-              <span>已唤醒 {completedCount} / {LEVELS.length} 座</span>
+              <div><p className="mm-kicker">밤 정원 도감</p><h2 id="mm-atlas-title">아홉 번의 달 뜸</h2></div>
+              <span>깨운 정원 {completedCount} / {LEVELS.length} 곳</span>
             </header>
             {CHAPTERS.map((chapter) => (
               <div className="mm-chapter" key={chapter}>
@@ -470,11 +470,11 @@ export default function MoonMirrorApp() {
                     const record = save.records[item.id];
                     return (
                       <button key={item.id} type="button" className={`mm-level-card ${record ? 'is-complete' : ''}`} disabled={!unlocked} onClick={() => startLevel(item.index)} data-testid={`level-${item.index}`}>
-                        <span className="mm-level-number">第 {item.index + 1} 庭</span>
-                        <strong>{unlocked ? item.name : '尚未月升'}</strong>
-                        <span className="mm-level-subtitle">{unlocked ? item.subtitle : '唤醒前一座夜庭后解锁'}</span>
+                        <span className="mm-level-number">제 {item.index + 1} 정원</span>
+                        <strong>{unlocked ? item.name : '아직 달이 뜨지 않음'}</strong>
+                        <span className="mm-level-subtitle">{unlocked ? item.subtitle : '이전 밤 정원을 깨우면 해금됩니다'}</span>
                         <span className="mm-level-record">
-                          {!unlocked ? <><Lock size={14} />未解锁</> : record ? <><span className="mm-stars" aria-label={`${record.stars} 星`}>{[1, 2, 3].map((star) => <Star key={star} size={13} fill={star <= record.stars ? 'currentColor' : 'none'} className={star <= record.stars ? 'is-earned' : ''} />)}</span>最佳 {record.bestMoves} 步</> : <><Flower2 size={14} />等待点亮</>}
+                          {!unlocked ? <><Lock size={14} />잠김</> : record ? <><span className="mm-stars" aria-label={`${record.stars} 별`}>{[1, 2, 3].map((star) => <Star key={star} size={13} fill={star <= record.stars ? 'currentColor' : 'none'} className={star <= record.stars ? 'is-earned' : ''} />)}</span>최고 {record.bestMoves} 단계</> : <><Flower2 size={14} />점등 대기 중</>}
                         </span>
                       </button>
                     );
@@ -493,13 +493,13 @@ export default function MoonMirrorApp() {
     <main className="mm-app mm-game-screen">
       <header className="mm-game-nav">
         <div className="mm-game-title">
-          <button type="button" className="mm-icon-button" onClick={() => { setScreen('title'); clearInteraction(); }} aria-label="返回夜庭图册" title="返回夜庭图册"><Moon size={18} /></button>
-          <div><span>{level.chapter} · 第 {level.index + 1} 庭</span><strong>{level.name}</strong></div>
+          <button type="button" className="mm-icon-button" onClick={() => { setScreen('title'); clearInteraction(); }} aria-label="밤 정원 도감으로 돌아가기" title="밤 정원 도감으로 돌아가기"><Moon size={18} /></button>
+          <div><span>{level.chapter} · 제 {level.index + 1} 정원</span><strong>{level.name}</strong></div>
         </div>
         <div className="mm-nav-actions">
-          <button type="button" className="mm-text-button mm-help-button" onClick={() => setShowManual(true)}><BookOpen size={16} />手册</button>
-          <button type="button" className="mm-icon-button" onClick={() => setSave((previous) => ({ ...previous, muted: !previous.muted }))} aria-label={save.muted ? '开启声音' : '静音'} title={save.muted ? '开启声音' : '静音'}>{save.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
-          <button type="button" className="mm-icon-button" onClick={() => { setScreen('paused'); clearInteraction(); }} aria-label="暂停" title="暂停"><Pause size={18} /></button>
+          <button type="button" className="mm-text-button mm-help-button" onClick={() => setShowManual(true)}><BookOpen size={16} />설명서</button>
+          <button type="button" className="mm-icon-button" onClick={() => setSave((previous) => ({ ...previous, muted: !previous.muted }))} aria-label={save.muted ? '소리 켜기' : '음소거'} title={save.muted ? '소리 켜기' : '음소거'}>{save.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
+          <button type="button" className="mm-icon-button" onClick={() => { setScreen('paused'); clearInteraction(); }} aria-label="일시정지" title="일시정지"><Pause size={18} /></button>
         </div>
       </header>
 
@@ -507,8 +507,8 @@ export default function MoonMirrorApp() {
         <div className="mm-game-layout">
           <section className="mm-play-column">
             <div className="mm-board-status">
-              <div><Flower2 size={16} /><span>花铃</span><strong className="font-mono-num">{previewAction ? previewLitCount : litCount} / {level.flowers.length}</strong></div>
-              <div><span>剩余步数</span><strong className="font-mono-num">{remainingMoves}</strong><span className="mm-par-label">最优 {level.par}</span></div>
+              <div><Flower2 size={16} /><span>꽃방울</span><strong className="font-mono-num">{previewAction ? previewLitCount : litCount} / {level.flowers.length}</strong></div>
+              <div><span>남은 단계</span><strong className="font-mono-num">{remainingMoves}</strong><span className="mm-par-label">최적 {level.par}</span></div>
             </div>
             <div className="mm-board-shell">
               <MoonBoard
@@ -523,12 +523,12 @@ export default function MoonMirrorApp() {
                 onCellHover={handleCellHover}
                 onHoverEnd={() => setHoverAction(null)}
               />
-              {previewState && <div className="mm-preview-badge"><Sparkles size={13} />光路预演</div>}
+              {previewState && <div className="mm-preview-badge"><Sparkles size={13} />빛길 미리보기</div>}
               {pendingAction && (
                 <div className="mm-confirm-bar" role="status">
                   <span>{actionText(pendingAction)}</span>
-                  <button type="button" className="mm-confirm-button" onClick={() => commitAction(pendingAction)}><Check size={16} />确认执行</button>
-                  <button type="button" className="mm-icon-button" onClick={() => { setPendingAction(null); setNotice('已取消预演，没有消耗步数。'); }} aria-label="取消预演" title="取消预演"><X size={17} /></button>
+                  <button type="button" className="mm-confirm-button" onClick={() => commitAction(pendingAction)}><Check size={16} />확정 실행</button>
+                  <button type="button" className="mm-icon-button" onClick={() => { setPendingAction(null); setNotice('미리보기를 취소했으며 단계는 소모되지 않았습니다.'); }} aria-label="미리보기 취소" title="미리보기 취소"><X size={17} /></button>
                 </div>
               )}
             </div>
@@ -536,8 +536,8 @@ export default function MoonMirrorApp() {
             {tutorialStep && (
               <div className="mm-onboarding" data-testid="tutorial-bar">
                 <div className="mm-tutorial-icon"><Sparkles size={19} /></div>
-                <div><strong>{tutorialStep === 1 ? '先找到金色光路上的银镜' : tutorialStep === 2 ? '让金光转向花铃' : '再挪动青色银镜'}</strong><p>{tutorialStep === 1 ? '点选中央的银镜。选镜不会消耗步数。' : tutorialStep === 2 ? '使用「旋转九十度」，观察金色光路如何改变。' : '选择下方青镜，进入「移动」，把它右移一格，完成本关。'}</p></div>
-                <div className="mm-onboarding-actions"><button type="button" onClick={demonstrateTutorial}>一键示范</button><button type="button" onClick={skipTutorial}>跳过</button></div>
+                <div><strong>{tutorialStep === 1 ? '먼저 금빛 빛길 위의 은거울을 찾으세요' : tutorialStep === 2 ? '금빛이 꽃방울로 향하게 하세요' : '그다음 청색 은거울을 옮기세요'}</strong><p>{tutorialStep === 1 ? '가운데 은거울을 선택하세요. 거울을 고르는 것은 단계를 소모하지 않습니다.' : tutorialStep === 2 ? '「90도 회전」을 써서 금빛 빛길이 어떻게 바뀌는지 보세요.' : '아래 청거울을 선택해 「이동」으로 들어가 오른쪽으로 한 칸 옮기면 스테이지가 끝납니다.'}</p></div>
+                <div className="mm-onboarding-actions"><button type="button" onClick={demonstrateTutorial}>원터치 시범</button><button type="button" onClick={skipTutorial}>건너뛰기</button></div>
               </div>
             )}
             <p className="mm-notice" aria-live="polite">{notice}</p>
@@ -545,33 +545,33 @@ export default function MoonMirrorApp() {
 
           <aside className="mm-control-panel">
             <section className="mm-selection-panel">
-              <p className="mm-kicker">{moveMode ? '选择落点' : '镜台'}</p>
+              <p className="mm-kicker">{moveMode ? '착지 위치 선택' : '거울대'}</p>
               {selectedPiece ? (
                 <>
-                  <div className="mm-selected-title"><span className={`mm-orientation-swatch ${selectedPiece.orientation === 0 ? 'is-slash' : 'is-backslash'}`} /><div><strong>银镜 · {selectedPiece.orientation === 0 ? '左斜' : '右斜'}</strong><span>{selectedPiece.movable ? '镜座可移动' : '镜座已固定'}</span></div></div>
+                  <div className="mm-selected-title"><span className={`mm-orientation-swatch ${selectedPiece.orientation === 0 ? 'is-slash' : 'is-backslash'}`} /><div><strong>은거울 · {selectedPiece.orientation === 0 ? '왼쪽 대각' : '오른쪽 대각'}</strong><span>{selectedPiece.movable ? '거울 받침 이동 가능' : '거울 받침 고정됨'}</span></div></div>
                   <div className="mm-piece-actions">
-                    <button type="button" className="mm-primary-button" disabled={moveMode || !selectedPiece.rotatable} onMouseEnter={() => setHoverAction({ kind: 'rotate', pieceId: selectedPiece.id })} onMouseLeave={() => setHoverAction(null)} onClick={() => commitAction({ kind: 'rotate', pieceId: selectedPiece.id })} data-testid="rotate-selected"><RotateCw size={17} />旋转九十度</button>
-                    <button type="button" className={moveMode ? 'mm-secondary-button is-active' : 'mm-secondary-button'} disabled={!selectedPiece.movable} onClick={() => { setMoveMode((value) => !value); setPendingAction(null); setHoverAction(null); setNotice(moveMode ? '已退出移动模式。' : '选择相邻的虚线光圈，预演移动结果。'); }} data-testid="move-selected"><Move size={17} />{moveMode ? '取消移动' : '移动银镜'}</button>
+                    <button type="button" className="mm-primary-button" disabled={moveMode || !selectedPiece.rotatable} onMouseEnter={() => setHoverAction({ kind: 'rotate', pieceId: selectedPiece.id })} onMouseLeave={() => setHoverAction(null)} onClick={() => commitAction({ kind: 'rotate', pieceId: selectedPiece.id })} data-testid="rotate-selected"><RotateCw size={17} />90도 회전</button>
+                    <button type="button" className={moveMode ? 'mm-secondary-button is-active' : 'mm-secondary-button'} disabled={!selectedPiece.movable} onClick={() => { setMoveMode((value) => !value); setPendingAction(null); setHoverAction(null); setNotice(moveMode ? '이동 모드에서 나왔습니다.' : '인접한 점선 광환을 선택해 이동 결과를 미리 보세요.'); }} data-testid="move-selected"><Move size={17} />{moveMode ? '이동 취소' : '은거울 이동'}</button>
                   </div>
                 </>
               ) : (
-                <div className="mm-empty-selection"><Moon size={26} /><strong>选择一枚银镜</strong><p>镜面可以旋转，带虚线镜座的银镜还能逐格移动。</p></div>
+                <div className="mm-empty-selection"><Moon size={26} /><strong>은거울을 하나 선택하세요</strong><p>거울은 회전할 수 있고, 점선 받침이 있는 은거울은 한 칸씩 이동도 할 수 있습니다.</p></div>
               )}
             </section>
 
-            <section className="mm-utility-controls" aria-label="本关操作">
-              <button type="button" onClick={undo} disabled={history.length === 0}><Undo2 size={17} /><span>撤销</span></button>
-              <button type="button" onClick={() => startLevel(levelIndex, Boolean(tutorialStep))}><RotateCcw size={17} /><span>重开</span></button>
-              <button type="button" onClick={requestHint} disabled={hintsRemaining <= 0 || puzzle.status !== 'playing'} data-testid="hint-button"><Lightbulb size={17} /><span>寻光 {difficultyDef.hints > 0 ? `· ${hintsRemaining}` : ''}</span></button>
+            <section className="mm-utility-controls" aria-label="이번 스테이지 조작">
+              <button type="button" onClick={undo} disabled={history.length === 0}><Undo2 size={17} /><span>취소</span></button>
+              <button type="button" onClick={() => startLevel(levelIndex, Boolean(tutorialStep))}><RotateCcw size={17} /><span>다시 시작</span></button>
+              <button type="button" onClick={requestHint} disabled={hintsRemaining <= 0 || puzzle.status !== 'playing'} data-testid="hint-button"><Lightbulb size={17} /><span>빛 찾기 {difficultyDef.hints > 0 ? `· ${hintsRemaining}` : ''}</span></button>
             </section>
 
             <section className="mm-level-brief">
-              <div><span>本庭目标</span><strong>{level.subtitle}</strong></div>
-              <div><span>{difficultyDef.label}难度</span><span>上限 {getMoveLimit(level, difficulty)} 步</span></div>
+              <div><span>이 정원의 목표</span><strong>{level.subtitle}</strong></div>
+              <div><span>{difficultyDef.label}난이도</span><span>한도 {getMoveLimit(level, difficulty)} 단계</span></div>
             </section>
 
             <section className="mm-light-legend">
-              <span><i className="is-gold" />金光</span><span><i className="is-cyan" />青光</span><span><i className="is-rose" />朱光</span>
+              <span><i className="is-gold" />금빛</span><span><i className="is-cyan" />청빛</span><span><i className="is-rose" />주홍빛</span>
             </section>
           </aside>
         </div>
@@ -581,10 +581,10 @@ export default function MoonMirrorApp() {
         <div className="mm-modal-backdrop">
           <section className="mm-result-modal" role="dialog" aria-modal="true" aria-labelledby="mm-pause-title">
             <Moon size={34} />
-            <p className="mm-kicker">月轮暂歇</p><h2 id="mm-pause-title">光路会在这里等你</h2><p>当前棋局仍保留。回到夜庭后可继续旋转与移动。</p>
-            <button type="button" className="mm-primary-button" onClick={() => setScreen('playing')}><Play size={17} />继续游园</button>
-            <button type="button" className="mm-secondary-button" onClick={() => startLevel(levelIndex)}><RotateCcw size={17} />重新开始</button>
-            <button type="button" className="mm-text-button" onClick={() => setScreen('title')}>返回夜庭图册</button>
+            <p className="mm-kicker">달 바퀴 잠시 쉼</p><h2 id="mm-pause-title">빛길이 여기서 기다립니다</h2><p>현재 판은 그대로 남아 있습니다. 밤 정원으로 돌아오면 계속 회전과 이동을 할 수 있습니다.</p>
+            <button type="button" className="mm-primary-button" onClick={() => setScreen('playing')}><Play size={17} />정원 산책 계속</button>
+            <button type="button" className="mm-secondary-button" onClick={() => startLevel(levelIndex)}><RotateCcw size={17} />처음부터 다시</button>
+            <button type="button" className="mm-text-button" onClick={() => setScreen('title')}>밤 정원 도감으로 돌아가기</button>
           </section>
         </div>
       )}
@@ -593,10 +593,10 @@ export default function MoonMirrorApp() {
         <div className="mm-modal-backdrop">
           <section className="mm-result-modal" role="dialog" aria-modal="true" aria-labelledby="mm-lost-title">
             <Moon size={34} />
-            <p className="mm-kicker">月光尚未抵达</p><h2 id="mm-lost-title">还差一条光路</h2><p>本庭的步数已经用完。撤销一步重新推演，或回到最初的布局。</p>
-            <button type="button" className="mm-primary-button" onClick={undo} disabled={history.length === 0}><Undo2 size={17} />撤销一步</button>
-            <button type="button" className="mm-secondary-button" onClick={() => startLevel(levelIndex)}><RotateCcw size={17} />重新游园</button>
-            <button type="button" className="mm-text-button" onClick={() => setScreen('title')}>返回夜庭图册</button>
+            <p className="mm-kicker">달빛이 아직 닿지 않았습니다</p><h2 id="mm-lost-title">빛길이 하나 모자랍니다</h2><p>이 정원의 단계를 모두 썼습니다. 한 단계를 취소해 다시 풀어 보거나 처음 배치로 돌아가세요.</p>
+            <button type="button" className="mm-primary-button" onClick={undo} disabled={history.length === 0}><Undo2 size={17} />한 단계 취소</button>
+            <button type="button" className="mm-secondary-button" onClick={() => startLevel(levelIndex)}><RotateCcw size={17} />정원 다시 산책</button>
+            <button type="button" className="mm-text-button" onClick={() => setScreen('title')}>밤 정원 도감으로 돌아가기</button>
           </section>
         </div>
       )}
@@ -605,12 +605,12 @@ export default function MoonMirrorApp() {
         <div className="mm-modal-backdrop mm-victory-backdrop">
           <section className="mm-result-modal mm-victory-modal" role="dialog" aria-modal="true" aria-labelledby="mm-won-title" data-testid="victory-modal">
             <div className="mm-victory-flower"><Flower2 size={40} /></div>
-            <p className="mm-kicker">{level.index === LEVELS.length - 1 ? '满月已升' : '花铃已醒'}</p>
-            <h2 id="mm-won-title">{level.index === LEVELS.length - 1 ? '九庭灯火，共此月明' : `${level.name}，重见清辉`}</h2>
-            <div className="mm-result-stars" aria-label={`获得 ${getStars(level, puzzle.moves)} 星`}>{[1, 2, 3].map((star) => <Star key={star} size={26} fill={star <= getStars(level, puzzle.moves) ? 'currentColor' : 'none'} className={star <= getStars(level, puzzle.moves) ? 'is-earned' : ''} />)}</div>
-            <p>用 {puzzle.moves} 步完成 · 最优 {level.par} 步{puzzle.hintsUsed > 0 ? ` · 寻光 ${puzzle.hintsUsed} 次` : ''}</p>
-            <button type="button" className="mm-primary-button" onClick={() => level.index < LEVELS.length - 1 ? startLevel(levelIndex + 1) : setScreen('title')} data-testid="next-level">{level.index < LEVELS.length - 1 ? <><Play size={17} />前往下一庭</> : <><Moon size={17} />回到夜庭图册</>}<ChevronRight size={17} /></button>
-            <button type="button" className="mm-text-button" onClick={() => setScreen('title')}>查看本关记录</button>
+            <p className="mm-kicker">{level.index === LEVELS.length - 1 ? '보름달이 떴습니다' : '꽃방울이 깨어났습니다'}</p>
+            <h2 id="mm-won-title">{level.index === LEVELS.length - 1 ? '아홉 정원의 등불, 함께 달빛 아래' : `${level.name}, 맑은 빛을 다시 보다`}</h2>
+            <div className="mm-result-stars" aria-label={`획득 ${getStars(level, puzzle.moves)} 별`}>{[1, 2, 3].map((star) => <Star key={star} size={26} fill={star <= getStars(level, puzzle.moves) ? 'currentColor' : 'none'} className={star <= getStars(level, puzzle.moves) ? 'is-earned' : ''} />)}</div>
+            <p> {puzzle.moves} 단계로 완료 · 최적 {level.par} 단계{puzzle.hintsUsed > 0 ? ` · 빛 찾기 ${puzzle.hintsUsed} 회` : ''}</p>
+            <button type="button" className="mm-primary-button" onClick={() => level.index < LEVELS.length - 1 ? startLevel(levelIndex + 1) : setScreen('title')} data-testid="next-level">{level.index < LEVELS.length - 1 ? <><Play size={17} />다음 정원으로</> : <><Moon size={17} />밤 정원 도감으로 돌아가기</>}<ChevronRight size={17} /></button>
+            <button type="button" className="mm-text-button" onClick={() => setScreen('title')}>이번 스테이지 기록 보기</button>
           </section>
         </div>
       )}

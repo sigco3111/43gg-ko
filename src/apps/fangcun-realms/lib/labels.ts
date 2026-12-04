@@ -14,27 +14,27 @@ import type { ClientView, PlayerColor } from './types.ts';
 export type ModuleId = Exclude<ExpansionId, 'BASE'>;
 
 export const EXPANSION_INFO: Record<ModuleId, { name: string; hint: string }> = {
-  STREAM: { name: '溪流开局', hint: '先用 12 块河道地块铺出一条溪流，再正常摸牌' },
-  HERMIT: { name: '隐士与园林', hint: '每人多一位隐士，只进寺院或园林，可提前召回结分' },
-  PAVILIONS: { name: '茶亭与钟楼', hint: '茶亭让驿道加分、钟楼让城池加分；多一位算 2 人的领队' },
-  MARKETS: { name: '集市与工匠', hint: '完成城池分酒、粮、丝；工匠能多放一块，耕牛让田野加分' },
-  KITES: { name: '纸鸢', hint: '放纸鸢地块时，随从可以顺风飞出 1–3 格落到别处' },
-  COURIERS: { name: '驿使密函', hint: '第二枚计分棋子驿使停在整五格时拆一封密函' },
-  CROSSINGS: { name: '渡口', hint: '湖上的渡船把驿道接起来，之后还能挪动' },
-  SILVER: { name: '银窖', hint: '银窖放出银锭，完成地形时归多数方，终局换分' },
-  OMENS: { name: '福星与煞星', hint: '福星让地形每块多 1 分，煞星让得分减半' },
-  BROKERS: { name: '掮客', hint: '把掮客押在别人的计分格上，对方得分你分一半' },
-  BANNERS: { name: '号令旗', hint: '号令旗地块让所有人为同类随从增援或撤回' },
+  STREAM: { name: '시냇물 시작', hint: '먼저 강줄기 타일 12장으로 시냇물 하나를 깐 뒤 평소처럼 타일을 뽑습니다' },
+  HERMIT: { name: '은자와 정원', hint: '사람마다 은자 한 명이 더 생기며, 사찰이나 정원에만 들어가고 미리 불러들여 점수를 낼 수 있습니다' },
+  PAVILIONS: { name: '찻집과 종루', hint: '찻집은 역참길에, 종루는 성에 점수를 더하고, 대장 한 명은 2인으로 칩니다' },
+  MARKETS: { name: '시장과 장인', hint: '성을 완성하면 술, 곡식, 비단을 얻습니다. 장인은 타일을 하나 더 놓고, 소는 밭에 점수를 더합니다' },
+  KITES: { name: '종이연', hint: '종이연 타일을 놓을 때 수하가 바람을 타고 1~3칸 날아 다른 곳에 내릴 수 있습니다' },
+  COURIERS: { name: '역사 밀서', hint: '두 번째 점수 말 역사는 5의 배수 칸에 멈추면 밀서를 하나 뜯습니다' },
+  CROSSINGS: { name: '나루', hint: '호수 위의 나룻배가 역참길을 이어 주며 이후 옮길 수도 있습니다' },
+  SILVER: { name: '은 창고', hint: '은 창고가 은괴를 내놓고, 지형이 완성되면 다수 쪽에 돌아가며 종국에 점수로 바꿉니다' },
+  OMENS: { name: '복성과 살성', hint: '복성은 지형 타일마다 1점을 더하고, 살성은 점수를 절반으로 줍니다' },
+  BROKERS: { name: '중개인', hint: '중개인을 다른 사람의 점수 칸에 걸면 상대가 점수를 얻을 때 당신이 절반을 나눠 받습니다' },
+  BANNERS: { name: '호령기', hint: '호령기 타일은 모두가 같은 종류의 수하를 증원하거나 철수하게 합니다' },
 };
 
 /** How the setup screen groups the modules: by what they change. */
 export const MODULE_GROUPS: ReadonlyArray<{ label: string; modules: readonly ModuleId[] }> = [
-  { label: '地形', modules: ['STREAM', 'CROSSINGS', 'SILVER', 'KITES'] },
-  { label: '人物', modules: ['HERMIT', 'PAVILIONS', 'MARKETS'] },
-  { label: '计分', modules: ['COURIERS', 'BROKERS', 'OMENS', 'BANNERS'] },
+  { label: '지형', modules: ['STREAM', 'CROSSINGS', 'SILVER', 'KITES'] },
+  { label: '인물', modules: ['HERMIT', 'PAVILIONS', 'MARKETS'] },
+  { label: '점수', modules: ['COURIERS', 'BROKERS', 'OMENS', 'BANNERS'] },
 ];
 
-export const MAGIC_NAMES = { MAGE: '福星', WITCH: '煞星' } as const;
+export const MAGIC_NAMES = { MAGE: '복성', WITCH: '살성' } as const;
 
 export const COLOR_HEX: Record<PlayerColor, string> = {
   RED: '#d63b2f',
@@ -46,46 +46,46 @@ export const COLOR_HEX: Record<PlayerColor, string> = {
 };
 
 export const COLOR_NAMES: Record<PlayerColor, string> = {
-  RED: '红',
-  BLUE: '蓝',
-  GREEN: '绿',
-  YELLOW: '黄',
-  BLACK: '黑',
-  PINK: '粉',
+  RED: '빨강',
+  BLUE: '파랑',
+  GREEN: '초록',
+  YELLOW: '노랑',
+  BLACK: '검정',
+  PINK: '분홍',
 };
 
 export const FIGURE_NAMES: Record<FigureKind, string> = {
-  MEEPLE: '随从',
-  LARGE: '领队',
-  ABBOT: '隐士',
-  BUILDER: '工匠',
-  PIG: '耕牛',
+  MEEPLE: '수하',
+  LARGE: '대장',
+  ABBOT: '은자',
+  BUILDER: '장인',
+  PIG: '소',
 };
 
 export const FEATURE_NAMES: Record<FeatureKind, string> = {
-  CITY: '城池',
-  ROAD: '驿道',
-  FIELD: '田野',
-  MONASTERY: '寺院',
-  GARDEN: '园林',
-  RIVER: '河道',
+  CITY: '성',
+  ROAD: '역참길',
+  FIELD: '밭',
+  MONASTERY: '사찰',
+  GARDEN: '정원',
+  RIVER: '강줄기',
 };
 
-export const GOOD_NAMES = { WINE: '酒', WHEAT: '粮', CLOTH: '丝' } as const;
+export const GOOD_NAMES = { WINE: '술', WHEAT: '곡', CLOTH: '실' } as const;
 
 /** The eight sealed letters of 驿使密函 (numbered 1–8 in the engine). */
 export const MESSAGE_TEXT: Record<number, string> = {
-  1: '挑一条有你随从的驿道，按终局方式先结一次分（随从不收回）',
-  2: '挑一座有你随从的城池，按终局方式先结一次分（随从不收回）',
-  3: '挑一座有你随从的寺院，按终局方式先结一次分（随从不收回）',
-  4: '立刻再摸一块地块，完整多走一回合',
-  5: '你有随从的城池里，每面旗帜得 2 分',
-  6: '你在城池里的每位随从得 2 分',
-  7: '你在田野里的每位随从得 2 分',
-  8: '挑一位你的随从：若它所在地形你占多数，按终局方式结分后收回',
+  1: '당신의 수하가 있는 역참길을 골라 종국 방식으로 먼저 한 번 점수를 냅니다 (수하는 거두지 않음)',
+  2: '당신의 수하가 있는 성을 골라 종국 방식으로 먼저 한 번 점수를 냅니다 (수하는 거두지 않음)',
+  3: '당신의 수하가 있는 사찰을 골라 종국 방식으로 먼저 한 번 점수를 냅니다 (수하는 거두지 않음)',
+  4: '즉시 타일을 한 장 더 뽑아 한 턴을 온전히 더 진행합니다',
+  5: '당신의 수하가 있는 성에서 깃발마다 2점입니다',
+  6: '성 안의 당신의 수하마다 2점입니다',
+  7: '밭 안의 당신의 수하마다 2점입니다',
+  8: '당신의 수하 한 명을 고르세요: 그가 있는 지형에서 당신이 다수라면 종국 방식으로 점수를 내고 거둡니다',
 };
 
-const DIR_NAMES = ['北', '东', '南', '西'];
+const DIR_NAMES = ['북', '동', '남', '서'];
 
 export interface LabelContext {
   view: ClientView;
@@ -100,13 +100,13 @@ export function featureKindAt(ctx: LabelContext, x: number, y: number, feature: 
 
 function featureLabel(ctx: LabelContext, x: number, y: number, feature: number): string {
   const kind = featureKindAt(ctx, x, y, feature);
-  return kind ? FEATURE_NAMES[kind] : `地形 ${feature}`;
+  return kind ? FEATURE_NAMES[kind] : `지형 ${feature}`;
 }
 
 function figureLabel(ctx: LabelContext, id: number | undefined): string {
   const f = ctx.view.figures.find((g) => g.id === id);
-  if (!f) return `棋子 #${id}`;
-  return `${featureLabel(ctx, f.x, f.y, f.feature)} (${f.x}, ${f.y}) 的${FIGURE_NAMES[f.kind]}`;
+  if (!f) return `말 #${id}`;
+  return `${featureLabel(ctx, f.x, f.y, f.feature)} (${f.x}, ${f.y}) 의${FIGURE_NAMES[f.kind]}`;
 }
 
 function pierLabel(ctx: LabelContext, x: number, y: number, feature: number): string {
@@ -120,168 +120,168 @@ function pierLabel(ctx: LabelContext, x: number, y: number, feature: number): st
 export function describeAction(a: Action, ctx: LabelContext): string {
   switch (a.type) {
     case 'PLACE_ROBBER':
-      return `掮客押到计分格 ${a.space}（${ctx.names
+      return `중개인을 점수 칸에 걸기 ${a.space}（${ctx.names
         .filter((_, i) => {
           const p = ctx.view.players[i];
           return i !== a.player && (p.score % 50 === a.space || p.messengerScore % 50 === a.space);
         })
         .join('、')}）`;
     case 'KEEP_ROBBER':
-      return '掮客留在原处';
+      return '중개인을 제자리에 두기';
     case 'PLACE_TILE':
-      return `放置地块 (${a.x}, ${a.y}) 旋转 ${a.rotation}°`;
+      return `타일 놓기 (${a.x}, ${a.y}) 회전 ${a.rotation}°`;
     case 'PLACE_MAGIC':
       return `${MAGIC_NAMES[a.figure]} → ${featureLabel(ctx, a.x, a.y, a.feature)} (${a.x}, ${a.y})`;
     case 'REMOVE_MAGIC':
-      return `移走${MAGIC_NAMES[a.figure]}（没有可去的地形）`;
+      return `치우기${MAGIC_NAMES[a.figure]}(갈 수 있는 지형 없음)`;
     case 'PLACE_GOLD':
-      return `第二枚银锭放在 (${a.x}, ${a.y})`;
+      return `두 번째 은괴를 놓는 곳 (${a.x}, ${a.y})`;
     case 'PLACE_FIGURE':
     {
       const { x, y } = ctx.view.turn.part;
       const where = pierLabel(ctx, x, y, a.feature);
-      const side = /^[北东南西]+$/.test(where) ? `（${where}侧）` : '';
+      const side = /^[북동남서]+$/.test(where) ? `（${where}쪽)` : '';
       return `${FIGURE_NAMES[a.kind]} → ${featureLabel(ctx, x, y, a.feature)}${side}`;
     }
     case 'FLY':
-      return `让${FIGURE_NAMES[a.kind]}乘纸鸢飞出`;
+      return `하게${FIGURE_NAMES[a.kind]}종이연을 타고 날아가기`;
     case 'LAND': {
       const p = ctx.view.pending;
-      return p?.type === 'LAND' ? `降落在${featureLabel(ctx, p.x, p.y, a.feature)}` : '降落';
+      return p?.type === 'LAND' ? `착지:${featureLabel(ctx, p.x, p.y, a.feature)}` : '착지';
     }
     case 'RECALL_ABBOT':
-      return '召回隐士并立即结分';
+      return '은자를 불러들이고 즉시 점수 내기';
     case 'SKIP_FIGURE':
-      return '这回合不派人';
+      return '이번 턴 보내지 않기';
     case 'PLACE_FERRY':
     case 'MOVE_FERRY': {
       const p = ctx.view.pending;
-      if (!p || (p.type !== 'PLACE_FERRY' && p.type !== 'MOVE_FERRY')) return '渡船';
+      if (!p || (p.type !== 'PLACE_FERRY' && p.type !== 'MOVE_FERRY')) return '나룻배';
       const fr = ctx.view.board.ferries.find((f) => f.x === p.x && f.y === p.y);
       const same = fr && ((fr.a === a.a && fr.b === a.b) || (fr.a === a.b && fr.b === a.a));
       const label = `${pierLabel(ctx, p.x, p.y, a.a)} ↔ ${pierLabel(ctx, p.x, p.y, a.b)}`;
-      return a.type === 'MOVE_FERRY' && same ? `渡船留在 ${label}` : `渡船连接码头 ${label}`;
+      return a.type === 'MOVE_FERRY' && same ? `나룻배 머무는 곳 ${label}` : `나룻배가 나루터를 연결 ${label}`;
     }
     case 'CHOOSE_SCORE_FIGURE':
-      return a.figure === 'SCORE' ? '移动计分棋子' : '移动驿使';
+      return a.figure === 'SCORE' ? '점수 말 옮기기' : '역사 옮기기';
     case 'PICK_GOLD':
-      return `拿走 (${a.x}, ${a.y}) 上的银锭`;
+      return `가져가기 (${a.x}, ${a.y}) 위의 은괴`;
     case 'CHOOSE_VICTIM':
-      return `从 ${ctx.names[a.victim] ?? a.victim} 那里分成`;
+      return `에서 ${ctx.names[a.victim] ?? a.victim} 그곳에서 나누어`;
     case 'RESOLVE_MESSAGE':
-      if (!a.perform) return '不拆密函，改拿 2 分';
-      return a.figureId !== undefined ? `拆密函：${figureLabel(ctx, a.figureId)}` : '拆密函';
+      if (!a.perform) return '밀서를 뜯지 않고 2점 받기';
+      return a.figureId !== undefined ? `밀서 뜯기:${figureLabel(ctx, a.figureId)}` : '밀서 뜯기';
     case 'CHOOSE_CROP_MODE':
-      return a.mode === 'ADD' ? '增援：每人可再派一位同类随从' : '撤回：每人必须收回一位同类随从';
+      return a.mode === 'ADD' ? '증원: 사람마다 같은 종류 수하를 하나 더 보낼 수 있음' : '철수: 사람마다 같은 종류 수하를 하나 거둬야 함';
     case 'CROP_ADD':
-      return `在${figureLabel(ctx, a.nextTo)}旁增援一位${FIGURE_NAMES[a.kind]}`;
+      return `에${figureLabel(ctx, a.nextTo)}옆에 하나 증원${FIGURE_NAMES[a.kind]}`;
     case 'CROP_SKIP':
-      return '不增援';
+      return '증원하지 않음';
     case 'CROP_REMOVE':
-      return `收回${figureLabel(ctx, a.figureId)}`;
+      return `거두기${figureLabel(ctx, a.figureId)}`;
   }
 }
 
 export function describePending(p: Pending, ctx: LabelContext): string {
-  const who = ctx.names[p.player] ?? `玩家 ${p.player + 1}`;
+  const who = ctx.names[p.player] ?? `플레이어 ${p.player + 1}`;
   switch (p.type) {
     case 'PLACE_ROBBER':
-      return `${who} 押掮客`;
+      return `${who} 중개인 걸기`;
     case 'PLACE_TILE':
-      return `${who} 放地块`;
+      return `${who} 타일 놓기`;
     case 'MAGIC':
-      return p.reason === 'SYMBOL' ? `${who} 移动福星或煞星` : `${who} 必须把福星和煞星分开`;
+      return p.reason === 'SYMBOL' ? `${who} 복성 또는 살성 옮기기` : `${who} 복성과 살성은 떨어뜨려 놓아야 합니다`;
     case 'PLACE_GOLD':
-      return `${who} 放第二枚银锭`;
+      return `${who} 두 번째 은괴 놓기`;
     case 'FIGURE':
-      return `${who} 派随从`;
+      return `${who} 수하 보내기`;
     case 'LAND':
-      return `${who} 选择降落地形`;
+      return `${who} 착지 지형 선택`;
     case 'PLACE_FERRY':
-      return `${who} 放渡船`;
+      return `${who} 나룻배 놓기`;
     case 'MOVE_FERRY':
-      return `${who} 可以挪动渡船`;
+      return `${who} 나룻배를 옮길 수 있음`;
     case 'SCORE_FIGURE':
-      return `${who} 得 ${p.points} 分：选择移动哪枚计分棋子`;
+      return `${who} 획득 ${p.points} 점: 어느 점수 말을 옮길지 선택`;
     case 'PICK_GOLD':
-      return `${who} 拿银锭`;
+      return `${who} 은괴 가져가기`;
     case 'CHOOSE_VICTIM':
-      return `${who} 选择分成对象`;
+      return `${who} 나눌 대상 선택`;
     case 'MESSAGE':
-      return `${who} 拆开第 ${p.message} 封密函：${MESSAGE_TEXT[p.message]}`;
+      return `${who} 밀서 뜯기 제 ${p.message} 밀서 봉인:${MESSAGE_TEXT[p.message]}`;
     case 'CROP_MODE':
-      return `${who} 选择号令：增援还是撤回`;
+      return `${who} 호령 선택: 증원 또는 철수`;
     case 'CROP_ACTION':
-      return p.mode === 'ADD' ? `${who} 可以增援一位随从` : `${who} 必须收回一位随从`;
+      return p.mode === 'ADD' ? `${who} 수하를 하나 증원할 수 있음` : `${who} 수하를 하나 거둬야 함`;
   }
 }
 
 export function describeEvent(e: GameEvent, ctx: Omit<LabelContext, 'view'>): string | null {
-  const who = (i: unknown) => (typeof i === 'number' ? (ctx.names[i] ?? `玩家 ${i + 1}`) : '');
+  const who = (i: unknown) => (typeof i === 'number' ? (ctx.names[i] ?? `플레이어 ${i + 1}`) : '');
   const list = (v: unknown) => (Array.isArray(v) ? v.map(who).join('、') : '');
   const feature = (k: unknown) => FEATURE_NAMES[k as FeatureKind] ?? String(k);
   switch (e.type) {
     case 'GAME_STARTED':
-      return '游戏开始';
+      return '게임 시작';
     case 'TILE_DRAWN':
       return null;
     case 'TILE_DISCARDED':
-      return `${who(e.player)} 摸到放不下的地块，弃掉重摸`;
+      return `${who(e.player)} 놓을 수 없는 타일을 뽑으면 버리고 다시 뽑습니다`;
     case 'TILE_PLACED':
-      return `${who(e.player)} 在 (${e.x}, ${e.y}) 放下地块`;
+      return `${who(e.player)} 에 (${e.x}, ${e.y}) 타일 놓기`;
     case 'FIGURE_PLACED':
-      return `${who(e.player)} 派出${FIGURE_NAMES[e.kind as FigureKind] ?? e.kind}`;
+      return `${who(e.player)} 보냄${FIGURE_NAMES[e.kind as FigureKind] ?? e.kind}`;
     case 'FIGURE_RETURNED':
       return null;
     case 'FEATURE_COMPLETED':
-      return `${feature(e.kind)}完成（${e.tiles} 块，${e.points} 分）${Array.isArray(e.owners) && e.owners.length ? `：${list(e.owners)}` : ''}`;
+      return `${feature(e.kind)}완성 (${e.tiles} 장,${e.points} 점)${Array.isArray(e.owners) && e.owners.length ? `：${list(e.owners)}` : ''}`;
     case 'POINTS':
-      return `${who(e.player)} +${e.points} 分${e.figure === 'MESSENGER' ? '（驿使）' : ''}`;
+      return `${who(e.player)} +${e.points} 점${e.figure === 'MESSENGER' ? '(역사)' : ''}`;
     case 'ROBBER_PLACED':
-      return `${who(e.player)} 把掮客押到计分格 ${e.space}`;
+      return `${who(e.player)} 중개인을 점수 칸에 걸기 ${e.space}`;
     case 'ROBBER_STOLE':
-      return `${who(e.player)} 的掮客从 ${who(e.victim)} 那里分得 ${e.points} 分`;
+      return `${who(e.player)} 의 중개인이 ${who(e.victim)} 에서 얻은 점수 ${e.points} 점`;
     case 'ROBBER_MOVED_ALONG':
       return null;
     case 'MAGIC_PLACED':
     case 'MAGIC_MOVED':
-      return `${who(e.player)} 移动了${e.figure === 'WITCH' ? '煞星' : '福星'}`;
+      return `${who(e.player)} 이동함${e.figure === 'WITCH' ? '살성' : '복성'}`;
     case 'MAGIC_REMOVED':
-      return `${e.figure === 'WITCH' ? '煞星' : '福星'}离开版图`;
+      return `${e.figure === 'WITCH' ? '살성' : '복성'}지도를 벗어남`;
     case 'MAGIC_NO_TARGET':
-      return '福星/煞星没有可去的地形';
+      return '복성/살성이 갈 지형이 없음';
     case 'GOLD_PLACED':
-      return `${who(e.player)} 放下银锭`;
+      return `${who(e.player)} 은괴 놓기`;
     case 'GOLD_TAKEN':
-      return `${who(e.player)} 拿到一枚银锭`;
+      return `${who(e.player)} 은괴 하나를 얻음`;
     case 'GOLD_DISCARDED':
-      return `${e.ingots} 枚无主银锭被收走`;
+      return `${e.ingots} 개의 주인 없는 은괴가 회수됨`;
     case 'FLIGHT':
-      return `${who(e.player)} 的纸鸢飞了 ${e.distance} 格${e.canLand ? '' : '，没有落脚处'}`;
+      return `${who(e.player)} 의 종이연이 날아감 ${e.distance} 칸${e.canLand ? '' : ', 내릴 곳 없음'}`;
     case 'ABBOT_RECALLED':
-      return `${who(e.player)} 召回隐士（${e.points} 分）`;
+      return `${who(e.player)} 은자를 불러들임 (${e.points} 점)`;
     case 'FERRY_PLACED':
-      return `${who(e.player)} 放下渡船`;
+      return `${who(e.player)} 나룻배 놓기`;
     case 'FERRY_MOVED':
-      return `${who(e.player)} 挪动渡船`;
+      return `${who(e.player)} 나룻배 옮기기`;
     case 'FERRY_KEPT':
       return null;
     case 'GOODS_TAKEN':
-      return `${who(e.player)} 拿到货物：${GOOD_NAMES[e.good as keyof typeof GOOD_NAMES] ?? e.good}`;
+      return `${who(e.player)} 얻은 물품:${GOOD_NAMES[e.good as keyof typeof GOOD_NAMES] ?? e.good}`;
     case 'MESSAGE_DRAWN':
-      return `${who(e.player)} 拆开第 ${e.message} 封密函`;
+      return `${who(e.player)} 밀서 뜯기 제 ${e.message} 밀서 봉인`;
     case 'MESSAGE_RESOLVED':
-      return `${who(e.player)} ${e.performed ? '照密函行事' : '放弃密函，拿 2 分'}`;
+      return `${who(e.player)} ${e.performed ? '밀서대로 행동' : '밀서를 포기하고 2점 받기'}`;
     case 'CROP_CIRCLE':
-      return `号令旗：${e.mode === 'ADD' ? '增援' : '撤回'}`;
+      return `호령기:${e.mode === 'ADD' ? '증원' : '철수'}`;
     case 'BUILDER_EXTRA_TILE':
-      return `${who(e.player)} 的工匠多放一块地块`;
+      return `${who(e.player)} 의 장인이 타일을 한 장 더 놓음`;
     case 'GAME_END_REACHED':
-      return '地块摸完，开始终局结算';
+      return '타일이 모두 소진되어 종국 정산을 시작합니다';
     case 'FINAL_FEATURE':
-      return Array.isArray(e.owners) && e.owners.length ? `终局：${feature(e.kind)} ${e.points} 分 → ${list(e.owners)}` : null;
+      return Array.isArray(e.owners) && e.owners.length ? `종국:${feature(e.kind)} ${e.points} 점 → ${list(e.owners)}` : null;
     case 'GAME_OVER':
-      return `游戏结束，胜者：${list(e.winners)}`;
+      return `게임 종료, 승자:${list(e.winners)}`;
     default:
       return e.type;
   }

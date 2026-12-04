@@ -856,7 +856,7 @@ export function createBattleState(
   seedEmergenceCracks(state, initialCracks);
   appendLog(
     state,
-    `进入${SECTORS[sectorIndex % SECTORS.length].name}：荒兽已锁定弹道，请调度神机或旋转「璇玑罗盘」化解危机！`,
+    `: 황수가 이미 탄도를 정했습니다. 신기를 움직이거나 「선기 나침반」을 돌려 위기를 풀어 보세요!${SECTORS[sectorIndex % SECTORS.length].name}의 「옥장 성방패」가 막아 냈습니다`,
     'amber',
   );
   saveTurnStartSnapshot(state);
@@ -1023,7 +1023,7 @@ function dealDamageToUnit(
 
   if (target.shielded) {
     target.shielded = false;
-    appendLog(state, `${target.name}的「玉璋圣盾」抵消了${sourceDesc}伤害！`, 'jade');
+    appendLog(state, `${target.name}피해를!${sourceDesc}정면 중방패가 직격 피해 1을 줄였습니다!`, 'jade');
     return 0;
   }
 
@@ -1037,7 +1037,7 @@ function dealDamageToUnit(
     const oppositeFacing = ((target.facing + 2) % 4) as Direction4;
     if (attackFromDir === oppositeFacing) {
       dmg = Math.max(0, dmg - 1);
-      appendLog(state, `${target.name}正面重盾减免了 1 点直击伤害！`, 'info');
+      appendLog(state, `${target.name}격파 【`, 'info');
     }
   }
   if (target.armor > 0 && !isChainOrCollision) {
@@ -1068,7 +1068,7 @@ function dealDamageToUnit(
     }
     appendLog(
       state,
-      `击破【${target.name}】（${sourceDesc}）！`,
+      `경고: 구주 영맥탑 (${target.name}】（${sourceDesc}）！`,
       isChainOrCollision ? 'amber' : 'jade',
     );
   }
@@ -1104,12 +1104,12 @@ function damageCitadelAt(
   state.objectives.zeroGridDamage = false;
   appendLog(
     state,
-    `警告：九州灵脉塔 (${r + 1},${c + 1}) 遭受${reason}，灵脉电力 -${actual}！`,
+    `) 이(가) 피해를 입었습니다${r + 1},${c + 1}, 영맥 전력 -${reason}구주 영맥이 완전히 고갈되어 방어선이 무너졌습니다!${actual}！`,
     'danger',
   );
   if (state.gridPower <= 0) {
     state.phase = 'defeat';
-    appendLog(state, '九州灵脉彻底枯竭，防线失守！', 'danger');
+    appendLog(state, '심연 추락!', 'danger');
   }
 }
 
@@ -1130,7 +1130,7 @@ function applyTileHazardAfterDisplacement(
       from: { r: unit.r, c: unit.c },
       to: { r: unit.r, c: unit.c },
       colorHex: '#EF4444',
-      label: '坠渊!',
+      label: '】 이(가) 천 길 심연에 떨어져 그 자리에서 산산조각 났습니다!',
     });
     if (unit.team === 'enemy') {
       state.totalKills += 1;
@@ -1138,9 +1138,9 @@ function applyTileHazardAfterDisplacement(
       state.objectives.chainKillsAchieved += 1;
       state.score += 200;
       triggerVampiricRelicIfUnlocked(state);
-      appendLog(state, `【${unit.name}】坠入千丈深渊，当场粉身碎骨！`, 'amber');
+      appendLog(state, `【${unit.name}】 이(가) 심연에 떨어져 중상을 입었습니다!`, 'amber');
     } else {
-      appendLog(state, `【${unit.name}】坠入深渊重创！`, 'danger');
+      appendLog(state, `【${unit.name}】 이(가) 창란 수맥에 빠져 기관이 합선으로 꺼졌고 이번 턴 공격이 취소되었습니다!`, 'danger');
     }
     return;
   }
@@ -1159,7 +1159,7 @@ function applyTileHazardAfterDisplacement(
         unit.intent = null;
         appendLog(
           state,
-          `【${unit.name}】落入沧澜水脉，机关短路熄火，本回合攻击取消！`,
+          `【${unit.name}용암 지화 화상`,
           'jade',
         );
       }
@@ -1170,7 +1170,7 @@ function applyTileHazardAfterDisplacement(
 
   if (tile.terrain === 'magma' || tile.onFire) {
     unit.burning = true;
-    dealDamageToUnit(state, unit, 1, '熔岩地火灼烧', true, null);
+    dealDamageToUnit(state, unit, 1, '경계 석벽 충돌', true, null);
   }
 }
 
@@ -1190,7 +1190,7 @@ export function pushUnitInDirection(
 
   // Out of board edge acts as wall collision
   if (!isInBounds(nr, nc)) {
-    dealDamageToUnit(state, unit, collisionDmg, '撞击边界石壁', true, null);
+    dealDamageToUnit(state, unit, collisionDmg, '와(과)', true, null);
     displacements.push({
       unitUid: unit.uid,
       from: fromCoord,
@@ -1212,7 +1212,7 @@ export function pushUnitInDirection(
       state,
       unit,
       collisionDmg,
-      `与${otherUnit.name}猛烈相撞`,
+      `격렬히 충돌${otherUnit.name}이(가)`,
       true,
       null,
     );
@@ -1220,7 +1220,7 @@ export function pushUnitInDirection(
       state,
       otherUnit,
       collisionDmg,
-      `被${unit.name}撞击`,
+      `에게 부딪힘${unit.name}충돌`,
       true,
       null,
     );
@@ -1237,7 +1237,7 @@ export function pushUnitInDirection(
       from: fromCoord,
       to: { r: nr, c: nc },
       colorHex: '#F59E0B',
-      label: `撞击 -${collisionDmg}`,
+      label: `충돌 -${collisionDmg}`,
     });
     recomputeEnemyIntentGeometry(state, unit);
     recomputeEnemyIntentGeometry(state, otherUnit);
@@ -1245,7 +1245,7 @@ export function pushUnitInDirection(
   }
 
   if (destTile.terrain === 'mountain') {
-    dealDamageToUnit(state, unit, collisionDmg, '撞击玄武岩山', true, null);
+    dealDamageToUnit(state, unit, collisionDmg, '현무암 산 충돌', true, null);
     displacements.push({
       unitUid: unit.uid,
       from: fromCoord,
@@ -1259,15 +1259,15 @@ export function pushUnitInDirection(
       from: fromCoord,
       to: { r: nr, c: nc },
       colorHex: '#F59E0B',
-      label: `撞山 -${collisionDmg}`,
+      label: `산 충돌 -${collisionDmg}`,
     });
     recomputeEnemyIntentGeometry(state, unit);
     return;
   }
 
   if (destTile.terrain === 'citadel' && destTile.citadelHp > 0) {
-    dealDamageToUnit(state, unit, collisionDmg, '撞击灵脉城垣', true, null);
-    damageCitadelAt(state, nr, nc, 1, `${unit.name}撞击`);
+    dealDamageToUnit(state, unit, collisionDmg, '영맥 성벽 충돌', true, null);
+    damageCitadelAt(state, nr, nc, 1, `${unit.name}충돌`);
     displacements.push({
       unitUid: unit.uid,
       from: fromCoord,
@@ -1418,7 +1418,7 @@ export function executeTacticalActionInPlace(
     recalculateAllEnemyTelegraphs(state);
     appendLog(
       state,
-      `${unit.name} 机动部署至 (${action.to.r + 1}, ${action.to.c + 1})。`,
+      `${unit.name} 기동 배치 (${action.to.r + 1}, ${action.to.c + 1})。`,
       'info',
     );
     return true;
@@ -1511,11 +1511,11 @@ export function executeTacticalActionInPlace(
       to: { ...LUOPAN_CENTER },
       clockwise: action.clockwise,
       colorHex: '#F59E0B',
-      label: action.clockwise ? '璇玑顺旋 90°' : '璇玑逆旋 90°',
+      label: action.clockwise ? '선기 시계 회전 90°' : '선기 반시계 회전 90°',
     });
     appendLog(
       state,
-      `发动【璇玑移星】：青铜内环${action.clockwise ? '顺时针' : '逆时针'}旋转 90°，环上单位与敌方弹道同步偏转！`,
+      `【선기 이성】 발동: 청동 내환${action.clockwise ? '시계 방향으로' : '반시계 방향으로'}90° 회전, 환 위 유닛과 적 탄도가 함께 꺾입니다!`,
       'amber',
     );
     return true;
@@ -1664,7 +1664,7 @@ export function executeTacticalActionInPlace(
             state,
             occ,
             arcDmg,
-            '紫电奔雷链',
+            '자전 분뢰 사슬',
             isWaterChain,
             null,
           );
@@ -1681,7 +1681,7 @@ export function executeTacticalActionInPlace(
         to: { ...action.target },
         path: chain.map((c) => ({ ...c })),
         colorHex: '#38BDF8',
-        label: `雷链 ×${chain.length}`,
+        label: `뇌사슬 ×${chain.length}`,
       });
     } else if (weapon.pattern === 'swap_teleport') {
       const other = getUnitAt(state, action.target.r, action.target.c);
@@ -1723,7 +1723,7 @@ export function executeTacticalActionInPlace(
         from: uFrom,
         to: oFrom,
         colorHex: '#06B6D4',
-        label: '乾坤移星',
+        label: '4칸 안 임의의 유닛과 위치 교환',
       });
     } else if (weapon.pattern === 'aegis_pulse') {
       const targetTile = state.board[action.target.r][action.target.c];
@@ -1755,7 +1755,7 @@ export function executeTacticalActionInPlace(
         from: { r: unit.r, c: unit.c },
         to: { ...action.target },
         colorHex: '#06B6D4',
-        label: '金汤圣盾',
+        label: '철옹 성방패',
       });
     }
 
@@ -1806,13 +1806,13 @@ export function simulateActionPreview(
     let badgeText: string | null = null;
     let badgeTone: TileEffectPreview['badgeTone'] = 'amber';
     if (disp.droppedInChasm) {
-      badgeText = '坠渊秒杀!';
+      badgeText = '심연 추락 즉사!';
       badgeTone = 'danger';
     } else if (disp.drownedInWater) {
-      badgeText = '落水熄火!';
+      badgeText = '물 빠짐 시동 꺼짐!';
       badgeTone = 'cyan';
     } else if (disp.collided) {
-      badgeText = `撞击 -${hpLost}`;
+      badgeText = `충돌 -${hpLost}`;
       badgeTone = 'danger';
     }
 
@@ -1849,11 +1849,11 @@ export function simulateActionPreview(
         healAmount: healed,
         badgeText:
           aUnit.hp <= 0
-            ? '击破!'
+            ? '격파!'
             : dmg > 0
               ? `-${dmg}`
               : newlyShielded
-                ? '+圣盾'
+                ? '+성방패'
                 : `+${healed}`,
         badgeTone: dmg > 0 ? 'danger' : 'jade',
         pushDir: null,
@@ -1867,25 +1867,25 @@ export function simulateActionPreview(
       damage: 0,
       shieldApplied: false,
       healAmount: 0,
-      badgeText: '危机解除',
+      badgeText: '위기 해소',
       badgeTone: 'jade',
       pushDir: null,
     });
   }
 
-  let summaryTitle = '战术预演';
+  let summaryTitle = '전술 미리보기';
   const tags: string[] = [];
-  if (enemyKills > 0) tags.push(`击杀 ${enemyKills} 敌`);
-  if (savedCitadels.length > 0) tags.push(`解救灵脉 ×${savedCitadels.length}`);
+  if (enemyKills > 0) tags.push(`처치 ${enemyKills} 적`);
+  if (savedCitadels.length > 0) tags.push(`영맥 구조 ×${savedCitadels.length}`);
   if (friendlyFireRedirects > 0)
-    tags.push(`借刀杀人 ×${friendlyFireRedirects}`);
-  if (displacements.some((d) => d.drownedInWater)) tags.push('落水熄火');
-  if (displacements.some((d) => d.collided)) tags.push('触发碰撞');
+    tags.push(`차도살인 ×${friendlyFireRedirects}`);
+  if (displacements.some((d) => d.drownedInWater)) tags.push('물 빠짐 시동 꺼짐');
+  if (displacements.some((d) => d.collided)) tags.push('충돌 발생');
 
   if (action.kind === 'luopan_rotate') {
     summaryTitle = action.clockwise
-      ? '璇玑罗盘 · 顺旋 90°'
-      : '璇玑罗盘 · 逆旋 90°';
+      ? '선기 나침반 · 시계 회전 90°'
+      : '선기 나침반 · 반시계 회전 90°';
   } else if (action.kind === 'weapon') {
     const u = getUnitById(state, action.unitUid);
     if (u && u.mechId) {
@@ -1897,7 +1897,7 @@ export function simulateActionPreview(
     }
   } else if (action.kind === 'move') {
     const u = getUnitById(state, action.unitUid);
-    summaryTitle = `${u?.name ?? '神机'} · 机动走位`;
+    summaryTitle = `${u?.name ?? '신기'} · 기동 이동`;
   }
 
   return {
@@ -1905,7 +1905,7 @@ export function simulateActionPreview(
     action,
     summaryTitle,
     summaryDetail:
-      tags.length > 0 ? tags.join(' · ') : '调整阵型与弹道位置',
+      tags.length > 0 ? tags.join(' · ') : '진형과 탄도 위치를 조정합니다',
     affectedTiles,
     displacements,
     lightningPath,
@@ -1932,7 +1932,7 @@ export function undoUnitMove(state: BattleState, unitUid: string): boolean {
   unit.hasMoved = false;
   unit.waterlogged = false;
   recalculateAllEnemyTelegraphs(state);
-  appendLog(state, `${unit.name} 撤回了本回合移动。`, 'info');
+  appendLog(state, `${unit.name} 이번 턴 이동을 되돌렸습니다.`, 'info');
   return true;
 }
 
@@ -1945,7 +1945,7 @@ export function resetCurrentTurn(state: BattleState): BattleState | null {
   restored.turnStartSnapshot = state.turnStartSnapshot;
   appendLog(
     restored,
-    '发动【司南回溯】：时间倒流至本回合初！（剩余回溯次数 0）',
+    '【나침 되감기】 발동: 시간이 이번 턴 시작으로 되돌아갔습니다! (남은 되감기 횟수 0)',
     'amber',
   );
   return restored;
@@ -1960,7 +1960,7 @@ export function resolveEndTurn(state: BattleState): void {
     if (unit.hp <= 0) continue;
     const tile = state.board[unit.r][unit.c];
     if (unit.burning || tile.terrain === 'magma') {
-      dealDamageToUnit(state, unit, 1, '地火灼烧', true, null);
+      dealDamageToUnit(state, unit, 1, '지화 화상', true, null);
     }
   }
 
@@ -2005,7 +2005,7 @@ export function resolveEndTurn(state: BattleState): void {
             state.friendlyFireCount += 1;
             appendLog(
               state,
-              `借刀杀人：【${enemy.name}】蛮横冲撞误伤了友军【${hitUnit.name}】！`,
+              `차도살인: 【${enemy.name}】 이(가) 난폭하게 충돌해 아군에게 피해를 입혔습니다 【${hitUnit.name}】！`,
               'amber',
             );
           }
@@ -2013,7 +2013,7 @@ export function resolveEndTurn(state: BattleState): void {
             state,
             hitUnit,
             intent.damage,
-            `${enemy.name}冲锋`,
+            `${enemy.name}돌진`,
             isFriendlyFire,
             intent.dir,
           );
@@ -2026,7 +2026,7 @@ export function resolveEndTurn(state: BattleState): void {
             hitCoord.r,
             hitCoord.c,
             1,
-            `${enemy.name}冲撞`,
+            `${enemy.name}충돌`,
           );
         }
       }
@@ -2051,7 +2051,7 @@ export function resolveEndTurn(state: BattleState): void {
             state.friendlyFireCount += 1;
             appendLog(
               state,
-              `借刀杀人：【${enemy.name}】的攻击误中了友军【${victim.name}】！`,
+              `차도살인: 【${enemy.name}】 의 공격이 아군에게 잘못 맞았습니다 【${victim.name}】！`,
               'amber',
             );
           }
@@ -2073,7 +2073,7 @@ export function resolveEndTurn(state: BattleState): void {
         }
 
         if (tile && tile.terrain === 'citadel' && tile.citadelHp > 0) {
-          damageCitadelAt(state, cell.r, cell.c, 1, `${enemy.name}轰击`);
+          damageCitadelAt(state, cell.r, cell.c, 1, `${enemy.name}포격`);
         }
       }
     }
@@ -2103,7 +2103,7 @@ export function resolveEndTurn(state: BattleState): void {
     state.score += Math.round((state.gridPower * 150 + bonusIron * 100) * mult);
     appendLog(
       state,
-      `成功坚守 ${state.maxTurns} 回合，璇玑大阵封印完成！获得 +${bonusIron} 星铁奖励！`,
+      `성공적으로 방어했습니다 ${state.maxTurns} 턴, 선기 대진 봉인 완료! 획득 +${bonusIron} 성철 보상!`,
       'jade',
     );
     return;
@@ -2135,14 +2135,14 @@ export function resolveEndTurn(state: BattleState): void {
           state.starIron += 2;
           appendLog(
             state,
-            `【镇脉伏龙钉】生效：${blocker.name}零伤镇压地脉涌穴，额外获 +2 星铁！`,
+            `【진맥 복룡 못】 발동:${blocker.name}피해 없이 지맥 솟는 구멍을 제압해 성철 +2를 추가로 얻었습니다!`,
             'jade',
           );
         } else {
-          dealDamageToUnit(state, blocker, 1, '封堵地脉涌穴反震', true, null);
+          dealDamageToUnit(state, blocker, 1, '지맥 구멍 봉쇄 반동', true, null);
           appendLog(
             state,
-            `${blocker.name}以身躯压制了 (${r + 1},${c + 1}) 的地底荒兽破土！`,
+            `${blocker.name}몸으로 눌러 (${r + 1},${c + 1}) 의 지하 황수가 땅을 뚫고 나오는 것을 막았습니다!`,
             'amber',
           );
         }

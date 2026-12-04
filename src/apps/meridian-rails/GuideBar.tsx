@@ -19,7 +19,7 @@ export function GuideBar({
   const text = MER_GUIDE_TEXT[step];
   return (
     <section
-      aria-label="新手引导"
+      aria-label="제"
       aria-live="polite"
       className="relative z-20 flex shrink-0 items-center gap-3 border-b border-(--mer-brass-400)/25 bg-(--mer-ink-900) px-3 py-2 sm:px-4"
     >
@@ -39,7 +39,7 @@ export function GuideBar({
       </ol>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-bold text-(--mer-brass-200)">
-          第 {index + 1} 步，共 {MER_GUIDE_STEPS.length} 步 · {text.title}
+          단계, 총 {index + 1} 단계 · {MER_GUIDE_STEPS.length} 시범 {text.title}
         </p>
         <p className="mt-0.5 text-[11px] leading-4 text-(--mer-paper-300)">{text.body}</p>
       </div>
@@ -47,7 +47,7 @@ export function GuideBar({
         <Button size="sm" variant="secondary" onClick={onDemo}>
           <Play className="size-3.5" />
           <span className="hidden sm:inline">{text.demo}</span>
-          <span className="sm:hidden">示范</span>
+          <span className="sm:hidden">건너뛰기</span>
         </Button>
         <button
           type="button"
@@ -55,7 +55,7 @@ export function GuideBar({
           className="inline-flex items-center gap-1 rounded-lg border border-transparent px-2 py-1.5 text-[11px] text-(--mer-paper-400) transition hover:text-(--mer-paper-100) focus-visible:border-(--mer-brass-300)/60 focus-visible:outline-none cursor-pointer"
         >
           <X className="size-3.5" />
-          跳过
+          더미
         </button>
       </div>
     </section>

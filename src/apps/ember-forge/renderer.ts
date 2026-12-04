@@ -496,10 +496,10 @@ export class EmberForgeRenderer {
               ? '#6EE7B7'
               : '#93C5FD';
       const intentLabel = enemy.chilled && (enemy.intent.kind === 'attack' || enemy.intent.kind === 'heavy_attack')
-        ? `霜减 ${Math.max(1, Math.round(enemy.intent.value * 0.55))}`
+        ? `서리 감소 ${Math.max(1, Math.round(enemy.intent.value * 0.55))}`
         : enemy.intent.label;
 
-      ctx.font = '600 11px "Noto Sans SC", system-ui, sans-serif';
+      ctx.font = '600 11px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = intentColor;
       ctx.fillText(intentLabel, cx, cy - r - 11);
@@ -521,7 +521,7 @@ export class EmberForgeRenderer {
       // HP numeric readout + shield readout
       ctx.font = '700 10.5px "JetBrains Mono", monospace';
       ctx.fillStyle = '#FAF5EE';
-      const hpText = enemy.shield > 0 ? `${enemy.hp} (+${enemy.shield}盾)` : `${enemy.hp}/${enemy.maxHp}`;
+      const hpText = enemy.shield > 0 ? `${enemy.hp} (+${enemy.shield}보호막)` : `${enemy.hp}/${enemy.maxHp}`;
       ctx.fillText(hpText, cx, by + 16);
     }
 
@@ -560,10 +560,10 @@ export class EmberForgeRenderer {
     ctx.stroke();
 
     // Label inside crucible
-    ctx.font = '600 10px "Noto Sans SC", system-ui, sans-serif';
+    ctx.font = '600 10px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif';
     ctx.fillStyle = '#FFFBEB';
     ctx.textAlign = 'center';
-    ctx.fillText('承火金盂', state.crucibleX, y + 12);
+    ctx.fillText('불꽃 금동이', state.crucibleX, y + 12);
     ctx.restore();
   }
 
@@ -916,7 +916,7 @@ export class EmberForgeRenderer {
       const alpha = Math.min(1, (c.life / c.maxLife) * 1.6);
       const size = Math.round(13 * c.scale);
       ctx.globalAlpha = alpha;
-      ctx.font = `700 ${size}px "Noto Sans SC", "Plus Jakarta Sans", sans-serif`;
+      ctx.font = `700 ${size}px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", "Plus Jakarta Sans", sans-serif`;
       ctx.lineWidth = 3.5;
       ctx.strokeStyle = 'rgba(16, 13, 12, 0.9)';
       ctx.strokeText(c.text, c.x, c.y);

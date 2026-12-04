@@ -306,11 +306,11 @@ export default function AstralOrreryApp() {
         const finished = TUTORIAL_QUESTS[prevTutorialStep];
         if (nextStep >= TUTORIAL_QUESTS.length) {
           setEraToast(
-            `完成全部司天初阶指引！获得毕业贺礼 +${finished.rewardLuminance} 星辉 · +${finished.rewardAether} 以太 · +${finished.rewardFlux} 通量`,
+            `사천 초급 가이드를 모두 완료했습니다! 졸업 선물 획득 +${finished.rewardLuminance} 별빛 · +${finished.rewardAether} 에테르 · +${finished.rewardFlux} 통량`,
           );
           audioRef.current?.playAscensionFanfare();
         } else if (finished) {
-          setEraToast(`完成「${finished.title}」· ${finished.rewardText}`);
+          setEraToast(`완료 「${finished.title}」· ${finished.rewardText}`);
           audioRef.current?.playSyzygyChord(2);
         }
       } else if (nextAchCount > prevAchCount) {
@@ -320,7 +320,7 @@ export default function AstralOrreryApp() {
         );
         if (latestAch) {
           setEraToast(
-            `达成司天成就【${latestAch.name}】· 全局星辉永久 +12%`,
+            `사천 업적 달성 【${latestAch.name}】· 전체 별빛 영구 +12%`,
           );
         }
       }
@@ -332,7 +332,7 @@ export default function AstralOrreryApp() {
     if (ev.automatorAscended) {
       audioRef.current?.playAscensionFanfare();
       setEraToast(
-        `发条智械自动完成星盘重铸！收获 +${formatNum(ev.automatorAscended.earnedStardust)} 天枢星尘`,
+        `태엽 지능이 성반 재주조를 자동으로 마쳤습니다! 획득 +${formatNum(ev.automatorAscended.earnedStardust)} 천추 성진`,
       );
       setUiMeta({
         ...metaRef.current,
@@ -360,13 +360,13 @@ export default function AstralOrreryApp() {
     if (ev.eraUnlocked) {
       const metaEra = ERAS.find((e) => e.era === ev.eraUnlocked);
       if (metaEra) {
-        setEraToast(`解锁 ${metaEra.title} · ${metaEra.subtitle}`);
+        setEraToast(`해금 ${metaEra.title} · ${metaEra.subtitle}`);
       }
       audioRef.current?.playAscensionFanfare();
     } else if (ev.tutorialCompletedStep !== null) {
       const finished = TUTORIAL_QUESTS[ev.tutorialCompletedStep];
       if (finished) {
-        setEraToast(`完成「${finished.title}」· ${finished.rewardText}`);
+        setEraToast(`완료 「${finished.title}」· ${finished.rewardText}`);
       }
       audioRef.current?.playSyzygyChord(2);
     } else if (ev.unlockedAchievements.length > 0) {
@@ -374,7 +374,7 @@ export default function AstralOrreryApp() {
         (a) => a.id === ev.unlockedAchievements[0],
       );
       if (achDef) {
-        setEraToast(`达成司天成就【${achDef.name}】· 全局星辉永久 +12%`);
+        setEraToast(`사천 업적 달성 【${achDef.name}】· 전체 별빛 영구 +12%`);
       }
       setUiMeta({
         ...metaRef.current,
@@ -421,7 +421,7 @@ export default function AstralOrreryApp() {
     audioRef.current?.playSupernovaBoom();
     sceneHandleRef.current?.triggerBurst({ kind: 'supernova' });
     setEraToast(
-      `超新星坍缩脉冲释放！已将 ${res.alignedPlanets} 颗星体强行聚拢向黄金子午门，开启 8s ×2.0 超载！`,
+      `초신성 붕괴 펄스 발동! 별을 ${res.alignedPlanets} 개 황금 자오문으로 강제로 모아 8초 ×2.0 과부하를 시작합니다!`,
     );
     saveOrreryRun(runRef.current);
     syncUiImmediate();
@@ -434,7 +434,7 @@ export default function AstralOrreryApp() {
     audioRef.current?.playSyzygyChord(3);
     sceneHandleRef.current?.triggerBurst({ kind: 'comet' });
     setEraToast(
-      `拦截流火彗星！+${formatNum(res.gainedLuminance)} 星辉 · +${res.gainedFlux} 通量 · 开启 ${res.frenzyAddedSec}s ×2.5 狂热`,
+      `유성 혜성 요격! +${formatNum(res.gainedLuminance)} 별빛 · +${res.gainedFlux} 통량 · 시작 ${res.frenzyAddedSec}초 ×2.5 광열`,
     );
     saveOrreryRun(runRef.current);
     syncUiImmediate();
@@ -675,8 +675,8 @@ export default function AstralOrreryApp() {
     );
     setShowAstrolabeModal(hasAffordableNode);
     setEraToast(
-      `星盘重铸完成！收获 +${formatNum(res.earnedStardust)} 天枢星尘${
-        hasAffordableNode ? '，可立即铭刻星宿天赋' : ''
+      `성반 재주조 완료! 획득 +${formatNum(res.earnedStardust)} 천추 성진${
+        hasAffordableNode ? ', 바로 성수 재능을 새길 수 있습니다' : ''
       }`,
     );
     setScreenState('playing');
@@ -950,7 +950,7 @@ export default function AstralOrreryApp() {
       {/* =================================================================== */}
       {screenState === 'title' && (
         <section
-          aria-label="浑天仪标题与启动面板"
+          aria-label="혼천의 타이틀과 시동 패널"
           className="absolute inset-0 z-20 pointer-events-none flex flex-col justify-between p-6 sm:p-10 lg:p-14"
         >
           <div className="pointer-events-auto my-auto max-w-md p-6 sm:p-8 rounded-2xl bg-[#080E1C]/92 border border-[#C89B54]/55 shadow-2xl space-y-5">
@@ -958,10 +958,10 @@ export default function AstralOrreryApp() {
 
             <div className="space-y-2">
               <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#FDE68A] text-balance">
-                天枢浑仪 · ASTRAL ORRERY
+                천추혼의 · ASTRAL ORRERY
               </h1>
               <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                三维陀螺星轨与可编程差分智械增量天文台。微调五曜泛音齿比，点燃底座三态以太星炉，编写 IF-THEN 发条智械阵列，引爆共面【朔望连珠】。
+                3차원 자이로 별궤도와 프로그래밍 가능한 차분 지능 방치형 천문대. 오요 배음 톱니비를 미세 조정하고, 받침의 3상태 에테르 별 화로를 점화하며, IF-THEN 태엽 지능 어레이를 작성해 공면 【합삭 연주】를 터뜨리세요.
               </p>
             </div>
 
@@ -973,7 +973,7 @@ export default function AstralOrreryApp() {
                 className="px-5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#090D16] text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <Play className="w-4 h-4 fill-current" />
-                <span>{hasSavedRun ? '继续运转浑仪' : '启动浑仪'}</span>
+                <span>{hasSavedRun ? '혼의 계속 가동' : '혼의 시동'}</span>
               </button>
 
               <button
@@ -983,7 +983,7 @@ export default function AstralOrreryApp() {
                 className="px-4 py-2.5 rounded-xl bg-[#121E36] hover:bg-[#1B2C4D] border border-[#C89B54]/60 text-sm font-semibold text-[#F8FAFC] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <HelpCircle className="w-4 h-4 text-[#FBBF24]" />
-                <span>新手指引</span>
+                <span>초보 가이드</span>
               </button>
 
               {hasSavedRun && (
@@ -992,14 +992,14 @@ export default function AstralOrreryApp() {
                   onClick={() => handleContinueOrStart(true)}
                   className="px-3.5 py-2.5 rounded-xl bg-[#0D1628] hover:bg-[#16233D] border border-[#334155] text-xs font-medium text-[#94A3B8] hover:text-white cursor-pointer whitespace-nowrap"
                 >
-                  从零校准新盘
+                  처음부터 새 판 보정
                 </button>
               )}
             </div>
           </div>
 
           <div className="text-xs text-[#94A3B8] font-mono-num">
-            鼠标拖拽旋转视角 · 滚轮缩放 · Space 拨动擒纵 · E 超新星脉冲 · Tab 收起控制台 · H 指引
+            마우스 드래그로 시점 회전 · 휠로 확대/축소 · Space로 탈진기 튕기기 · E 초신성 펄스 · Tab 콘솔 접기 · H 가이드
           </div>
         </section>
       )}
@@ -1019,7 +1019,7 @@ export default function AstralOrreryApp() {
                     kind="luminance"
                     className="w-4 h-4 self-center shrink-0"
                   />
-                  <span className="text-xs text-[#94A3B8]">星辉</span>
+                  <span className="text-xs text-[#94A3B8]">별빛</span>
                   <span
                     data-testid="luminance-value"
                     className="text-lg sm:text-xl font-bold font-mono-num text-[#FDE68A]"
@@ -1039,7 +1039,7 @@ export default function AstralOrreryApp() {
                     kind="flux"
                     className="w-3.5 h-3.5 self-center shrink-0"
                   />
-                  <span className="text-xs text-[#94A3B8]">通量</span>
+                  <span className="text-xs text-[#94A3B8]">통량</span>
                   <span
                     data-testid="flux-value"
                     className="text-sm sm:text-base font-bold font-mono-num text-[#FB923C]"
@@ -1056,7 +1056,7 @@ export default function AstralOrreryApp() {
                       kind="aether"
                       className="w-3.5 h-3.5 self-center shrink-0"
                     />
-                    <span className="text-xs text-[#94A3B8]">以太</span>
+                    <span className="text-xs text-[#94A3B8]">에테르</span>
                     <span
                       data-testid="aether-value"
                       className="text-sm sm:text-base font-bold font-mono-num text-[#38BDF8]"
@@ -1072,7 +1072,7 @@ export default function AstralOrreryApp() {
                       kind="stardust"
                       className="w-3.5 h-3.5 self-center shrink-0"
                     />
-                    <span className="text-xs text-[#94A3B8]">星尘</span>
+                    <span className="text-xs text-[#94A3B8]">성진</span>
                     <span className="text-sm sm:text-base font-bold font-mono-num text-[#A5B4FC]">
                       {formatNum(uiMeta.stardust)}
                     </span>
@@ -1082,21 +1082,21 @@ export default function AstralOrreryApp() {
                 {uiRun.frenzySecondsLeft > 0 && (
                   <span className="inline-flex items-center gap-1 text-xs font-mono-num font-bold text-[#FDE047]">
                     <Flame className="w-3.5 h-3.5 text-[#F59E0B]" />
-                    狂热 ×2.5 ({Math.ceil(uiRun.frenzySecondsLeft)}s)
+                    광열 ×2.5 ({Math.ceil(uiRun.frenzySecondsLeft)}s)
                   </span>
                 )}
 
                 {uiRun.crucible.supernovaSecondsLeft > 0 && (
                   <span className="inline-flex items-center gap-1 text-xs font-mono-num font-bold text-[#67E8F9]">
                     <Zap className="w-3.5 h-3.5 text-[#38BDF8]" />
-                    坍缩超载 ×2.0 ({Math.ceil(uiRun.crucible.supernovaSecondsLeft)}s)
+                    붕괴 과부하 ×2.0 ({Math.ceil(uiRun.crucible.supernovaSecondsLeft)}s)
                   </span>
                 )}
 
                 <span className="hidden 2xl:inline text-xs font-mono-num text-[#94A3B8]">
-                  {currentEraMeta.title} · 全局 ×{globalMult.toFixed(2)}
+                  {currentEraMeta.title} · 전체 ×{globalMult.toFixed(2)}
                   {nextEraMeta
-                    ? ` · 下纪元 ${formatNum(uiRun.totalLuminanceRun)}/${formatNum(nextEraMeta.unlockLuminance)}`
+                    ? ` · 다음 기원 ${formatNum(uiRun.totalLuminanceRun)}/${formatNum(nextEraMeta.unlockLuminance)}`
                     : ''}
                 </span>
               </div>
@@ -1104,7 +1104,7 @@ export default function AstralOrreryApp() {
               {/* Center-Right: 3D Camera Choreography & Gimbal Inclination Controls */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <select
-                  aria-label="切换三维观测视角"
+                  aria-label="3차원 관측 시점 전환"
                   value={prefs.cameraPreset}
                   onChange={(e) => {
                     const nextCam = e.target.value as CameraPresetId;
@@ -1115,14 +1115,14 @@ export default function AstralOrreryApp() {
                 >
                   {CAMERA_PRESETS.map((cam) => (
                     <option key={cam.id} value={cam.id}>
-                      视角：{cam.label}
+                      시점:{cam.label}
                     </option>
                   ))}
                 </select>
 
                 <div
                   role="group"
-                  aria-label="三维观测视角切换"
+                  aria-label="3차원 관측 시점 전환"
                   className="hidden md:inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-[#0F182C] border border-[#243452]"
                 >
                   {CAMERA_PRESETS.map((cam) => {
@@ -1150,7 +1150,7 @@ export default function AstralOrreryApp() {
 
                 <button
                   type="button"
-                  title="切换五曜星环三维立体倾角进动与水平共面模式"
+                  title="오요 별고리 3차원 입체 경사 세차 운동과 수평 공면 모드를 전환합니다"
                   onClick={() =>
                     setPrefs((p) => ({ ...p, gimbal3dMode: !p.gimbal3dMode }))
                   }
@@ -1161,7 +1161,7 @@ export default function AstralOrreryApp() {
                   }`}
                 >
                   <Orbit className="w-3.5 h-3.5" />
-                  <span>{prefs.gimbal3dMode ? '3D倾角' : '共面盘'}</span>
+                  <span>{prefs.gimbal3dMode ? '3D 경사' : '공면 반'}</span>
                 </button>
 
                 <button
@@ -1175,39 +1175,39 @@ export default function AstralOrreryApp() {
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>
-                    星盘天球
+                    성반 천구
                     {pendingStardust > 0 ? ` (+${formatNum(pendingStardust)})` : ''}
                   </span>
                 </button>
 
                 <button
                   type="button"
-                  aria-label="新手指引 [H]"
-                  title="打开三维图文指南 [H]"
+                  aria-label="초보 가이드 [H]"
+                  title="3차원 그림 안내서 열기 [H]"
                   onClick={() => setShowTutorialModal(true)}
                   className="px-2 py-1 rounded-lg bg-[#121E36] hover:bg-[#1A2B4C] border border-[#293B5C] text-xs font-medium text-[#E2E8F0] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <HelpCircle className="w-3.5 h-3.5 text-[#FBBF24]" />
-                  <span className="hidden lg:inline">指引</span>
+                  <span className="hidden lg:inline">가이드</span>
                 </button>
 
                 <button
                   type="button"
-                  aria-label="司天典籍"
+                  aria-label="사천 전적"
                   onClick={() => setShowCodexModal(true)}
                   className="px-2 py-1 rounded-lg bg-[#121E36] hover:bg-[#1A2B4C] border border-[#293B5C] text-xs font-medium text-[#E2E8F0] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span className="hidden lg:inline">典籍</span>
+                  <span className="hidden lg:inline">전적</span>
                 </button>
 
                 <button
                   type="button"
                   tabIndex={-1}
                   aria-label={
-                    prefs.zenMode ? '退出专注伴侣模式 [Z]' : '开启专注伴侣模式 [Z]'
+                    prefs.zenMode ? '집중 동반 모드 종료 [Z]' : '집중 동반 모드 시작 [Z]'
                   }
-                  title="隐藏全部面板纯享 3D 浑天仪 [Z]"
+                  title="모든 패널을 숨기고 3D 혼천의만 감상 [Z]"
                   onClick={(e) => {
                     e.currentTarget.blur();
                     setPrefs((p) => ({ ...p, zenMode: !p.zenMode }));
@@ -1228,7 +1228,7 @@ export default function AstralOrreryApp() {
                 <button
                   type="button"
                   tabIndex={-1}
-                  aria-label={prefs.muted ? '取消静音 [M]' : '静音 [M]'}
+                  aria-label={prefs.muted ? '음소거 해제 [M]' : '음소거 [M]'}
                   onClick={(e) => {
                     e.currentTarget.blur();
                     setPrefs((p) => ({ ...p, muted: !p.muted }));
@@ -1245,7 +1245,7 @@ export default function AstralOrreryApp() {
                 <button
                   type="button"
                   tabIndex={-1}
-                  aria-label="暂停 [P]"
+                  aria-label="일시정지 [P]"
                   onClick={(e) => {
                     e.currentTarget.blur();
                     setScreenState('paused');
@@ -1269,7 +1269,7 @@ export default function AstralOrreryApp() {
                     >
                       <Sparkles className="w-3.5 h-3.5 text-[#FDE047]" />
                       <span>
-                        流火彗星正掠过 3D 天穹！点击天际彗星或点此立即拦截（开启 15s ×2.5 狂热）
+                        유성 혜성이 3D 천구를 스치는 중입니다! 하늘의 혜성을 누르거나 여기를 눌러 즉시 요격하세요 (15초 ×2.5 광열 시작)
                       </span>
                     </button>
                   ) : eraToast || offlineBanner ? (
@@ -1278,7 +1278,7 @@ export default function AstralOrreryApp() {
                         {eraToast
                           ? eraToast
                           : offlineBanner
-                            ? `离线运转 ${formatDuration(offlineBanner.elapsedSec)} · +${formatNum(offlineBanner.luminanceGained)} 星辉 · +${formatNum(offlineBanner.fluxGained)} 通量`
+                            ? `오프라인 가동 ${formatDuration(offlineBanner.elapsedSec)} · +${formatNum(offlineBanner.luminanceGained)} 별빛 · +${formatNum(offlineBanner.fluxGained)} 통량`
                             : ''}
                       </span>
                       <button
@@ -1289,7 +1289,7 @@ export default function AstralOrreryApp() {
                         }}
                         className="underline text-[#FDE68A] hover:text-white cursor-pointer whitespace-nowrap"
                       >
-                        知悉
+                        알겠습니다
                       </button>
                     </div>
                   ) : activeQuest ? (
@@ -1300,7 +1300,7 @@ export default function AstralOrreryApp() {
                       <div className="min-w-0">
                         <span className="font-bold text-[#FDE68A] mr-2">
                           {replayCoachStep !== null
-                            ? `实战温习 ${replayCoachStep + 1}/${TUTORIAL_QUESTS.length}`
+                            ? `실전 복습 ${replayCoachStep + 1}/${TUTORIAL_QUESTS.length}`
                             : activeQuest.title}
                         </span>
                         <span className="text-[#E2E8F0]">
@@ -1318,21 +1318,21 @@ export default function AstralOrreryApp() {
                           onClick={handleFocusQuestTarget}
                           className="px-2 py-0.5 rounded bg-[#15223B] hover:bg-[#1E3054] border border-[#C89B54]/60 text-[11px] font-semibold text-[#FDE68A] cursor-pointer whitespace-nowrap"
                         >
-                          定位面板
+                          패널 위치
                         </button>
                         <button
                           type="button"
                           onClick={() => setShowTutorialModal(true)}
                           className="px-2 py-0.5 rounded bg-[#131F36] hover:bg-[#1C2D4F] border border-[#334155] text-[11px] text-[#CBD5E1] hover:text-white cursor-pointer whitespace-nowrap"
                         >
-                          图文指南
+                          그림 안내서
                         </button>
                         <button
                           type="button"
                           onClick={handleSkipTutorial}
                           className="text-[11px] text-[#94A3B8] hover:text-white underline cursor-pointer whitespace-nowrap"
                         >
-                          {replayCoachStep !== null ? '结束带教' : '跳过指引'}
+                          {replayCoachStep !== null ? '튜토리얼 종료' : '가이드 건너뛰기'}
                         </button>
                       </div>
                     </div>
@@ -1346,7 +1346,7 @@ export default function AstralOrreryApp() {
           {/* =============================================================== */}
           {!prefs.zenMode && (
             <section
-              aria-label="浑天仪主控台"
+              aria-label="혼천의 메인 콘솔"
               className="pointer-events-auto mx-auto mb-2.5 w-[min(1060px,96vw)] rounded-xl bg-[#09101E]/96 border border-[#C89B54]/55 shadow-2xl overflow-hidden flex flex-col"
             >
               {/* Always-Accessible Action & Navigation Bar */}
@@ -1366,8 +1366,8 @@ export default function AstralOrreryApp() {
                     <Compass className="w-3.5 h-3.5" />
                     <span>
                       {isMeridianReady
-                        ? `精准擒纵 ×${uiMeta.ascensionNodes.wide_meridian ? 4.2 : 3}! [Space]`
-                        : '拨动擒纵 [Space]'}
+                        ? `정밀 탈진 ×${uiMeta.ascensionNodes.wide_meridian ? 4.2 : 3}! [Space]`
+                        : '탈진기 튕기기 [Space]'}
                     </span>
                   </button>
 
@@ -1385,19 +1385,19 @@ export default function AstralOrreryApp() {
                     <Zap className="w-3.5 h-3.5" />
                     <span>
                       {uiRun.crucible.supernovaCooldownSec > 0
-                        ? `坍缩冷却 ${Math.ceil(uiRun.crucible.supernovaCooldownSec)}s`
-                        : '超新星脉冲 [E]'}
+                        ? `붕괴 쿨다운 ${Math.ceil(uiRun.crucible.supernovaCooldownSec)}s`
+                        : '초신성 펄스 [E]'}
                     </span>
                   </button>
 
                   {/* Compact Chrono-Spring Overdrive Control */}
                   <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#0E172A] border border-[#243452]">
                     <span className="text-[11px] font-mono-num text-[#6EE7B7] whitespace-nowrap">
-                      发条 {Math.floor(uiRun.springTensionSec)}s ({Math.round(tensionPct)}%)
+                      태엽 {Math.floor(uiRun.springTensionSec)}s ({Math.round(tensionPct)}%)
                     </span>
                     <div
                       role="group"
-                      aria-label="发条超频档位"
+                      aria-label="태엽 오버클럭 단계"
                       className="inline-flex items-center gap-0.5"
                     >
                       {([1, 2, 4, 8] as OverdriveSpeed[]).map((spd) => {
@@ -1434,27 +1434,27 @@ export default function AstralOrreryApp() {
                 <div className="flex flex-wrap items-center gap-1">
                   <div
                     role="tablist"
-                    aria-label="主控台功能分区"
+                    aria-label="메인 콘솔 기능 구역"
                     className="inline-flex flex-wrap items-center gap-1"
                   >
                     {(
                       [
-                        ['rings', '五曜星轨'],
+                        ['rings', '오요 별궤도'],
                         [
                           'zodiac',
-                          `十二星宫 (${installedSlotsCount}/${unlockedSlotsCount})`,
+                          `십이성궁 (${installedSlotsCount}/${unlockedSlotsCount})`,
                         ],
                         [
                           'crucible',
-                          `以太星炉${affordableCrucibleCount > 0 ? ` (${affordableCrucibleCount})` : ''}`,
+                          `에테르 별 화로${affordableCrucibleCount > 0 ? ` (${affordableCrucibleCount})` : ''}`,
                         ],
                         [
                           'automator',
-                          `发条智械${uiRun.automator.enabled ? ' · 启' : ''}`,
+                          `태엽 지능${uiRun.automator.enabled ? ' · 켬' : ''}`,
                         ],
                         [
                           'directives',
-                          `司天敕令${affordableDirectivesCount > 0 ? ` (${affordableDirectivesCount})` : ''}`,
+                          `사천 칙령${affordableDirectivesCount > 0 ? ` (${affordableDirectivesCount})` : ''}`,
                         ],
                       ] as Array<[DockTab, string]>
                     ).map(([id, label]) => {
@@ -1488,7 +1488,7 @@ export default function AstralOrreryApp() {
                     type="button"
                     data-testid="toggle-dock-collapse"
                     aria-expanded={!prefs.dockCollapsed}
-                    title="收起或展开下方控制抽屉 [Tab]"
+                    title="아래 컨트롤 서랍 접기/펼치기 [Tab]"
                     onClick={() =>
                       setPrefs((p) => ({
                         ...p,
@@ -1500,12 +1500,12 @@ export default function AstralOrreryApp() {
                     {prefs.dockCollapsed ? (
                       <>
                         <ChevronUp className="w-3.5 h-3.5" />
-                        <span>展开</span>
+                        <span>펼치기</span>
                       </>
                     ) : (
                       <>
                         <ChevronDown className="w-3.5 h-3.5" />
-                        <span>收起</span>
+                        <span>접기</span>
                       </>
                     )}
                   </button>
@@ -1520,19 +1520,19 @@ export default function AstralOrreryApp() {
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="text-[#94A3B8]">
-                          微调各轨<strong className="text-[#FDE68A]">机械齿比</strong>可自由切换「高产通量 / 磁吸连珠 / 极速刷宫」流派；每逢 Lv.10/25/50 触发质变突破
+                          각 궤도 미세 조정<strong className="text-[#FDE68A]">기계 톱니비</strong>「고산출 통량 / 자기 흡착 연주 / 속도 성궁 순회」 유파를 자유롭게 전환할 수 있으며, Lv.10/25/50마다 질적 돌파가 일어납니다
                         </span>
                         <div
                           role="group"
-                          aria-label="升阶批量档位"
+                          aria-label="승급 일괄 단계"
                           className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#111C33] border border-[#243452]"
                         >
                           {(
                             [
                               ['1', '×1'],
                               ['10', '×10'],
-                              ['next', '突破'],
-                              ['max', '最大'],
+                              ['next', '돌파'],
+                              ['max', '최대'],
                             ] as Array<[BuyMode, string]>
                           ).map(([mode, label]) => {
                             const active = prefs.buyMode === mode;
@@ -1568,7 +1568,7 @@ export default function AstralOrreryApp() {
                                 key={def.id}
                                 className="p-2.5 rounded-lg bg-[#0B1222] border border-[#1B2740] text-xs text-[#64748B] flex items-center"
                               >
-                                解锁上一轨后开放【{def.name}】
+                                이전 궤도를 해금하면 열립니다 【{def.name}】
                               </div>
                             );
                           }
@@ -1597,8 +1597,8 @@ export default function AstralOrreryApp() {
                               rState.level < 10);
 
                           const btnText = quote.isUnlock
-                            ? `解锁 ${def.shortName} · ${formatNum(quote.totalCost)}`
-                            : `升阶 +${quote.levels} · ${formatNum(quote.totalCost)}`;
+                            ? `해금 ${def.shortName} · ${formatNum(quote.totalCost)}`
+                            : `승급 +${quote.levels} · ${formatNum(quote.totalCost)}`;
 
                           return (
                             <div
@@ -1623,9 +1623,9 @@ export default function AstralOrreryApp() {
                                   </div>
                                   <div className="text-[11px] font-mono-num text-[#94A3B8] mt-0.5">
                                     {rState.unlocked
-                                      ? `Lv.${rState.level} · 跨线 +${formatNum(strikeYield)}${
+                                      ? `Lv.${rState.level} · 교차 +${formatNum(strikeYield)}${
                                           ms.nextLevel
-                                            ? ` · 下段 Lv.${ms.nextLevel} (×${ms.nextMult})`
+                                            ? ` · 다음 구간 Lv.${ms.nextLevel} (×${ms.nextMult})`
                                             : ''
                                         }`
                                       : def.subtitle}
@@ -1655,11 +1655,11 @@ export default function AstralOrreryApp() {
                               {rState.unlocked && (
                                 <div className="flex items-center justify-between gap-1.5 pt-1 border-t border-[#1A2742]">
                                   <span className="text-[11px] text-[#94A3B8]">
-                                    齿比：
+                                    톱니비:
                                   </span>
                                   <div
                                     role="group"
-                                    aria-label={`${def.shortName} 机械齿比模式`}
+                                    aria-label={`${def.shortName} 기계 톱니비 모드`}
                                     className="inline-flex items-center gap-1"
                                   >
                                     {RING_GEAR_MODES.map((gm) => {
@@ -1669,7 +1669,7 @@ export default function AstralOrreryApp() {
                                           key={gm.id}
                                           type="button"
                                           title={`${gm.label}：${gm.effectText}`}
-                                          aria-label={`${def.shortName} 切换为 ${gm.shortLabel} 齿比`}
+                                          aria-label={`${def.shortName} 전환: ${gm.shortLabel} 톱니비`}
                                           onClick={() =>
                                             handleChangeGearMode(def.id, gm.id)
                                           }
@@ -1699,14 +1699,14 @@ export default function AstralOrreryApp() {
                       {/* 12 Palace Buttons */}
                       <div className="lg:col-span-5 space-y-1.5">
                         <div className="flex items-center justify-between text-xs text-[#94A3B8]">
-                          <span>点击下方或 3D 外圈石碑选择宫位</span>
+                          <span>아래 또는 3D 바깥 고리 비석을 눌러 궁 위치를 선택하세요</span>
                           {swapSourceSlot !== null && (
                             <button
                               type="button"
                               onClick={() => setSwapSourceSlot(null)}
                               className="text-[#FBBF24] underline cursor-pointer"
                             >
-                              取消调换
+                              교체 취소
                             </button>
                           )}
                         </div>
@@ -1731,12 +1731,12 @@ export default function AstralOrreryApp() {
                               <button
                                 key={p.index}
                                 type="button"
-                                aria-label={`${p.branch}宫 ${
+                                aria-label={`${p.branch}궁 ${
                                   mod
                                     ? `${MODULES_BY_ID[mod.typeId].shortName} T${mod.tier}`
                                     : unlocked
-                                      ? '空槽'
-                                      : '未解锁'
+                                      ? '빈 슬롯'
+                                      : '미해금'
                                 }`}
                                 onClick={() => handleSlotButtonSelect(p.index)}
                                 className={`p-1.5 rounded-lg border flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
@@ -1758,7 +1758,7 @@ export default function AstralOrreryApp() {
                                   </span>
                                 ) : (
                                   <span className="text-[10px] text-[#64748B]">
-                                    {unlocked ? '空' : '锁'}
+                                    {unlocked ? '빔' : '잠금'}
                                   </span>
                                 )}
                               </button>
@@ -1771,7 +1771,7 @@ export default function AstralOrreryApp() {
                       <div className="lg:col-span-7 p-2.5 rounded-lg bg-[#0E172A] border border-[#243452]">
                         {!selectedSlotUnlocked ? (
                           <div className="text-xs text-[#94A3B8] py-4 text-center">
-                            【{selectedPalace.name}】尚未开放 · 累计 {formatNum(ERAS[1].unlockLuminance)} 星辉开放四正宫，敕令【八方星盘扩建】与【周天十二宫全开】开放其余石碑。
+                            【{selectedPalace.name}】 아직 열리지 않음 · 누적 {formatNum(ERAS[1].unlockLuminance)} 별빛으로 네 정궁이 열리고, 칙령 【팔방 성반 확장】과 【주천 십이궁 전개】가 나머지 비석을 엽니다.
                           </div>
                         ) : selectedModule ? (
                           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1782,7 +1782,7 @@ export default function AstralOrreryApp() {
                                   className="w-5 h-5"
                                 />
                                 <span className="text-sm font-bold text-[#F8FAFC]">
-                                  {selectedPalace.branch}宫 ·{' '}
+                                  {selectedPalace.branch}궁 ·{' '}
                                   {MODULES_BY_ID[selectedModule.typeId].name} (T
                                   {selectedModule.tier}/5)
                                 </span>
@@ -1791,7 +1791,7 @@ export default function AstralOrreryApp() {
                                 {MODULES_BY_ID[selectedModule.typeId].roleSummary}
                               </p>
                               <p className="text-[11px] text-[#FDE68A]">
-                                黄金光桥协同：
+                                황금 광교 협동:
                                 {MODULES_BY_ID[selectedModule.typeId].synergyHint}
                               </p>
                             </div>
@@ -1813,10 +1813,10 @@ export default function AstralOrreryApp() {
                                         : 'bg-[#111B30] text-[#475569] border-[#1E293B] cursor-not-allowed'
                                     }`}
                                   >
-                                    升至 T{selectedModule.tier + 1} ·{' '}
-                                    {formatNum(upCost.luminance)} 星辉
+                                    T로 승급{selectedModule.tier + 1} ·{' '}
+                                    {formatNum(upCost.luminance)} 별빛
                                     {upCost.aether > 0
-                                      ? ` + ${upCost.aether} 以太`
+                                      ? ` + ${upCost.aether} 에테르`
                                       : ''}
                                   </button>
                                 );
@@ -1834,7 +1834,7 @@ export default function AstralOrreryApp() {
                                 className="px-2.5 py-1.5 rounded-lg bg-[#15223B] hover:bg-[#1E3054] border border-[#334155] text-xs text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <ArrowLeftRight className="w-3.5 h-3.5" />
-                                <span>换位</span>
+                                <span>위치 교환</span>
                               </button>
 
                               <button
@@ -1842,14 +1842,14 @@ export default function AstralOrreryApp() {
                                 onClick={handleRemoveModule}
                                 className="px-2.5 py-1.5 rounded-lg bg-[#2A1215] hover:bg-[#451A1E] border border-[#7F1D1D] text-xs text-[#FCA5A5] cursor-pointer"
                               >
-                                拆卸
+                                분해
                               </button>
                             </div>
                           </div>
                         ) : (
                           <div className="space-y-2">
                             <div className="text-xs font-semibold text-[#FDE68A]">
-                              在【{selectedPalace.name}】镶嵌石碑机关：
+                              【{selectedPalace.name}】에 비석 장치 장착:
                             </div>
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                               {MODULE_DEFS.map((m) => {
@@ -1865,7 +1865,7 @@ export default function AstralOrreryApp() {
                                     type="button"
                                     disabled={!canBuy}
                                     title={`${m.roleSummary}（${m.synergyHint}）`}
-                                    aria-label={`镶嵌 ${m.name} · ${formatNum(cost.luminance)} 星辉`}
+                                    aria-label={`장착 ${m.name} · ${formatNum(cost.luminance)} 별빛`}
                                     onClick={() => handleInstallModule(m.id)}
                                     className={`p-2 rounded-lg border text-left flex items-center justify-between gap-1.5 ${
                                       canBuy
@@ -1882,8 +1882,8 @@ export default function AstralOrreryApp() {
                                     </span>
                                     <span className="text-[11px] font-mono-num shrink-0">
                                       {eraOk
-                                        ? `${formatNum(cost.luminance)}${cost.aether > 0 ? `+${cost.aether}以` : ''}`
-                                        : `第${m.unlockEra}纪`}
+                                        ? `${formatNum(cost.luminance)}${cost.aether > 0 ? `+${cost.aether}로` : ''}`
+                                        : `제${m.unlockEra}기`}
                                     </span>
                                   </button>
                                 );
@@ -1900,10 +1900,10 @@ export default function AstralOrreryApp() {
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
                         <span>
-                          每次子午撞击、精准擒纵与连珠都会向底座星炉泵入<strong className="text-[#FB923C]">星芒通量</strong>（切至「以太星炉」视角可近距观赏三釜能量导管！）
+                          자오 충돌, 정밀 탈진, 연주가 일어날 때마다 받침 별 화로에 펌프질됩니다<strong className="text-[#FB923C]">별빛 통량</strong>(「에테르 별 화로」 시점으로 바꾸면 세 가마의 에너지 도관을 가까이서 볼 수 있습니다!)
                         </span>
                         <span className="font-mono-num text-[#FB923C] font-semibold">
-                          当前星芒通量：{formatNum(uiRun.crucible.stellarFlux)}
+                          현재 별빛 통량:{formatNum(uiRun.crucible.stellarFlux)}
                         </span>
                       </div>
 
@@ -1917,12 +1917,12 @@ export default function AstralOrreryApp() {
 
                           const liveEffect =
                             ch.id === 'fusion'
-                              ? `当前星辉乘区 ×${Math.pow(1.18, lv).toFixed(2)}`
+                              ? `현재 별빛 배율 구역 ×${Math.pow(1.18, lv).toFixed(2)}`
                               : ch.id === 'dilation'
-                                ? `转速 +${lv * 6}% · 蓄能回充 +${lv * 15}%`
-                                : `连珠 +${lv * 10}% · 通量 +${lv * 15}%${
+                                ? `회전 +${lv * 6}% · 축적 충전 +${lv * 15}%`
+                                : `연주 +${lv * 10}% · 통량 +${lv * 15}%${
                                     lv >= 2
-                                      ? ` · 以太自凝 ${Math.round(uiRun.crucible.aetherSynthProgress * 100)}%`
+                                      ? ` · 에테르 자가 응축 ${Math.round(uiRun.crucible.aetherSynthProgress * 100)}%`
                                       : ''
                                   }`;
 
@@ -1950,7 +1950,7 @@ export default function AstralOrreryApp() {
 
                               <button
                                 type="button"
-                                aria-label={`淬炼 ${ch.name} 至 Lv.${lv + 1} · ${formatNum(cost.flux)} 通量`}
+                                aria-label={`담금질 ${ch.name} Lv.${lv + 1} · ${formatNum(cost.flux)} 통량`}
                                 disabled={!canAfford}
                                 onClick={() => handleUpgradeCrucible(ch.id)}
                                 className={`w-full py-1.5 px-3 rounded text-xs font-mono-num font-bold border ${
@@ -1959,8 +1959,8 @@ export default function AstralOrreryApp() {
                                     : 'bg-[#111B30] text-[#475569] border-[#1E293B] cursor-not-allowed'
                                 }`}
                               >
-                                淬炼升阶 · {formatNum(cost.flux)} 通量
-                                {cost.aether > 0 ? ` + ${cost.aether} 以太` : ''}
+                                담금질 승급 · {formatNum(cost.flux)} 통량
+                                {cost.aether > 0 ? ` + ${cost.aether} 에테르` : ''}
                               </button>
                             </div>
                           );
@@ -2008,7 +2008,7 @@ export default function AstralOrreryApp() {
                             <div className="min-w-0">
                               <div className="text-xs font-bold text-[#FDE68A]">
                                 {d.name}
-                                {!eraOk ? ` (第 ${d.era} 纪开放)` : ''}
+                                {!eraOk ? ` (제 ${d.era} 기 개방)` : ''}
                               </div>
                               <p className="text-[11px] text-[#CBD5E1] mt-0.5 leading-snug">
                                 {d.description}
@@ -2017,7 +2017,7 @@ export default function AstralOrreryApp() {
 
                             <button
                               type="button"
-                              aria-label={`颁布敕令 ${d.name}`}
+                              aria-label={`칙령 선포 ${d.name}`}
                               disabled={!canBuy}
                               onClick={() => handlePurchaseDirective(d.id)}
                               className={`px-3 py-1.5 rounded text-xs font-mono-num font-bold shrink-0 border whitespace-nowrap ${
@@ -2029,10 +2029,10 @@ export default function AstralOrreryApp() {
                               }`}
                             >
                               {owned
-                                ? '已颁布'
-                                : `${formatNum(d.costLuminance)} 星辉${
+                                ? '선포됨'
+                                : `${formatNum(d.costLuminance)} 별빛${
                                     d.costAether > 0
-                                      ? ` + ${d.costAether} 以太`
+                                      ? ` + ${d.costAether} 에테르`
                                       : ''
                                   }`}
                             </button>
@@ -2055,36 +2055,36 @@ export default function AstralOrreryApp() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="浑仪已暂停"
+          aria-label="혼의 일시정지"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75"
         >
           <div className="w-full max-w-md rounded-xl bg-[#0B1222] border border-[#C89B54] p-6 space-y-5 shadow-2xl">
             <div>
               <h2 className="text-xl font-bold text-[#FDE68A]">
-                天枢擒纵已锁止 · 暂停中
+                천추 탈진기 잠금 · 일시정지 중
               </h2>
               <p className="text-xs text-[#94A3B8] mt-1">
-                按 Esc 或 P 键可随时恢复三维天球运转
+                Esc 또는 P 키로 언제든 3차원 천구 가동을 재개할 수 있습니다
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 text-center">
               <div className="p-3 rounded-lg bg-[#101A2E] border border-[#243452]">
-                <div className="text-[11px] text-[#94A3B8]">本局星辉</div>
+                <div className="text-[11px] text-[#94A3B8]">이번 판 별빛</div>
                 <div className="text-sm font-bold font-mono-num text-[#FDE68A] mt-0.5">
                   {formatNum(uiRun.totalLuminanceRun)}
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-[#101A2E] border border-[#243452]">
-                <div className="text-[11px] text-[#94A3B8]">朔望连珠</div>
+                <div className="text-[11px] text-[#94A3B8]">합삭 연주</div>
                 <div className="text-sm font-bold font-mono-num text-[#38BDF8] mt-0.5">
-                  {formatNum(uiRun.totalSyzygies)} 次
+                  {formatNum(uiRun.totalSyzygies)} 회
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-[#101A2E] border border-[#243452]">
-                <div className="text-[11px] text-[#94A3B8]">智械执行</div>
+                <div className="text-[11px] text-[#94A3B8]">지능 실행</div>
                 <div className="text-sm font-bold font-mono-num text-[#6EE7B7] mt-0.5">
-                  {formatNum(uiRun.automator.totalActionsExecuted)} 次
+                  {formatNum(uiRun.automator.totalActionsExecuted)} 회
                 </div>
               </div>
             </div>
@@ -2095,28 +2095,28 @@ export default function AstralOrreryApp() {
                 onClick={() => setScreenState('playing')}
                 className="w-full py-2.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#090D16] text-xs font-bold cursor-pointer"
               >
-                继续运转浑仪
+                혼의 계속 가동
               </button>
               <button
                 type="button"
                 onClick={handleStartReplayGuide}
                 className="w-full py-2 rounded-lg bg-[#15223B] hover:bg-[#1E3054] border border-[#C89B54]/60 text-xs font-semibold text-[#FDE68A] cursor-pointer"
               >
-                重温五步实战带教
+                5단계 실전 튜토리얼 다시 보기
               </button>
               <button
                 type="button"
                 onClick={() => setShowTutorialModal(true)}
                 className="w-full py-2 rounded-lg bg-[#131F36] hover:bg-[#1C2D4F] border border-[#334155] text-xs font-medium text-[#E2E8F0] cursor-pointer"
               >
-                查阅三维图文指南 [H]
+                3차원 그림 안내서 보기 [H]
               </button>
               <button
                 type="button"
                 onClick={() => setScreenState('title')}
                 className="w-full py-2 rounded-lg bg-[#101829] hover:bg-[#18243D] border border-[#243452] text-xs font-medium text-[#94A3B8] hover:text-white cursor-pointer"
               >
-                返回标题星台
+                타이틀 별대로 돌아가기
               </button>
             </div>
           </div>
@@ -2130,34 +2130,34 @@ export default function AstralOrreryApp() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="浑天归一终章达成"
+          aria-label="혼천귀일 종장 달성"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75"
         >
           <div className="w-full max-w-lg rounded-xl bg-[#0B1222] border border-[#FDE047] p-6 space-y-5 shadow-2xl">
             <div>
               <h2 className="text-2xl font-bold text-[#FDE047]">
-                浑天归一 · 本源奇点已引燃！
+                혼천귀일 · 본원 특이점이 점화되었습니다!
               </h2>
               <p className="text-xs text-[#CBD5E1] mt-1 leading-relaxed">
-                万亿星辉与以太真髓在三维天球中心坍缩为永恒白金奇点，全局星辉产出永久额外 ×2.5，重铸星尘额外 +8！
+                조 단위 별빛과 에테르 진수가 3차원 천구 중심에서 붕괴해 영원한 백금 특이점이 되었고, 전체 별빛 산출이 영구히 추가 ×2.5, 재주조 성진 추가 +8!
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 text-center">
               <div className="p-3 rounded-lg bg-[#101A2E] border border-[#243452]">
-                <div className="text-[11px] text-[#94A3B8]">达成用时</div>
+                <div className="text-[11px] text-[#94A3B8]">달성 소요 시간</div>
                 <div className="text-sm font-bold font-mono-num text-[#FDE68A] mt-0.5">
                   {formatDuration(uiRun.runSeconds)}
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-[#101A2E] border border-[#243452]">
-                <div className="text-[11px] text-[#94A3B8]">最高连珠</div>
+                <div className="text-[11px] text-[#94A3B8]">최고 연주</div>
                 <div className="text-sm font-bold font-mono-num text-[#38BDF8] mt-0.5">
-                  {uiRun.bestSyzygyBodies} 曜同辉
+                  {uiRun.bestSyzygyBodies} 요 동휘
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-[#101A2E] border border-[#243452]">
-                <div className="text-[11px] text-[#94A3B8]">可获星尘</div>
+                <div className="text-[11px] text-[#94A3B8]">얻을 성진</div>
                 <div className="text-sm font-bold font-mono-num text-[#A5B4FC] mt-0.5">
                   +{formatNum(pendingStardust)}
                 </div>
@@ -2175,7 +2175,7 @@ export default function AstralOrreryApp() {
                 className="flex-1 py-2.5 px-4 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#090D16] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Cpu className="w-4 h-4" />
-                <span>继续无尽推演</span>
+                <span>무한 추론 계속</span>
               </button>
               <button
                 type="button"
@@ -2186,7 +2186,7 @@ export default function AstralOrreryApp() {
                 className="flex-1 py-2.5 px-4 rounded-lg bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>前往星盘重铸</span>
+                <span>성반 재주조로 이동</span>
               </button>
             </div>
           </div>

@@ -1,75 +1,75 @@
 {
   "metadata": {
-    "name": "经纬铁道 · 配色",
-    "description": "车厢卡、线路、玩家棋子与版图的颜色。cardColors 的键与 data/routes.json 中线路颜色的小写形式一致；万能牌键名为 locomotive（代码中的 LOCOMOTIVE），界面上称为「万能牌」。全部为本项目自定颜色。"
+    "name": "경위철도 · 배색",
+    "description": "객차 카드, 노선, 플레이어 말과 지도의 색입니다. cardColors의 키는 data/routes.json의 노선 색을 소문자로 바꾼 것과 같고, 와일드 카드 키 이름은 locomotive (코드의 LOCOMOTIVE)이며 화면에서는 「와일드 카드」라고 부릅니다. 모두 이 프로젝트가 직접 정한 색입니다."
   },
   "cardColors": {
     "red": {
       "id": "red",
-      "name": "红",
+      "name": "빨강",
       "hex": "#D64535",
       "border": "#8E2418",
       "contrastText": "#FFFFFF"
     },
     "blue": {
       "id": "blue",
-      "name": "蓝",
+      "name": "파랑",
       "hex": "#2D6FB7",
       "border": "#1B4677",
       "contrastText": "#FFFFFF"
     },
     "green": {
       "id": "green",
-      "name": "绿",
+      "name": "초록",
       "hex": "#3E9B5C",
       "border": "#24613A",
       "contrastText": "#FFFFFF"
     },
     "yellow": {
       "id": "yellow",
-      "name": "黄",
+      "name": "노랑",
       "hex": "#E8B930",
       "border": "#9A7612",
       "contrastText": "#2B2111"
     },
     "purple": {
       "id": "purple",
-      "name": "紫",
+      "name": "보라",
       "hex": "#7D58B0",
       "border": "#4C3175",
       "contrastText": "#FFFFFF"
     },
     "orange": {
       "id": "orange",
-      "name": "橙",
+      "name": "주황",
       "hex": "#E57A2E",
       "border": "#994914",
       "contrastText": "#FFFFFF"
     },
     "white": {
       "id": "white",
-      "name": "白",
+      "name": "흰색",
       "hex": "#EDE8DE",
       "border": "#8F887A",
       "contrastText": "#24211C"
     },
     "black": {
       "id": "black",
-      "name": "黑",
+      "name": "검정",
       "hex": "#34383F",
       "border": "#15171A",
       "contrastText": "#FFFFFF"
     },
     "locomotive": {
       "id": "locomotive",
-      "name": "万能",
+      "name": "와일드",
       "hex": "#2A9D8F",
       "border": "#17635A",
       "contrastText": "#FFFFFF"
     },
     "gray": {
       "id": "gray",
-      "name": "灰（仅线路）",
+      "name": "회색 (노선 전용)",
       "hex": "#A7A39A",
       "border": "#6B675F",
       "contrastText": "#24211C"

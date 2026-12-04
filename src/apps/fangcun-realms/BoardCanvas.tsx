@@ -335,7 +335,7 @@ export function BoardCanvas({ view, cat, colors, squares = [], ghost = null, fea
                   className="target"
                   role="button"
                   tabIndex={0}
-                  aria-label={s.label ? `银锭 (${s.x}, ${s.y})` : `放在 (${s.x}, ${s.y})`}
+                  aria-label={s.label ? `은괴 (${s.x}, ${s.y})` : `놓을 곳 (${s.x}, ${s.y})`}
                   aria-pressed={s.selected ?? false}
                   data-square={`${s.x},${s.y}`}
                   onClick={s.onClick}
@@ -414,21 +414,21 @@ export function BoardCanvas({ view, cat, colors, squares = [], ghost = null, fea
         )}
       </svg>
       <div className="fc-board-controls">
-        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 1.25)} title="放大" aria-label="放大">
+        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 1.25)} title="확대" aria-label="확대">
           <Plus className="size-4" />
         </button>
-        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 0.8)} title="缩小" aria-label="缩小">
+        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 0.8)} title="축소" aria-label="축소">
           <Minus className="size-4" />
         </button>
-        <button type="button" onClick={fit} title="显示全部" aria-label="显示全部">
+        <button type="button" onClick={fit} title="전체 보기" aria-label="전체 보기">
           <Maximize2 className="size-4" />
         </button>
         {lastPlaced && (
           <button
             type="button"
             onClick={() => centerOn(lastPlaced.x, lastPlaced.y)}
-            title="定位到当前板块"
-            aria-label="定位到当前板块"
+            title="현재 타일로 이동"
+            aria-label="현재 타일로 이동"
           >
             <Crosshair className="size-4" />
           </button>

@@ -29,7 +29,7 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
   return (
     <dialog
       ref={dialogRef}
-      aria-label="回响圣咏战术总谱"
+      aria-label="회향성가 전술 총보"
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -43,16 +43,16 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
         <div className="px-5 py-4 border-b border-[#1E293B] flex items-center justify-between gap-4 shrink-0">
           <div>
             <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
-              回响圣咏 · 时空团本总谱
+              회향성가 · 시공 레이드 총보
             </h2>
             <p className="text-xs text-[#94A3B8] mt-0.5">
-              每轮 16 秒回环都会把你的走位与特技录为真实残影，一人指挥坦、射、奶、法四重奏讨伐首领。
+              한 라운드 16초의 회귀가 당신의 이동과 기술을 진짜 잔상으로 녹화하며, 혼자서 탱·딜·힐·마법 사중주를 지휘해 보스를 토벌합니다.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="关闭战术总谱"
+            aria-label="전술 총보 닫기"
             className="w-8 h-8 rounded-lg bg-[#1E293B] hover:bg-[#334155] border border-[#334155] focus:outline-none focus-visible:border-[#F59E0B] flex items-center justify-center text-[#CBD5E1] cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -71,9 +71,9 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
                 <circle cx="148" cy="38" r="6" fill="#38BDF8" />
                 <circle cx="100" cy="38" r="9" fill="#EF4444" stroke="#FDE047" strokeWidth="2" />
               </svg>
-              <h3 className="font-bold text-[#FDE68A]">双生共鸣破甲</h3>
+              <h3 className="font-bold text-[#FDE68A]">쌍생 공명 파갑</h3>
               <p className="mt-1 text-xs text-[#CBD5E1]">
-                第 1 轨踩住西印、第 2 轨同时踩住东印 0.65 秒，直接震碎首领护甲，使其承受 2.0× 全队伤害！
+                1번 트랙이 서쪽 인장을, 2번 트랙이 동쪽 인장을 동시에 0.65초 밟으면 보스의 갑옷이 곧바로 부서져 팀 전체 피해를 2.0배로 받습니다!
               </p>
             </article>
 
@@ -84,9 +84,9 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
                 <circle cx="112" cy="42" r="5.5" fill="#38BDF8" />
                 <circle cx="100" cy="28" r="5.5" fill="#10B981" />
               </svg>
-              <h3 className="font-bold text-[#BAE6FD]">圣陨同圈分摊</h3>
+              <h3 className="font-bold text-[#BAE6FD]">성운 같은 원 분담</h3>
               <p className="mt-1 text-xs text-[#CBD5E1]">
-                巨型琥珀陨石圈单人硬吃重伤；2–3 个时间线的自己准时进圈即可均摊伤害并缩减全员特技冷却。
+                거대한 호박 운석 원은 혼자 맞으면 큰 피해를 입습니다. 2~3개 시간선의 자신이 제때 원에 들어가면 피해를 나눠 받고 전원의 기술 쿨다운도 줄어듭니다.
               </p>
             </article>
 
@@ -98,9 +98,9 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
                 <line x1="100" y1="38" x2="170" y2="38" stroke="#F472B6" strokeWidth="2.2" />
                 <line x1="100" y1="38" x2="168" y2="58" stroke="#FDE047" strokeWidth="2.2" />
               </svg>
-              <h3 className="font-bold text-[#FDA4AF]">跨轨棱门 & 逆命救赎</h3>
+              <h3 className="font-bold text-[#FDA4AF]">트랙 간 프리즘 문 & 역명 구원</h3>
               <p className="mt-1 text-xs text-[#CBD5E1]">
-                【星导】棱门可将所有时间线队友的弹道一分为三；【司祭】回春阵更能直接救活过去倒下的自己！
+                [별길잡이]의 프리즘 문은 모든 시간선 동료의 탄도를 셋으로 가르고, [사제]의 회춘진은 과거에 쓰러진 자신까지 곧바로 살릴 수 있습니다!
               </p>
             </article>
           </section>
@@ -108,7 +108,7 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
           {/* Four Specialist Classes */}
           <section>
             <h3 className="text-sm font-bold text-[#F8FAFC] mb-2.5">
-              四大交响声部专精（集齐登场自动合奏四声部圣咏）
+              네 교향 성부 전문화 (모두 모으면 등장하며 자동으로 사성부 성가를 합주)
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {HERO_CLASS_ORDER.map((cls) => {
@@ -145,18 +145,18 @@ export const HandbookModal: React.FC<HandbookModalProps> = ({
           {/* Controls Quick Reference */}
           <section className="rounded-lg bg-[#0F172A] border border-[#1E293B] p-3.5 text-xs text-[#CBD5E1] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="font-semibold text-[#F8FAFC]">操控速查：</span>
-              桌面端 <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">WASD / 方向键</kbd> 走位（自动锁定普攻），
-              <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">Space / E / 右键</kbd> 职业特技，
-              <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">R</kbd> 提前回溯叠影，
-              <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">Z</kbd> 撤销重录上一轨；手机端使用双拇指摇杆与特技键。
+              <span className="font-semibold text-[#F8FAFC]">조작 빠른 안내:</span>
+              데스크톱 <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">WASD / 방향키</kbd> 이동 (일반 공격 자동 조준),
+              <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">Space / E / 우클릭</kbd> 직업 기술,
+              <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">R</kbd> 미리 되감아 잔상 겹치기,
+              <kbd className="px-1.5 py-0.5 rounded bg-[#1E293B] text-[#F8FAFC]">Z</kbd> 이전 트랙 취소 후 다시 녹화; 모바일은 두 엄지 조이스틱과 기술 키를 사용합니다.
             </div>
             <button
               type="button"
               onClick={onReplayTutorial}
               className="px-3 py-1.5 rounded-md bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-bold text-xs cursor-pointer whitespace-nowrap shrink-0"
             >
-              重温实战带教
+              실전 튜토리얼 다시 보기
             </button>
           </section>
         </div>

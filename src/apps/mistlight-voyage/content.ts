@@ -12,31 +12,31 @@ export const DIFFICULTY_DEFS: Record<
   { name: string; description: string; allowance: number; hints: number }
 > = {
   relaxed: {
-    name: '轻松',
-    description: '提示不限次，优秀步数更宽裕',
+    name: '쉬움',
+    description: '힌트 무제한, 우수 단계 수 여유',
     allowance: 4,
     hints: Infinity,
   },
   standard: {
-    name: '标准',
-    description: '每关三次提示，从容寻找短航路',
+    name: '표준',
+    description: '스테이지마다 힌트 세 번, 느긋하게 짧은 항로 찾기',
     allowance: 2,
     hints: 3,
   },
   expert: {
-    name: '专家',
-    description: '不用提示，以最少步数赢得三枚星',
+    name: '전문가',
+    description: '힌트 없이 최소 단계로 별 세 개 획득',
     allowance: 0,
     hints: 0,
   },
 };
-export const LIGHT_NAMES = { 1: '金光', 2: '青光', 3: '双辉' } as const;
+export const LIGHT_NAMES = { 1: '금빛', 2: '청빛', 3: '쌍휘' } as const;
 export const TILE_NAMES: Record<TileKind, string> = {
-  mirror: '镜塔',
-  splitter: '分光塔',
-  tidal: '潮镜',
-  rock: '礁石',
-  gate: '潮礁',
+  mirror: '거울탑',
+  splitter: '분광탑',
+  tidal: '조수 거울',
+  rock: '암초',
+  gate: '조수 암초',
 };
 const m = (
   id: string,
@@ -81,18 +81,18 @@ const level = (
 export const LEVELS: Level[] = [
   level(
     'first-light',
-    '第一束光',
-    '初航',
-    '转动一座镜塔，让光向北，抵达沉睡的灯塔。',
+    '첫 빛줄기',
+    '첫 항해',
+    '거울탑 하나를 돌려 빛이 북쪽을 향해 잠든 등대에 닿게 하세요.',
     [m('a', 3, 4, 1), m('r1', 1, 1, 0, 'rock'), m('r2', 5, 5, 0, 'rock')],
     [s(0, 4)],
     [b('north', 3, 1)],
   ),
   level(
     'around-the-cape',
-    '绕过海岬',
-    '初航',
-    '光不会拐弯，但镜塔可以。沿着三座岛屿搭一条航路。',
+    '곶을 돌아서',
+    '첫 항해',
+    '빛은 꺾이지 않지만 거울탑은 꺾을 수 있습니다. 세 섬을 따라 항로를 하나 만드세요.',
     [
       m('a', 2, 5, 1),
       m('b', 2, 2, 1),
@@ -104,18 +104,18 @@ export const LEVELS: Level[] = [
   ),
   level(
     'a-light-in-two',
-    '一光两岸',
-    '初航',
-    '分光塔保留直行的光，也把一束光折向另一座岛。',
+    '빛 하나 두 해안',
+    '첫 항해',
+    '분광탑은 직진하는 빛을 남기면서 빛 한 줄기를 다른 섬으로 꺾기도 합니다.',
     [m('a', 3, 4, 1, 'splitter'), m('b', 5, 4, 1), m('r', 1, 1, 0, 'rock')],
     [s(0, 4)],
     [b('north', 3, 1), b('east', 5, 2)],
   ),
   level(
     'sisters',
-    '守望的双子',
-    '初航',
-    '两座灯塔必须同时亮起。先想清分岔，再调整两岸的镜塔。',
+    '지켜보는 쌍둥이',
+    '첫 항해',
+    '두 등대는 동시에 켜져야 합니다. 갈림길을 먼저 생각하고 양쪽 거울탑을 조정하세요.',
     [
       m('a', 2, 4, 1, 'splitter'),
       m('b', 2, 1, 1),
@@ -127,9 +127,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'rising-tide',
-    '潮水来信',
-    '潮间',
-    '涨潮淹没潮礁，也让带圆环的潮镜转过一个角度。',
+    '조수가 전하는 소식',
+    '조수 사이',
+    '밀물이 조수 암초를 삼키고 원이 있는 조수 거울도 각도를 한 번 돌립니다.',
     [
       m('a', 2, 5, 1),
       m('g', 2, 3, 0, 'gate'),
@@ -141,9 +141,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'tidal-fork',
-    '潮间岔路',
-    '潮间',
-    '一轮潮汐会改变整片海域，留意潮镜转向后的去处。',
+    '조수 사이의 갈림길',
+    '조수 사이',
+    '한 번의 조수가 해역 전체를 바꿉니다. 조수 거울이 돌아간 뒤의 방향을 살피세요.',
     [
       m('a', 2, 4, 1, 'splitter'),
       m('g', 2, 2, 0, 'gate'),
@@ -158,9 +158,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'three-harbours',
-    '三港回声',
-    '潮间',
-    '连续分光，把同一束光送到三处港湾。礁石会截断光路。',
+    '세 항구의 메아리',
+    '조수 사이',
+    '연속으로 분광해 같은 빛을 세 항구로 보내세요. 암초는 빛길을 끊습니다.',
     [
       m('a', 2, 3, 1, 'splitter'),
       m('b', 2, 1, 0),
@@ -174,9 +174,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'crossing-currents',
-    '交错的洋流',
-    '潮间',
-    '金光与青光可以交叉穿行。每座灯塔只认自己的颜色。',
+    '엇갈리는 해류',
+    '조수 사이',
+    '금빛과 청빛은 교차해 지나갈 수 있습니다. 등대마다 자기 색만 받습니다.',
     [
       m('a', 4, 2, 1),
       m('b', 4, 5, 1),
@@ -190,9 +190,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'meeting-lights',
-    '双辉相会',
-    '归航',
-    '双辉灯塔需要两种光同时抵达。让两条航路在此相遇。',
+    '쌍휘의 만남',
+    '귀항',
+    '쌍휘 등대는 두 빛이 동시에 닿아야 합니다. 두 항로가 이곳에서 만나게 하세요.',
     [
       m('a', 2, 5, 0),
       m('b', 2, 2, 1),
@@ -205,9 +205,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'moonlit-strait',
-    '月下海峡',
-    '归航',
-    '潮镜由潮汐统一控制。让金光分流，再把青光引入双辉港。',
+    '달빛 아래 해협',
+    '귀항',
+    '조수 거울은 조수가 일괄 제어합니다. 금빛을 나눠 갈라놓고 청빛을 쌍휘 항구로 끌어오세요.',
     [
       m('a', 2, 4, 1, 'splitter'),
       m('g', 2, 2, 0, 'gate'),
@@ -221,9 +221,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'the-long-way-home',
-    '远航的归人',
-    '归航',
-    '两道光、两处分岔。每一次转镜，都要照顾另一端的灯。',
+    '먼 항해의 귀환자',
+    '귀항',
+    '빛 둘, 갈림길 둘. 거울을 돌릴 때마다 반대편 등대도 챙겨야 합니다.',
     [
       m('a', 2, 3, 1, 'splitter'),
       m('b', 2, 0, 0),
@@ -237,9 +237,9 @@ export const LEVELS: Level[] = [
   ),
   level(
     'the-archipelago-awakes',
-    '群岛苏醒',
-    '归航',
-    '最后的航路属于整片群岛：分光、转潮，让四座灯塔一起醒来。',
+    '군도의 각성',
+    '귀항',
+    '마지막 항로는 군도 전체의 것입니다. 분광하고 조수를 돌려 네 등대를 한꺼번에 깨우세요.',
     [
       m('a', 2, 3, 1, 'splitter'),
       m('b', 2, 1, 0),

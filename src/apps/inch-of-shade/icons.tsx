@@ -41,7 +41,7 @@ export const CourtyardEmblem: React.FC<{ className?: string }> = ({ className })
     <ellipse cx="150" cy="176" rx="128" ry="42" fill="#B9A47C" />
     <ellipse cx="150" cy="166" rx="128" ry="42" fill="url(#ios-em-plate)" stroke="#B9A47C" strokeWidth="2" />
     <ellipse cx="150" cy="166" rx="104" ry="32" fill="none" stroke="#C9B48E" strokeWidth="1.2" strokeDasharray="3 5" />
-    {['辰', '巳', '午', '未', '申'].map((ch, i) => {
+    {['진', '사', '오', '미', '신'].map((ch, i) => {
       const a = Math.PI * (0.08 + i * 0.21);
       return (
         <text
@@ -116,7 +116,7 @@ export const SealStamp: React.FC<{ className?: string; title?: string }> = ({ cl
       transform="rotate(-6 16 16)"
       style={{ fontFamily: 'var(--ios-serif)' }}
     >
-      妙
+      묘
     </text>
   </svg>
 );

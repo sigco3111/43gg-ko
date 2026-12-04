@@ -190,13 +190,13 @@ export class ShadeBoardRenderer {
   public constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Canvas 2D 不可用');
+    if (!ctx) throw new Error('Canvas 2D를 사용할 수 없습니다');
     this.ctx = ctx;
     this.maskCanvas = document.createElement('canvas');
     const maskCtx = this.maskCanvas.getContext('2d');
     this.shadeCanvas = document.createElement('canvas');
     const shadeCtx = this.shadeCanvas.getContext('2d');
-    if (!maskCtx || !shadeCtx) throw new Error('Canvas 2D 不可用');
+    if (!maskCtx || !shadeCtx) throw new Error('Canvas 2D를 사용할 수 없습니다');
     this.maskCtx = maskCtx;
     this.shadeCtx = shadeCtx;
     this.cloudCanvas = document.createElement('canvas');
@@ -383,7 +383,7 @@ export class ShadeBoardRenderer {
     const level = this.level;
     if (level && cell >= 0 && kind === 'hot') {
       this.floaters.push({
-        text: '烫！',
+        text: '뜨거워!',
         x: (cell % level.width) + 0.5,
         y: Math.floor(cell / level.width) + 0.3,
         start: this.lastNow,
@@ -1985,7 +1985,7 @@ export class ShadeBoardRenderer {
       g.fill();
       g.stroke();
       g.fillStyle = INK;
-      g.font = `700 ${Math.round(c * 0.16)}px "Noto Sans SC", sans-serif`;
+      g.font = `700 ${Math.round(c * 0.16)}px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       g.fillText('?', bx, by + 1);
@@ -2075,7 +2075,7 @@ export class ShadeBoardRenderer {
       const t = (now - f.start) / 900;
       g.save();
       g.globalAlpha = 1 - easeOut(t) * 0.9;
-      g.font = `700 ${Math.round(c * 0.24)}px "Noto Sans SC", sans-serif`;
+      g.font = `700 ${Math.round(c * 0.24)}px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
       g.textAlign = 'center';
       g.lineWidth = 3;
       g.strokeStyle = 'rgba(255,250,240,0.9)';

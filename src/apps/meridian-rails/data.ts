@@ -59,11 +59,11 @@ export const PLAYER_COLOR_SOFT: Readonly<Record<PlayerColor, string>> = {
 };
 
 export const PLAYER_COLOR_NAME: Readonly<Record<PlayerColor, string>> = {
-  RED: '红',
-  BLUE: '蓝',
-  GREEN: '绿',
-  YELLOW: '黄',
-  BLACK: '黑',
+  RED: '빨강',
+  BLUE: '파랑',
+  GREEN: '초록',
+  YELLOW: '노랑',
+  BLACK: '검정',
 };
 
 export const ROUTE_COLOR_HEX: Readonly<Record<RouteColor, string>> = {
@@ -91,20 +91,20 @@ export const TRAIN_CARD_HEX: Readonly<Record<TrainCardColor, string>> = {
 };
 
 export const CARD_COLOR_NAME: Readonly<Record<TrainCardColor, string>> = {
-  PURPLE: '紫色',
-  WHITE: '白色',
-  BLUE: '蓝色',
-  YELLOW: '黄色',
-  ORANGE: '橙色',
-  BLACK: '黑色',
-  RED: '红色',
-  GREEN: '绿色',
-  LOCOMOTIVE: '万能牌',
+  PURPLE: '보라색',
+  WHITE: '흰색',
+  BLUE: '파란색',
+  YELLOW: '노란색',
+  ORANGE: '주황색',
+  BLACK: '검은색',
+  RED: '빨간색',
+  GREEN: '초록색',
+  LOCOMOTIVE: '와일드 카드',
 };
 
 export const ROUTE_COLOR_NAME: Readonly<Record<RouteColor, string>> = {
   ...CARD_COLOR_NAME,
-  GRAY: '灰色',
+  GRAY: '회색',
 } as Readonly<Record<RouteColor, string>>;
 
 export function cityName(id: string, zh = true): string {
@@ -121,9 +121,9 @@ export function routeTitle(route: RouteDefinition, zh = true): string {
 }
 
 export function routeTypeLabel(route: RouteDefinition): string {
-  if (route.type === 'FERRY') return `渡轮 · 需 ${route.requiredLocomotives} 张万能牌`;
-  if (route.type === 'TUNNEL') return '隧道';
-  return '普通路线';
+  if (route.type === 'FERRY') return `여객선 · 필요 ${route.requiredLocomotives} 장 포함`;
+  if (route.type === 'TUNNEL') return '터널';
+  return '일반 노선';
 }
 
 export const ROUTE_LENGTH_POINTS: Readonly<Record<number, number>> = {
@@ -136,5 +136,5 @@ export const ROUTE_LENGTH_POINTS: Readonly<Record<number, number>> = {
 };
 
 export function seatColorName(color: PlayerColor): string {
-  return `${PLAYER_COLOR_NAME[color]}色`;
+  return `${PLAYER_COLOR_NAME[color]}색`;
 }

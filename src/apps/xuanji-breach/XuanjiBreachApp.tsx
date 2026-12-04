@@ -907,33 +907,33 @@ export default function XuanjiBreachApp() {
     if (!onboardingStep) return null;
     if (onboardingStep === 1) {
       return {
-        badge: '实战带教 1/4 · 璇玑移星',
+        badge: '금색 원으로 표시된 황수가 아군 영맥 성을 겨누고 있습니다! 아래 「시계 회전」을 눌러 중앙 3×3 청동 선기환과 적 탄도를 90° 꺾어 성의 위기를 순식간에 풀어 보세요.',
         instruction:
-          '金色圆环标出的荒兽正锁定我方灵脉城池！点击下方「顺旋」将中央 3×3 青铜璇玑环连同敌军弹道偏转 90°，瞬间化解城池危机。',
-        ctaLabel: '示范顺旋',
+          '시계 회전 시범',
+        ctaLabel: '실전 튜토리얼 2/4 · 기동 이동',
       };
     }
     if (onboardingStep === 2) {
       return {
-        badge: '实战带教 2/4 · 机动走位',
+        badge: '성이 위기를 넘겼습니다! 모래판 위 청록색 강조 칸을 눌러 「진악」을 이동하세요 (터치 기기는 처음 가볍게 눌러 착지 미리보기, 다시 누르거나 「확정 실행」으로 수를 둡니다).',
         instruction:
-          '城池已转危为安！点击沙盘上的青绿高亮格移动「镇岳」（触屏设备首次轻点预演落点，再次轻点或点「确认执行」落子）。',
-        ctaLabel: '示范走位',
+          '이동 시범',
+        ctaLabel: '실전 튜토리얼 3/4 · 기문 충돌',
       };
     }
     if (onboardingStep === 3) {
       return {
-        badge: '实战带教 3/4 · 奇门撞击',
+        badge: '이동 후 주무기로 전환되었습니다! 주황빛 과녁 칸을 겨눠 공격하거나, 오른쪽 위 「나침 추론」을 눌러 밀치기·심연 추락과 충돌 연쇄의 최적 묘수를 한 번에 확인하세요.',
         instruction:
-          '移动后已切入主武器！瞄准橙红靶格出击，或点右上「司南推演」一键查看击退坠渊与撞击连锁的最优妙手。',
-        ctaLabel: '示范攻击',
+          '공격 시범',
+        ctaLabel: '실전 튜토리얼 4/4 · 정산과 차도살인',
       };
     }
     return {
-      badge: '实战带教 4/4 · 结算借刀',
+      badge: '이번 턴 배치를 마쳤습니다! 오른쪽 아래 「턴 종료」를 눌러 꺾인 황수의 헛발사나 자멸을 보세요. 4턴을 버티면 파진 승리입니다.',
       instruction:
-        '本回合部署妥当！点击右下角「结束回合」观看偏转后的荒兽空放或自相残杀；坚守完 4 回合即可破阵获胜。',
-      ctaLabel: '结束首回合',
+        '첫 턴 종료',
+      ctaLabel: '선기파진',
     };
   }, [onboardingStep]);
 
@@ -960,26 +960,26 @@ export default function XuanjiBreachApp() {
               <XuanjiBreachEmblemSvg className="w-14 h-14 sm:w-20 sm:h-20 shrink-0" />
               <div>
                 <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#FEF3C7]">
-                  璇玑破阵
+                  청동 나침반 이성 · 전체 공개 입체 모래판 전략 게임
                 </h1>
                 <p className="text-xs sm:text-base font-medium text-[#D97706] mt-0.5 sm:mt-1">
-                  青铜罗盘移星 · 全明牌立体沙盘战棋
+                  「진악, 경홍, 천공」 청동 신기 셋을 이끌고 구주 영맥을 지키세요. 황수는 매 턴 탄도를 공개로 겨눕니다. 밀치기 충돌, 수맥 전도, 중앙 3×3 「청동 선기환」 90° 회전을 잘 써서 적 무리를 심연에 빠뜨리거나 서로 해치게 하세요.
                 </p>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm leading-relaxed text-[#D6D0C4] max-w-lg">
-              率领「镇岳、惊鸿、天工」三尊青铜神机镇守九州灵脉。荒兽每回合明牌锁定弹道，善用击退撞击、水脉连电与中央 3×3「青铜璇玑环」90° 旋转，令群敌坠入深渊或自相残杀。
+              추론 난이도 (언제든 조절 가능, 기본 추천 「파진·표준」)
             </p>
 
             {/* Difficulty Tier Selector */}
             <div className="space-y-1.5">
               <div className="text-xs font-semibold text-[#A8A29E]">
-                推演难度（随时可调，默认推荐「破阵·标准」）
+                추론 난이도 선택
               </div>
               <div
                 role="group"
-                aria-label="选择推演难度"
+                aria-label="출정 전장 (해금됨: 제"
                 className="grid grid-cols-3 gap-2"
               >
                 {DIFFICULTY_ORDER.map((tier) => {
@@ -1011,11 +1011,11 @@ export default function XuanjiBreachApp() {
             {/* Sector Selector */}
             <div className="space-y-1.5">
               <div className="text-xs font-semibold text-[#A8A29E]">
-                出征战区（已解锁第 {meta.highestSectorReached + 1} 战区 · 最高 {meta.bestScore} 分）
+                전장 · 최고 {meta.highestSectorReached + 1} 점) {meta.bestScore} 출정 전장 선택
               </div>
               <div
                 role="group"
-                aria-label="选择出征战区"
+                aria-label="파진 시작"
                 className="grid grid-cols-3 gap-2"
               >
                 {SECTORS.map((sec, idx) => {
@@ -1061,7 +1061,7 @@ export default function XuanjiBreachApp() {
                 className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded bg-[#D97706] hover:bg-[#B45309] text-sm font-bold text-white transition-colors cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
-                <span>开始破阵</span>
+                <span>신입 튜토리얼</span>
               </button>
 
               <button
@@ -1071,7 +1071,7 @@ export default function XuanjiBreachApp() {
                 className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded bg-[#211C17] hover:bg-[#2E261F] border border-[#6B563E] text-sm font-semibold text-[#FDE68A] transition-colors cursor-pointer"
               >
                 <HelpCircle className="w-4 h-4 text-[#F59E0B]" />
-                <span>新手教学</span>
+                <span>병법 서적</span>
               </button>
 
               <button
@@ -1080,14 +1080,14 @@ export default function XuanjiBreachApp() {
                 className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded bg-[#211C17] hover:bg-[#2E261F] border border-[#5C4D3C] text-sm font-semibold text-[#E7E0D0] transition-colors cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>兵法典籍</span>
+                <span>데스크톱 마우스를 올리면 즉시 미리보기, 터치는 처음 가볍게 눌러 미리보기, 두 번째로 눌러 확정 · [R/T] 선기환 회전 · [H] 나침 묘수 힌트</span>
               </button>
             </div>
           </div>
 
           {/* Flat Borderless Single-Line Control Hint in Bottom Margin */}
           <div className="text-[11px] sm:text-xs text-[#A8A29E] tracking-wide pt-2">
-            桌面键鼠悬停即刻预演，触屏首次轻点预演、二次轻点确认 · [R/T] 旋转璇玑环 · [H] 司南妙手提示
+            무한 추론 · 제
           </div>
         </div>
       )}
@@ -1103,22 +1103,22 @@ export default function XuanjiBreachApp() {
                 <div>
                   <div className="text-[11px] font-semibold text-[#A8A29E]">
                     {battle.isEndless
-                      ? `无尽推演 · 第 ${battle.endlessLoop + 1} 轮`
+                      ? `바퀴 ${battle.endlessLoop + 1} 턴`
                       : `${activeSector.name} · ${activeDifficultyDef.label}`}
                   </div>
                   <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
                     <span className="text-sm sm:text-base font-bold font-mono-num text-[#FEF3C7]">
-                      回合 {battle.turn}/{battle.maxTurns}
+                      점수 {battle.turn}/{battle.maxTurns}
                     </span>
                     <span className="text-xs text-[#A8A29E]">·</span>
                     <span className="text-xs font-mono-num text-[#FBBF24]">
-                      星铁 {battle.starIron}
+                      성철 {battle.starIron}
                     </span>
                     <span className="hidden sm:inline text-xs text-[#A8A29E]">
                       ·
                     </span>
                     <span className="hidden sm:inline text-xs font-mono-num text-[#34D399]">
-                      得分 {battle.score}
+                      영맥 전력 {battle.score}
                     </span>
                   </div>
                 </div>
@@ -1128,7 +1128,7 @@ export default function XuanjiBreachApp() {
                 {/* Leyline Grid Power Pips */}
                 <div>
                   <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px] text-[#A8A29E] mb-0.5 sm:mb-1">
-                    <span>灵脉电力</span>
+                    <span>나침 추론 힌트 [H]</span>
                     <span className="font-mono-num font-bold text-[#FDE68A]">
                       {battle.gridPower}/{battle.maxGridPower}
                     </span>
@@ -1160,12 +1160,12 @@ export default function XuanjiBreachApp() {
                     e.currentTarget.blur();
                     handleTriggerHint();
                   }}
-                  title="司南推演提示 [H]"
+                  title="나침"
                   className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 rounded bg-[#1F1A15]/95 hover:bg-[#2E261E] border border-[#6B563E] text-xs font-semibold text-[#FDE68A] cursor-pointer"
                 >
                   <Compass className="w-3.5 h-3.5 text-[#F59E0B]" />
                   <span>
-                    司南<span className="hidden sm:inline">推演 [H]</span>
+                    추론 [H]<span className="hidden sm:inline">이번 턴 시작으로 되감기</span>
                   </span>
                 </button>
 
@@ -1177,7 +1177,7 @@ export default function XuanjiBreachApp() {
                     e.currentTarget.blur();
                     handleTemporalReset();
                   }}
-                  title="回溯本回合初"
+                  title="초보 가이드 열기"
                   className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded bg-[#1F1A15]/95 hover:bg-[#2E261E] disabled:opacity-40 border border-[#5C4D3C] text-xs font-medium text-[#E7E0D0] cursor-pointer disabled:cursor-not-allowed"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -1191,8 +1191,8 @@ export default function XuanjiBreachApp() {
                     e.currentTarget.blur();
                     setShowTutorial(true);
                   }}
-                  aria-label="打开新手指引"
-                  title="新手指引"
+                  aria-label="초보 가이드"
+                  title="병법 서적 열기"
                   className="p-1.5 sm:p-2 rounded bg-[#1F1A15]/95 hover:bg-[#2E261E] border border-[#5C4D3C] text-[#FDE68A] cursor-pointer"
                 >
                   <HelpCircle className="w-4 h-4" />
@@ -1205,8 +1205,8 @@ export default function XuanjiBreachApp() {
                     e.currentTarget.blur();
                     setShowCodex(true);
                   }}
-                  aria-label="打开兵法典籍"
-                  title="兵法典籍 [G]"
+                  aria-label="병법 서적 [G]"
+                  title="음소거 해제"
                   className="p-1.5 sm:p-2 rounded bg-[#1F1A15]/95 hover:bg-[#2E261E] border border-[#5C4D3C] text-[#E7E0D0] cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
@@ -1219,8 +1219,8 @@ export default function XuanjiBreachApp() {
                     e.currentTarget.blur();
                     handleToggleMute();
                   }}
-                  aria-label={meta.muted ? '取消静音' : '静音'}
-                  title="静音切换 [M]"
+                  aria-label={meta.muted ? '음소거' : '음소거 전환 [M]'}
+                  title="게임 일시정지"
                   className="hidden sm:inline-flex p-2 rounded bg-[#1F1A15]/95 hover:bg-[#2E261E] border border-[#5C4D3C] text-[#E7E0D0] cursor-pointer"
                 >
                   {meta.muted ? (
@@ -1238,8 +1238,8 @@ export default function XuanjiBreachApp() {
                     e.currentTarget.blur();
                     setScreenMode('paused');
                   }}
-                  aria-label="暂停游戏"
-                  title="暂停 [P]"
+                  aria-label="일시정지 [P]"
+                  title="건너뛰기"
                   className="p-1.5 sm:p-2 rounded bg-[#1F1A15]/95 hover:bg-[#2E261E] border border-[#5C4D3C] text-[#E7E0D0] cursor-pointer"
                 >
                   <Pause className="w-4 h-4" />
@@ -1276,7 +1276,7 @@ export default function XuanjiBreachApp() {
                     onClick={markTutorialDone}
                     className="px-2 py-1.5 rounded bg-[#1C1814] hover:bg-[#29221B] border border-[#5C4D3C] text-[11px] text-[#A8A29E] hover:text-[#F7F3E8] cursor-pointer whitespace-nowrap"
                   >
-                    跳过
+                    나침 묘수 추천:
                   </button>
                 </div>
               </div>
@@ -1291,7 +1291,7 @@ export default function XuanjiBreachApp() {
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-[#FDE68A] truncate">
                     {activeHint && !livePreviewResult
-                      ? `司南妙手推荐：${displayPreview.summaryTitle}`
+                      ? `확정 실행${displayPreview.summaryTitle}`
                       : displayPreview.summaryTitle}
                   </div>
                   <div className="text-[11px] text-[#D6D0C4] leading-snug">
@@ -1309,7 +1309,7 @@ export default function XuanjiBreachApp() {
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#10B981] hover:bg-[#059669] text-xs font-bold text-[#052E16] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Check className="w-3.5 h-3.5" />
-                    <span>确认执行</span>
+                    <span>이 묘수 실행</span>
                   </button>
                 )}
 
@@ -1322,7 +1322,7 @@ export default function XuanjiBreachApp() {
                     }
                     className="px-3 py-1.5 rounded bg-[#10B981] hover:bg-[#059669] text-xs font-bold text-[#052E16] cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    执行此妙手
+                    네모 벽돌
                   </button>
                 )}
               </div>
@@ -1334,12 +1334,12 @@ export default function XuanjiBreachApp() {
             <div className="hidden md:block self-end pointer-events-none max-w-xs px-3.5 py-2.5 rounded bg-[#161310]/92 border border-[#44382C] text-xs space-y-1">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-bold text-[#FEF3C7]">
-                  {TERRAIN_META[inspectedTileInfo.tile.terrain]?.name ?? '方砖'}{' '}
+                  {TERRAIN_META[inspectedTileInfo.tile.terrain]?.name ?? '선기 회전환'}{' '}
                   ({inspectedTileInfo.coord.r + 1},
                   {inspectedTileInfo.coord.c + 1})
                 </span>
                 {inspectedTileInfo.tile.isLuopanRing && (
-                  <span className="text-[11px] text-[#F59E0B]">璇玑旋转环</span>
+                  <span className="text-[11px] text-[#F59E0B]">완료</span>
                 )}
               </div>
               {inspectedTileInfo.unit ? (
@@ -1399,13 +1399,13 @@ export default function XuanjiBreachApp() {
                         </span>
                         {unit.hasActed && (
                           <span className="text-[10px] font-normal text-[#78716C]">
-                            毕
+                            ·방패
                           </span>
                         )}
                       </div>
                       <div className="text-[10px] sm:text-[11px] font-mono-num text-[#A8A29E] truncate">
                         HP {unit.hp}/{unit.maxHp}
-                        {unit.shielded ? '·盾' : ''}
+                        {unit.shielded ? '이동' : ''}
                       </div>
                     </div>
                   </button>
@@ -1430,10 +1430,10 @@ export default function XuanjiBreachApp() {
                   }`}
                 >
                   <div className="text-[11px] sm:text-xs font-bold">
-                    <span className="hidden sm:inline">[W] </span>走位
+                    <span className="hidden sm:inline">[W] </span>사거리
                   </div>
                   <div className="text-[10px] text-[#A8A29E]">
-                    射程 {selectedUnit.moveRange} 格
+                    되돌리기 {selectedUnit.moveRange} 칸
                   </div>
                 </button>
 
@@ -1495,7 +1495,7 @@ export default function XuanjiBreachApp() {
                     className="inline-flex items-center gap-1 px-2 py-1.5 rounded bg-[#241E19] hover:bg-[#332A22] border border-[#5C4D3C] text-[11px] sm:text-xs text-[#E7E0D0] cursor-pointer whitespace-nowrap"
                   >
                     <Undo2 className="w-3.5 h-3.5" />
-                    <span>撤回</span>
+                    <span>선기 (</span>
                   </button>
                 )}
               </div>
@@ -1505,7 +1505,7 @@ export default function XuanjiBreachApp() {
             <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0">
               <div className="flex items-center gap-1 px-2 py-1 rounded bg-[#231C14] border border-[#6B563E]">
                 <span className="text-[11px] font-semibold text-[#FBBF24] mr-0.5 whitespace-nowrap">
-                  璇玑({battle.luopanCharges})
+                  시계 회전{battle.luopanCharges})
                 </span>
                 <button
                   type="button"
@@ -1523,7 +1523,7 @@ export default function XuanjiBreachApp() {
                 >
                   <RotateCw className="w-3.5 h-3.5" />
                   <span>
-                    顺旋<span className="hidden sm:inline"> [R]</span>
+                    반시계 회전<span className="hidden sm:inline"> [R]</span>
                   </span>
                 </button>
 
@@ -1543,7 +1543,7 @@ export default function XuanjiBreachApp() {
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>
-                    逆旋<span className="hidden sm:inline"> [T]</span>
+                    턴 종료<span className="hidden sm:inline"> [T]</span>
                   </span>
                 </button>
               </div>
@@ -1554,7 +1554,7 @@ export default function XuanjiBreachApp() {
                 onClick={handleEndTurn}
                 className="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded bg-[#D97706] hover:bg-[#B45309] text-xs font-bold text-white transition-colors cursor-pointer whitespace-nowrap"
               >
-                结束回合<span className="hidden sm:inline"> [Space]</span>
+                모래판 추론이 일시정지되었습니다<span className="hidden sm:inline"> [Space]</span>
               </button>
             </div>
           </div>
@@ -1575,18 +1575,18 @@ export default function XuanjiBreachApp() {
                 id="xuanji-pause-title"
                 className="text-xl font-bold text-[#FEF3C7]"
               >
-                沙盘推演已暂停
+                · 제
               </h2>
               <p className="text-xs text-[#A8A29E] mt-1">
-                {activeSector.name} · {activeDifficultyDef.label} · 第{' '}
-                {battle.turn}/{battle.maxTurns} 回合
+                {activeSector.name} · {activeDifficultyDef.label} 장착한 기문 비보:{' '}
+                {battle.turn}/{battle.maxTurns} 점수
               </p>
             </div>
 
             {battle.relics.length > 0 && (
               <div className="space-y-1.5">
                 <div className="text-xs font-semibold text-[#FBBF24]">
-                  已装配奇门秘宝：
+                  파진 계속
                 </div>
                 <div className="space-y-1">
                   {battle.relics.map((rId) => (
@@ -1608,7 +1608,7 @@ export default function XuanjiBreachApp() {
                 onClick={() => setScreenMode('playing')}
                 className="w-full py-2.5 rounded bg-[#D97706] hover:bg-[#B45309] text-sm font-bold text-white cursor-pointer"
               >
-                继续破阵
+                이 전장 다시 시작
               </button>
               <button
                 type="button"
@@ -1618,7 +1618,7 @@ export default function XuanjiBreachApp() {
                 }}
                 className="w-full py-2.5 rounded bg-[#241E19] hover:bg-[#332A22] border border-[#6B563E] text-sm font-semibold text-[#FDE68A] cursor-pointer"
               >
-                开启四步实战带教
+                요령을 알았으니 모래판으로
               </button>
               <button
                 type="button"
@@ -1627,14 +1627,14 @@ export default function XuanjiBreachApp() {
                 }
                 className="w-full py-2.5 rounded bg-[#241E19] hover:bg-[#332A22] border border-[#5C4D3C] text-sm font-semibold text-[#E7E0D0] cursor-pointer"
               >
-                重开本战区
+                메인 타이틀로
               </button>
               <button
                 type="button"
                 onClick={() => setScreenMode('title')}
                 className="w-full py-2.5 rounded bg-[#1C1814] hover:bg-[#26201A] border border-[#382E26] text-sm text-[#A8A29E] cursor-pointer"
               >
-                返回主标题
+                구주 대진 성공 · 도철 토벌
               </button>
             </div>
           </div>
@@ -1724,34 +1724,34 @@ export default function XuanjiBreachApp() {
                 }`}
               >
                 {battle.phase === 'victory'
-                  ? '九州大阵功成 · 饕餮伏诛'
-                  : '九州灵脉枯竭 · 防线失守'}
+                  ? '구주 영맥 고갈 · 방어선 붕괴'
+                  : '천추 왕정 전역 대승!'}
               </div>
               <h2
                 id="xuanji-outcome-title"
                 className="text-2xl font-bold text-[#FEF3C7] mt-1"
               >
                 {battle.phase === 'victory'
-                  ? '天枢王庭战役大捷！'
-                  : '机巧沙盘推演终结'}
+                  ? '기교 모래판 추론 종료'
+                  : '총 전공 점수'}
               </h2>
             </div>
 
             <div className="grid grid-cols-3 gap-3 font-mono-num">
               <div className="p-3 rounded bg-[#1F1A15] border border-[#44382C]">
-                <div className="text-[11px] text-[#A8A29E]">总战功得分</div>
+                <div className="text-[11px] text-[#A8A29E]">격파한 황수</div>
                 <div className="text-lg font-bold text-[#FBBF24] mt-0.5">
                   {battle.score}
                 </div>
               </div>
               <div className="p-3 rounded bg-[#1F1A15] border border-[#44382C]">
-                <div className="text-[11px] text-[#A8A29E]">击破荒兽</div>
+                <div className="text-[11px] text-[#A8A29E]">기문 연쇄/자멸</div>
                 <div className="text-lg font-bold text-[#34D399] mt-0.5">
                   {battle.totalKills}
                 </div>
               </div>
               <div className="p-3 rounded bg-[#1F1A15] border border-[#44382C]">
-                <div className="text-[11px] text-[#A8A29E]">奇门连锁/误伤</div>
+                <div className="text-[11px] text-[#A8A29E]">신기를 이끌고 무한 추론으로</div>
                 <div className="text-lg font-bold text-[#38BDF8] mt-0.5">
                   {battle.chainKills + battle.friendlyFireCount}
                 </div>
@@ -1785,7 +1785,7 @@ export default function XuanjiBreachApp() {
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-[#112A26] hover:bg-[#163832] border border-[#10B981] text-xs font-bold text-[#A7F3D0] cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>携神机进入无尽推演</span>
+                  <span>한 판 더</span>
                 </button>
               )}
 
@@ -1795,7 +1795,7 @@ export default function XuanjiBreachApp() {
                 onClick={() => handleStartCampaign(0, false)}
                 className="px-5 py-2.5 rounded bg-[#D97706] hover:bg-[#B45309] text-xs font-bold text-white cursor-pointer"
               >
-                再战一局
+                연무 · 쉬움
               </button>
             </div>
           </div>

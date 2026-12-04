@@ -193,7 +193,7 @@ export function BoardViewport({
     <div
       ref={outerRef}
       className={cn('board-stage relative h-full w-full overflow-hidden rounded-2xl bg-[#241b15]', className)}
-      aria-label="版图：拖动平移，滚轮或双指缩放"
+      aria-label="지도: 끌어서 이동, 휠 또는 두 손가락으로 확대/축소"
     >
       <div ref={innerRef} style={{ width: 1920, height: 1080, transformOrigin: '0 0', willChange: 'transform' }}>
         {children}
@@ -204,7 +204,7 @@ export function BoardViewport({
           type="button"
           onClick={() => zoomButton(1 / 1.2)}
           className="grid size-7 sm:size-8 place-items-center rounded-lg text-(--mer-paper-300) transition hover:bg-white/[0.08] hover:text-white cursor-pointer"
-          aria-label="缩小"
+          aria-label="축소"
         >
           <Minus className="size-3.5 sm:size-4" />
         </button>
@@ -213,7 +213,7 @@ export function BoardViewport({
           type="button"
           onClick={() => zoomButton(1.2)}
           className="grid size-7 sm:size-8 place-items-center rounded-lg text-(--mer-paper-300) transition hover:bg-white/[0.08] hover:text-white cursor-pointer"
-          aria-label="放大"
+          aria-label="확대"
         >
           <Plus className="size-3.5 sm:size-4" />
         </button>
@@ -222,8 +222,8 @@ export function BoardViewport({
           type="button"
           onClick={fit}
           className="grid size-7 sm:size-8 place-items-center rounded-lg text-(--mer-paper-300) transition hover:bg-white/[0.08] hover:text-white cursor-pointer"
-          aria-label="显示整张地图"
-          title="显示整张地图"
+          aria-label="지도 전체 보기"
+          title="지도 전체 보기"
         >
           <Maximize className="size-3.5 sm:size-4" />
         </button>

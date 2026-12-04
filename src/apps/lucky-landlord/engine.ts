@@ -375,7 +375,7 @@ export function createNewRun(
     activeContracts: [],
     currentEventId: null,
 
-    lastTurnSummary: ['新账本已开启，点击「摇动账本」开始第一轮收租！'],
+    lastTurnSummary: ['새 장부가 열렸습니다. 「장부 돌리기」를 눌러 첫 월세를 걷으세요!'],
   };
 }
 
@@ -458,7 +458,7 @@ export function evaluateSpin(
     if (!detail.symbolUid || !detail.defId) {
       if (room === 'express_hub') {
         detail.baseCoins = 2;
-        detail.notes.push('驿站保底 +2');
+        detail.notes.push('역참 보장 +2');
       }
       continue;
     }
@@ -472,17 +472,17 @@ export function evaluateSpin(
     if (def.id === 'lucky_dice') {
       const roll = diceValueAtCell(i, inst.stars);
       base += roll;
-      detail.notes.push(`掷出 ${roll} 点`);
+      detail.notes.push(`굴림 ${roll} 점`);
       if ((inst.stars === 1 && roll === 6) || (inst.stars === 2 && roll === 14)) {
         const crit = inst.stars === 2 ? 8 : 4;
         detail.synergyCoins += crit;
-        detail.notes.push(`豹子暴击 +${crit}`);
+        detail.notes.push(`6 치명타 +${crit}`);
       }
     }
 
     if (def.id === 'thief' && isProtectedByQuietSuite(i)) {
       base = 0;
-      detail.notes.push('隔音防盗 0');
+      detail.notes.push('방음 방범 0');
     }
 
     // Stream relic flat bonuses
@@ -520,11 +520,11 @@ export function evaluateSpin(
       (def.stream === 'garden' || def.stream === 'pet' || def.stream === 'tea_night')
     ) {
       base += 3;
-      detail.notes.push('温室滋养 +3');
+      detail.notes.push('온실 영양 +3');
     }
     if (room === 'express_hub') {
       base += 2;
-      detail.notes.push('驿站驻点 +2');
+      detail.notes.push('역참 주둔 +2');
     }
 
     detail.baseCoins = base;
@@ -539,7 +539,7 @@ export function evaluateSpin(
     if (state.board[targetCellIdx].room === 'express_hub') {
       target.synergyCoins += 8;
       dispatchEarned += 1;
-      target.notes.push('驿站拆解返利 +8 / 调度令+1');
+      target.notes.push('역참 해체 환급 +8 / 조도령+1');
     }
   };
 
@@ -560,15 +560,15 @@ export function evaluateSpin(
       if (c.defId === 'thief' && !c.destroyed) {
         const bounty = primaryGuard.stars === 2 ? 50 : 25;
         primaryGuard.synergyCoins += bounty;
-        primaryGuard.notes.push(`抓获小偷 +${bounty}`);
+        primaryGuard.notes.push(`도둑 검거 +${bounty}`);
         if (c.stars === 2) {
           c.synergyCoins += 55;
           dispatchEarned += 1;
-          c.notes.push('大盗赃款 +55 / 调度令+1');
+          c.notes.push('대도 장물 +55 / 조도령+1');
         } else {
           c.baseCoins = 0;
         }
-        markDestroyed(c.cellIndex, '落网除名');
+        markDestroyed(c.cellIndex, '검거되어 제명');
       }
     }
   }
@@ -589,15 +589,15 @@ export function evaluateSpin(
           const perm = inst.stars === 2 ? 3 : 1;
           detail.synergyCoins += burst;
           inst.permBonus += perm;
-          detail.notes.push(`吸珍珠 +${burst} (永久+${perm})`);
-          markDestroyed(nIdx, '化入奶茶');
+          detail.notes.push(`진주 흡수 +${burst} (영구+${perm})`);
+          markDestroyed(nIdx, '밀크티에 흡수됨');
         } else if (nb.defId === 'kumquat_tree') {
           const teaGain = inst.stars === 2 ? 8 : 5;
           const treeGain = nb.stars === 2 ? 8 : 3;
           detail.synergyCoins += teaGain;
           nb.synergyCoins += treeGain;
-          detail.notes.push(`鲜摘金桔 +${teaGain}`);
-          nb.notes.push(`茶社采果 +${treeGain}`);
+          detail.notes.push(`금귤 수확 +${teaGain}`);
+          nb.notes.push(`찻집 과일 수확 +${treeGain}`);
         }
       }
     }
@@ -611,8 +611,8 @@ export function evaluateSpin(
           const perm = inst.stars === 2 ? 4 : 2;
           detail.synergyCoins += burst;
           inst.permBonus += perm;
-          detail.notes.push(`吨吨吸料 +${burst}`);
-          markDestroyed(t, '收入茶桶');
+          detail.notes.push(`꿀꺽 토핑 흡수 +${burst}`);
+          markDestroyed(t, '꿀꺽통에 들어감');
         }
       }
     }
@@ -628,8 +628,8 @@ export function evaluateSpin(
           const perm = inst.stars === 2 ? 3 : 1;
           detail.synergyCoins += burst;
           inst.permBonus += perm;
-          detail.notes.push(`炫罐头 +${burst} (永久+${perm})`);
-          markDestroyed(nIdx, '被猫吃光');
+          detail.notes.push(`캔 자랑 +${burst} (영구+${perm})`);
+          markDestroyed(nIdx, '고양이가 다 먹음');
         }
       }
     }
@@ -648,22 +648,22 @@ export function evaluateSpin(
           const oreBurst = nb.stars === 2 ? 32 : 14;
           nb.synergyCoins += oreBurst;
           queueSpawn(nIdx, 'ice_jade', nb.stars);
-          markDestroyed(nIdx, `出翡翠 +${oreBurst}`);
+          markDestroyed(nIdx, `비취 생산 +${oreBurst}`);
 
           if (detail.defId === 'miner') {
             const wage = inst.stars === 2 ? 16 : 8;
             const perm = inst.stars === 2 ? 2 : 1;
             detail.synergyCoins += wage;
             inst.permBonus += perm;
-            detail.notes.push(`采矿赏金 +${wage}`);
+            detail.notes.push(`채굴 포상 +${wage}`);
           } else if (detail.defId === 'steel_pickaxe') {
             const bonus = inst.stars === 2 ? 12 : 4;
             detail.synergyCoins += bonus;
-            detail.notes.push(`镐击碎矿 +${bonus}`);
+            detail.notes.push(`곡괭이 광석 깨기 +${bonus}`);
           } else {
             const bonus = inst.stars === 2 ? 14 : 6;
             detail.synergyCoins += bonus;
-            detail.notes.push(`锤碎原石 +${bonus}`);
+            detail.notes.push(`망치로 원석 깨기 +${bonus}`);
           }
         } else if (
           nb.defId === 'piggy_bank' &&
@@ -674,10 +674,10 @@ export function evaluateSpin(
           const mult = nb.stars === 2 ? 3.5 : 3;
           const payout = Math.round(saved * mult);
           nb.synergyCoins += payout;
-          markDestroyed(nIdx, `砸罐暴富 +${payout}`);
+          markDestroyed(nIdx, `통 깨고 대박 +${payout}`);
           const toolBonus = inst.stars === 2 ? 14 : 6;
           detail.synergyCoins += toolBonus;
-          detail.notes.push(`破罐奖励 +${toolBonus}`);
+          detail.notes.push(`깨진 통 보상 +${toolBonus}`);
         }
       }
     }
@@ -697,29 +697,29 @@ export function evaluateSpin(
           nb.synergyCoins += boxBurst;
           if (nb.stars === 2) dispatchEarned += 1;
           queueSpawn(nIdx, 'blind_box', 1);
-          markDestroyed(nIdx, `秒拆快递 +${boxBurst}`);
+          markDestroyed(nIdx, `택배 즉시 개봉 +${boxBurst}`);
 
           const openerGain = inst.stars === 2 ? 14 : 6;
           detail.synergyCoins += openerGain;
-          detail.notes.push(`拆包提成 +${openerGain}`);
+          detail.notes.push(`개봉 수수료 +${openerGain}`);
         } else if (nb.defId === 'blind_box' && detail.defId === 'utility_knife') {
           const blindBurst = (nb.stars === 2 ? 48 : 22) + eventExtra + gloveExtra;
           nb.synergyCoins += blindBurst;
-          markDestroyed(nIdx, `开出隐藏款 +${blindBurst}`);
+          markDestroyed(nIdx, `히든 개봉 +${blindBurst}`);
 
           const openerGain = inst.stars === 2 ? 14 : 6;
           detail.synergyCoins += openerGain;
-          detail.notes.push(`开盒惊喜 +${openerGain}`);
+          detail.notes.push(`개봉 서프라이즈 +${openerGain}`);
         } else if (nb.defId === 'vault_safe' && detail.defId === 'master_key') {
           const safeBurst = nb.stars === 2 ? 80 : 36;
           nb.synergyCoins += safeBurst;
           if (nb.stars === 2) renovationTicketsEarned += 1;
           queueSpawn(nIdx, 'ice_jade', nb.stars);
-          markDestroyed(nIdx, `开启金柜 +${safeBurst}`);
+          markDestroyed(nIdx, `금궤 개방 +${safeBurst}`);
 
           const keyGain = inst.stars === 2 ? 15 : 6;
           detail.synergyCoins += keyGain;
-          detail.notes.push(`开锁赏金 +${keyGain}`);
+          detail.notes.push(`개문 포상 +${keyGain}`);
         }
       }
     }
@@ -743,7 +743,7 @@ export function evaluateSpin(
     if (detail.defId === 'piggy_bank') {
       const saveAdd = inst.stars === 2 ? 6 : 3;
       inst.permBonus += saveAdd;
-      detail.notes.push(`储蓄累计 +${inst.permBonus}`);
+      detail.notes.push(`저축 누적 +${inst.permBonus}`);
     }
 
     if (detail.defId === 'watering_can') {
@@ -760,7 +760,7 @@ export function evaluateSpin(
           const nbInst = workingByUid.get(nb.symbolUid)!;
           nbInst.permBonus += growAmt;
           detail.synergyCoins += growAmt * 2;
-          nb.notes.push(`浇水永久+${growAmt}`);
+          nb.notes.push(`물주기 영구+${growAmt}`);
         }
       }
     }
@@ -772,7 +772,7 @@ export function evaluateSpin(
         inst.counter = 0;
         const inc = inst.stars === 2 ? 2 : 1;
         inst.permBonus += inc;
-        detail.notes.push(`多肉长大 永久+${inc}`);
+        detail.notes.push(`다육 성장 영구+${inc}`);
       }
     }
 
@@ -783,7 +783,7 @@ export function evaluateSpin(
         const burst = inst.stars === 2 ? 28 : 12;
         detail.synergyCoins += burst;
         if (inst.stars === 2) dispatchEarned += 1;
-        detail.notes.push(`锦鲤吐瑞 +${burst}`);
+        detail.notes.push(`비단잉어 상서 +${burst}`);
       }
     }
 
@@ -798,7 +798,7 @@ export function evaluateSpin(
         } else {
           queueSpawn(i, 'lucky_coin', 1);
         }
-        detail.notes.push(`摇钱落宝 +${burst}`);
+        detail.notes.push(`돈나무 낙보 +${burst}`);
       }
     }
 
@@ -810,7 +810,7 @@ export function evaluateSpin(
         const burst = inst.stars === 2 ? 15 : 6;
         detail.synergyCoins += burst;
         queueSpawn(i, 'sea_pearl', 1);
-        detail.notes.push(`孕育珍珠 +${burst}`);
+        detail.notes.push(`진주 양성 +${burst}`);
       }
     }
 
@@ -824,7 +824,7 @@ export function evaluateSpin(
         detail.synergyCoins += burst;
         if (inst.stars === 2) dispatchEarned += 1;
         queueSpawn(i, 'blind_box', 1);
-        markDestroyed(i, `自动拆箱 +${burst}`);
+        markDestroyed(i, `자동 개봉 +${burst}`);
       }
     }
 
@@ -834,7 +834,7 @@ export function evaluateSpin(
         inst.counter = 0;
         if (inst.stars === 2) dispatchEarned += 1;
         queueSpawn(i, 'parcel_box', 1);
-        detail.notes.push('新件入柜');
+        detail.notes.push('새 택배 입고');
       }
     }
 
@@ -846,7 +846,7 @@ export function evaluateSpin(
         const bonus = inst.stars === 2 ? 16 : 8;
         detail.synergyCoins += bonus;
         renovationTicketsEarned += 1;
-        detail.notes.push(`施工完毕 +${bonus} / 装修券+1`);
+        detail.notes.push(`공사 완료 +${bonus} / 인테리어권+1`);
       }
     }
   }
@@ -880,7 +880,7 @@ export function evaluateSpin(
       if (nightCount > 1) {
         const extra = nightCount - 1;
         detail.synergyCoins += extra;
-        detail.notes.push(`招牌人气 +${extra}`);
+        detail.notes.push(`시그니처 인기 +${extra}`);
       }
     }
 
@@ -893,7 +893,7 @@ export function evaluateSpin(
       if (matches > 0) {
         const gain = matches * (inst.stars === 2 ? 7 : 3);
         detail.synergyCoins += gain;
-        detail.notes.push(`清爽解腻 +${gain}`);
+        detail.notes.push(`상쾌한 느끼함 해소 +${gain}`);
       }
     }
 
@@ -912,7 +912,7 @@ export function evaluateSpin(
       if (count > 0) {
         const gain = count * (inst.stars === 2 ? 3 : 2);
         detail.synergyCoins += gain;
-        detail.notes.push(`顺路派送 +${gain}`);
+        detail.notes.push(`가는 길 배달 +${gain}`);
       }
     }
 
@@ -925,7 +925,7 @@ export function evaluateSpin(
       if (humans > 0) {
         const gain = humans * (inst.stars === 2 ? 5 : 2);
         detail.synergyCoins += gain;
-        detail.notes.push(`食客满座 +${gain}`);
+        detail.notes.push(`손님 만석 +${gain}`);
       }
     }
 
@@ -940,7 +940,7 @@ export function evaluateSpin(
       if (stalls > 0) {
         const gain = stalls * (inst.stars === 2 ? 11 : 5);
         detail.synergyCoins += gain;
-        detail.notes.push(`大快朵颐 +${gain}`);
+        detail.notes.push(`배불리 먹기 +${gain}`);
       }
     }
 
@@ -956,7 +956,7 @@ export function evaluateSpin(
         catnips * (inst.stars === 2 ? 9 : 4);
       if (gain > 0) {
         detail.synergyCoins += gain;
-        detail.notes.push(`悠闲踱步 +${gain}`);
+        detail.notes.push(`느긋한 산책 +${gain}`);
       }
     }
 
@@ -969,7 +969,7 @@ export function evaluateSpin(
       if (cats > 0) {
         const gain = cats * (inst.stars === 2 ? 7 : 3);
         detail.synergyCoins += gain;
-        detail.notes.push(`猫咪讨喜 +${gain}`);
+        detail.notes.push(`고양이 애교 +${gain}`);
       }
     }
 
@@ -980,7 +980,7 @@ export function evaluateSpin(
         const nDef = nb.defId ? SYMBOLS_BY_ID[nb.defId] : null;
         if (nDef && nDef.stream === 'pet' && !nb.destroyed) {
           nb.synergyCoins += bonusPerPet;
-          nb.notes.push(`猫爬架 +${bonusPerPet}`);
+          nb.notes.push(`캣타워 +${bonusPerPet}`);
         }
       }
     }
@@ -990,7 +990,7 @@ export function evaluateSpin(
       if (count > 0) {
         const gain = count * (inst.stars === 2 ? 5 : 2);
         detail.synergyCoins += gain;
-        detail.notes.push(`八方招财 +${gain}`);
+        detail.notes.push(`사방 재물 +${gain}`);
       }
     }
 
@@ -999,14 +999,14 @@ export function evaluateSpin(
       if (hasTeaAdj || room === 'quiet_suite') {
         const gain = inst.stars === 2 ? 5 : 2;
         detail.synergyCoins += gain;
-        detail.notes.push(`舒心安居 +${gain}`);
+        detail.notes.push(`편안한 거주 +${gain}`);
       }
     }
 
     if (def.id === 'mahjong_pal' && allMahjongCount >= 3) {
       const gain = inst.stars === 2 ? 7 : 3;
       detail.synergyCoins += gain;
-      detail.notes.push(`凑桌开胡 +${gain}`);
+      detail.notes.push(`판 맞춰 승리 +${gain}`);
     }
 
     if (def.id === 'red_dragon_tile') {
@@ -1018,7 +1018,7 @@ export function evaluateSpin(
       if (pals > 0) {
         const gain = pals * (inst.stars === 2 ? 9 : 4);
         detail.synergyCoins += gain;
-        detail.notes.push(`杠上开花 +${gain}`);
+        detail.notes.push(`영상개화 +${gain}`);
       }
     }
 
@@ -1038,7 +1038,7 @@ export function evaluateSpin(
       if (tools > 0) {
         const gain = tools * (inst.stars === 2 ? 7 : 3);
         detail.synergyCoins += gain;
-        detail.notes.push(`巧匠修缮 +${gain}`);
+        detail.notes.push(`솜씨 좋은 수리 +${gain}`);
       }
     }
 
@@ -1051,7 +1051,7 @@ export function evaluateSpin(
       if (tenants > 0) {
         const gain = tenants * 2;
         detail.synergyCoins += gain;
-        detail.notes.push(`平安巡逻 +${gain}`);
+        detail.notes.push(`안전 순찰 +${gain}`);
       }
     }
 
@@ -1064,7 +1064,7 @@ export function evaluateSpin(
       if (humans > 0) {
         const gain = humans * (inst.stars === 2 ? 7 : 3);
         detail.synergyCoins += gain;
-        detail.notes.push(`街坊和睦 +${gain}`);
+        detail.notes.push(`이웃 화목 +${gain}`);
       }
     }
 
@@ -1074,7 +1074,7 @@ export function evaluateSpin(
       const gain = folkCnt * (inst.stars === 2 ? 5 : 2) + teaAdj;
       if (gain > 0) {
         detail.synergyCoins += gain;
-        detail.notes.push(`茶馆兴隆 +${gain}`);
+        detail.notes.push(`찻집 번창 +${gain}`);
       }
     }
 
@@ -1083,7 +1083,7 @@ export function evaluateSpin(
       if (hasSunAdj || room === 'sun_greenhouse') {
         const gain = inst.stars === 2 ? 9 : 4;
         detail.synergyCoins += gain;
-        detail.notes.push(`向阳盛放 +${gain}`);
+        detail.notes.push(`해를 향한 만개 +${gain}`);
       }
     }
 
@@ -1094,7 +1094,7 @@ export function evaluateSpin(
         const nDef = nb.defId ? SYMBOLS_BY_ID[nb.defId] : null;
         if (nDef?.tags.includes('plant') && !nb.destroyed) {
           nb.synergyCoins += perPlant;
-          nb.notes.push(`甘露润泽 +${perPlant}`);
+          nb.notes.push(`감로 윤택 +${perPlant}`);
         }
       }
     }
@@ -1108,7 +1108,7 @@ export function evaluateSpin(
       if (plants > 0) {
         const gain = plants * (inst.stars === 2 ? 9 : 4);
         detail.synergyCoins += gain;
-        detail.notes.push(`采花酿蜜 +${gain}`);
+        detail.notes.push(`꽃 따서 꿀 만들기 +${gain}`);
       }
     }
 
@@ -1120,14 +1120,14 @@ export function evaluateSpin(
       );
       if (vaultOrCatAdj) {
         detail.synergyCoins += 3;
-        detail.notes.push('珠光宝气 +3');
+        detail.notes.push('보석의 빛 +3');
       }
     }
 
     if (def.id === 'ice_jade' && allGemCount > 1) {
       const gain = (allGemCount - 1) * (inst.stars === 2 ? 4 : 2);
       detail.synergyCoins += gain;
-      detail.notes.push(`玉石共鸣 +${gain}`);
+      detail.notes.push(`옥석 공명 +${gain}`);
     }
 
     if (def.id === 'amethyst_vault') {
@@ -1135,7 +1135,7 @@ export function evaluateSpin(
       if (count > 0) {
         const gain = count * (inst.stars === 2 ? 6 : 3);
         detail.synergyCoins += gain;
-        detail.notes.push(`金库珍藏 +${gain}`);
+        detail.notes.push(`금고 소장 +${gain}`);
       }
     }
 
@@ -1148,14 +1148,14 @@ export function evaluateSpin(
       if (expAdj > 0) {
         const gain = expAdj * (inst.stars === 2 ? 5 : 2);
         detail.synergyCoins += gain;
-        detail.notes.push(`派件流转 +${gain}`);
+        detail.notes.push(`택배 순환 +${gain}`);
       }
     }
 
     if (def.id === 'flea_stall' && totalDestructions > 0) {
       const gain = totalDestructions * (inst.stars === 2 ? 11 : 5);
       detail.synergyCoins += gain;
-      detail.notes.push(`闲置回收 +${gain}`);
+      detail.notes.push(`유휴품 회수 +${gain}`);
     }
 
     if (def.id === 'group_buy_leader') {
@@ -1164,14 +1164,14 @@ export function evaluateSpin(
       if (count > 0) {
         const gain = count * (inst.stars === 2 ? 4 : 2);
         detail.synergyCoins += gain;
-        detail.notes.push(`拼团分红 +${gain}`);
+        detail.notes.push(`공동구매 배당 +${gain}`);
       }
     }
 
     if (def.id === 'lucky_coin' && hasBankOrVault) {
       const gain = inst.stars === 2 ? 5 : 2;
       detail.synergyCoins += gain;
-      detail.notes.push(`入库生辉 +${gain}`);
+      detail.notes.push(`입고 빛남 +${gain}`);
     }
 
     if (def.id === 'lease_contract') {
@@ -1183,14 +1183,14 @@ export function evaluateSpin(
       if (tenants > 0) {
         const gain = tenants * (inst.stars === 2 ? 5 : 2);
         detail.synergyCoins += gain;
-        detail.notes.push(`签约履约 +${gain}`);
+        detail.notes.push(`계약 이행 +${gain}`);
       }
     }
 
     if (def.id === 'for_rent_sign' && room !== 'plain') {
       const gain = inst.stars === 2 ? 10 : 4;
       detail.synergyCoins += gain;
-      detail.notes.push(`旺铺溢价 +${gain}`);
+      detail.notes.push(`명당 프리미엄 +${gain}`);
     }
 
     if (def.id === 'school_plaque') {
@@ -1204,7 +1204,7 @@ export function evaluateSpin(
         const pDef = pb.defId ? SYMBOLS_BY_ID[pb.defId] : null;
         if (pDef && (pDef.stream === 'folk' || pDef.stream === 'estate') && !pb.destroyed) {
           pb.synergyCoins += perPeer;
-          pb.notes.push(`学区溢价 +${perPeer}`);
+          pb.notes.push(`학군 프리미엄 +${perPeer}`);
         }
       }
     }
@@ -1212,7 +1212,7 @@ export function evaluateSpin(
     if (def.id === 'red_deed' && renovatedCount > 0) {
       const gain = renovatedCount * (inst.stars === 2 ? 5 : 2);
       detail.synergyCoins += gain;
-      detail.notes.push(`地产增值 +${gain}`);
+      detail.notes.push(`부동산 가치 상승 +${gain}`);
     }
 
     if (def.id === 'demolition_notice') {
@@ -1224,12 +1224,12 @@ export function evaluateSpin(
       if (docCount > 0) {
         const gain = docCount * (inst.stars === 2 ? 10 : 5);
         detail.synergyCoins += gain;
-        detail.notes.push(`产权补偿 +${gain}`);
+        detail.notes.push(`소유권 보상 +${gain}`);
       }
       const reqRooms = inst.stars === 2 ? 4 : 5;
       if (renovatedCount >= reqRooms) {
         detail.roomMultiplier *= 2;
-        detail.notes.push('整片旧改 ×2');
+        detail.notes.push('구역 재개발 ×2');
       }
     }
   }
@@ -1247,7 +1247,7 @@ export function evaluateSpin(
 
     if (room === 'craft_workshop' && detail.synergyCoins > 0) {
       detail.synergyCoins = detail.synergyCoins * 2 + 5;
-      detail.notes.push('工坊连携翻倍+5');
+      detail.notes.push('공방 연계 두 배+5');
     }
 
     if (
@@ -1256,12 +1256,12 @@ export function evaluateSpin(
       (def.stream === 'folk' || def.stream === 'estate')
     ) {
       detail.roomMultiplier *= 1.75;
-      detail.notes.push('精装 ×1.75');
+      detail.notes.push('고급 ×1.75');
     }
 
     if (room === 'gold_shop' && (detail.baseCoins + detail.synergyCoins) > 0) {
       detail.roomMultiplier *= 2;
-      detail.notes.push('旺铺 ×2');
+      detail.notes.push('명당 ×2');
     }
 
     if (activeEvent && def) {
@@ -1279,7 +1279,7 @@ export function evaluateSpin(
         !isProtectedByQuietSuite(i)
       ) {
         detail.synergyCoins -= activeEvent.plainCellPenalty;
-        detail.notes.push(`返潮修缮 -${activeEvent.plainCellPenalty}`);
+        detail.notes.push(`습기 수리 -${activeEvent.plainCellPenalty}`);
       }
     }
 
@@ -1298,35 +1298,35 @@ export function evaluateSpin(
     const bundles = Math.floor(uniqueStreams / 3);
     const bonus = bundles * landlord.diverseStreamsBonus;
     globalBonusCoins += bonus;
-    globalNotes.push(`商会百业(${uniqueStreams}流派) +${bonus}`);
+    globalNotes.push(`상회 백업종 (${uniqueStreams}계열) +${bonus}`);
   }
 
   if (hasRelic('master_ledger_seal') && uniqueStreams > 0) {
     const bonus = uniqueStreams * 4;
     globalBonusCoins += bonus;
-    globalNotes.push(`总账玉玺(${uniqueStreams}流派) +${bonus}`);
+    globalNotes.push(`총장부 옥새 (${uniqueStreams}계열) +${bonus}`);
   }
 
   if (hasRelic('vacant_room_subsidy') && emptyCellCount > 0) {
     const bonus = emptyCellCount * 2;
     globalBonusCoins += bonus;
-    globalNotes.push(`空置补贴 +${bonus}`);
+    globalNotes.push(`빈 칸 보조금 +${bonus}`);
   }
 
   if (hasRelic('full_house_banner') && emptyCellCount === 0) {
     globalBonusCoins += 14;
-    globalNotes.push('满租红锦旗 +14');
+    globalNotes.push('만실 붉은 깃발 +14');
   }
 
   if (hasRelic('renovation_handbook') && renovatedCount > 0) {
     const bonus = renovatedCount * 2;
     globalBonusCoins += bonus;
-    globalNotes.push(`鲁班宝典 +${bonus}`);
+    globalNotes.push(`노반 비법서 +${bonus}`);
   }
 
   if (hasRelic('rosewood_abacus') && boardCoins > 0 && boardCoins % 2 === 0) {
     globalBonusCoins += 5;
-    globalNotes.push('紫檀算盘(偶数) +5');
+    globalNotes.push('자단 주판 (짝수) +5');
   }
 
   for (const ac of state.activeContracts) {
@@ -1630,19 +1630,19 @@ export function commitSpinAndDraft(
   const nextDeck = [...ev.nextDeck];
 
   let extraCoins = 0;
-  const summaryLines: string[] = [`本轮账面实收 +${ev.totalCoins} 金币`];
+  const summaryLines: string[] = [`이번 라운드 장부 실수입 +${ev.totalCoins} 골드`];
 
   if (pickedDefId && SYMBOLS_BY_ID[pickedDefId]) {
     const newInst = createSymbolInstance(pickedDefId, nextUidCounter++, 1);
     nextDeck.push(newInst);
-    summaryLines.push(`新招入驻：【${SYMBOLS_BY_ID[pickedDefId].name}】`);
+    summaryLines.push(`새 영입 입주: 【${SYMBOLS_BY_ID[pickedDefId].name}】`);
     if (state.relicIds.includes('double_deposit_slip')) {
       extraCoins += 6;
-      summaryLines.push('押二付一收据 +6');
+      summaryLines.push('보증금 2에 월세 1 영수증 +6');
     }
   } else {
     extraCoins += 2;
-    summaryLines.push('跳过招募补贴 +2 金币');
+    summaryLines.push('영입 건너뛰기 보조금 +2 골드');
   }
 
   // Keep locked references valid if symbol survived
@@ -1673,7 +1673,7 @@ export function commitSpinAndDraft(
   if (nextSpinsLeft <= 0) {
     if (nextCoins < state.rentTarget) {
       nextPhase = 'gameover';
-      summaryLines.push(`交租日到期：差 ${state.rentTarget - nextCoins} 金币未能缴清物业账单！`);
+      summaryLines.push(`월세 납부일 도래: 부족 ${state.rentTarget - nextCoins} 골드로 건물 청구서를 내지 못했습니다!`);
     } else {
       nextPhase = 'rent_due';
       // Roll up to 3 unowned relics
@@ -1819,8 +1819,8 @@ export function mergeTripleSymbol(state: RunState, defId: string): RunState {
     board: nextBoard,
     rawSpinSymbolUids: nextRaw,
     lastTurnSummary: [
-      `三连升星：3 张【${SYMBOLS_BY_ID[defId]?.name}】合成为 2★ 精装金卡！`,
-      ...(bonusCoins > 0 ? [`升星奖励 +${bonusCoins} 金币`] : []),
+      `3장 합성 승급: 【${SYMBOLS_BY_ID[defId]?.name}】 3장이 2★ 고급 금카드로 합성되었습니다!`,
+      ...(bonusCoins > 0 ? [`승급 보상 +${bonusCoins} 골드`] : []),
     ],
   };
 
@@ -1890,7 +1890,7 @@ export function renovateBoardCell(
     renovationsCount: state.renovationsCount + (wasPlain ? 1 : 0),
     board: nextBoard,
     lastTurnSummary: [
-      `格子 #${cellIndex + 1} 已改造为【${ROOMS_BY_ID[room].name}】！`,
+      `칸 #${cellIndex + 1} (으)로 개조됨: 【${ROOMS_BY_ID[room].name}】！`,
     ],
   };
 
@@ -1943,7 +1943,7 @@ export function signRentContract(state: RunState, contractId: string): RunState 
       ...state.activeContracts,
       { contractId, remainingCycles: cDef.durationCycles },
     ],
-    lastTurnSummary: [`已签署【${cDef.name}】：${cDef.rewardDesc}`],
+    lastTurnSummary: [`서명함 【${cDef.name}】：${cDef.rewardDesc}`],
   };
 }
 
@@ -1981,7 +1981,7 @@ export function payRentAndAdvanceCycle(
       pendingContractChoices: [],
       phase: 'victory',
       lastTurnSummary: [
-        `恭喜缴清全部 ${VICTORY_CYCLE} 期账单！包租公传奇功成圆满！`,
+        `축하합니다, 전부 납부했습니다 ${VICTORY_CYCLE} 기 청구서! 임대왕 전설 대성공!`,
       ],
     };
   }
@@ -2048,8 +2048,8 @@ export function payRentAndAdvanceCycle(
     activeContracts: tickedContracts,
     currentEventId: nextEventId,
     lastTurnSummary: [
-      `第 ${state.cycle} 期房租已缴清！${interestCoins > 0 ? `复利生息 +${interestCoins} 金币。` : ''}`,
-      ...(nextEventId ? [`新行情：${MARKET_EVENTS_BY_ID[nextEventId].name}`] : []),
+      `제 ${state.cycle} 기 월세를 납부했습니다!${interestCoins > 0 ? `복리 이자 +${interestCoins} 골드.` : ''}`,
+      ...(nextEventId ? [`새 시세:${MARKET_EVENTS_BY_ID[nextEventId].name}`] : []),
     ],
   };
 }
@@ -2082,7 +2082,7 @@ export function enterEndlessMode(state: RunState): RunState {
     renovationTickets: state.renovationTickets + 1,
     removeTokens: state.removeTokens + 1,
     currentEventId: MARKET_EVENTS[nextCycle % MARKET_EVENTS.length].id,
-    lastTurnSummary: [`已进入无尽阶梯模式（第 ${nextCycle} 期），冲击极限收租纪录！`],
+    lastTurnSummary: [`무한 단계 모드에 진입했습니다 (제 ${nextCycle} 기), 극한 월세 기록에 도전하세요!`],
   };
 }
 

@@ -55,7 +55,7 @@ export class Renderer {
     this.canvas.setAttribute('aria-hidden', 'true');
     host.appendChild(this.canvas);
     const ctx = this.canvas.getContext('2d');
-    if (!ctx) throw new Error('无法创建 2D 画布');
+    if (!ctx) throw new Error('2D 캔버스를 만들 수 없습니다');
     this.ctx = ctx;
     this.backdrop = document.createElement('canvas');
     this.resize();
@@ -154,11 +154,11 @@ export class Renderer {
           const perfect = e.grade === 'perfect';
           this.fx.burst(hitX, hitY, perfect ? 14 : 8, LANE_COLORS[e.lane], 460 * u, 3.2 * u, 0.42);
           const px = laneX(L, e.lane, L.hitY);
-          this.fx.pop(px, L.hitY - L.padH * 0.72, perfect ? '妙' : '好', perfect ? '#ffe08a' : '#f4e6c8', Math.max(16, L.padH * 0.3));
+          this.fx.pop(px, L.hitY - L.padH * 0.72, perfect ? '묘' : '좋음', perfect ? '#ffe08a' : '#f4e6c8', Math.max(16, L.padH * 0.3));
           if (e.kind === 'kill') {
             this.fx.ring(hitX, hitY, 190 * u, '#ff7a52', 7 * u, 0.38);
             this.fx.burst(heroX + 60 * u, L.floorY - 140 * u, 18, '#ffe08a', 520 * u, 3 * u, 0.4);
-            this.fx.pop(px, L.hitY - L.padH * 1.15, '架！', '#ff7a52', Math.max(20, L.padH * 0.4), 0.75);
+            this.fx.pop(px, L.hitY - L.padH * 1.15, '막기!', '#ff7a52', Math.max(20, L.padH * 0.4), 0.75);
             this.fx.kick(13);
             this.fx.hitstop = 0.07;
           } else if (e.lane === 1) {
@@ -173,7 +173,7 @@ export class Renderer {
         }
         case 'miss': {
           const px = laneX(L, e.lane, L.hitY);
-          this.fx.pop(px, L.hitY - L.padH * 0.72, '漏', '#b8a79a', Math.max(15, L.padH * 0.26));
+          this.fx.pop(px, L.hitY - L.padH * 0.72, '놓침', '#b8a79a', Math.max(15, L.padH * 0.26));
           if (e.kind === 'kill') {
             this.boss.move = 'strike';
             this.boss.t = 0;
@@ -193,7 +193,7 @@ export class Renderer {
           this.hero.flash = 1;
           if (e.warded) {
             this.fx.ring(heroX, L.floorY - 130 * u, 150 * u, '#ffe08a', 6 * u, 0.4);
-            this.fx.pop(heroX, L.floorY - 250 * u, '护身', '#ffe08a', Math.max(18, 30 * u), 0.8);
+            this.fx.pop(heroX, L.floorY - 250 * u, '호신', '#ffe08a', Math.max(18, 30 * u), 0.8);
             this.fx.kick(8);
           } else {
             this.fx.flash = 0.55;
@@ -231,7 +231,7 @@ export class Renderer {
           this.boss.dur = 0.32;
           this.fx.ring(L.bossX, L.floorY - 120 * u, 230 * u, '#ffd76a', 9 * u, 0.5);
           this.fx.burst(L.bossX, L.floorY - 130 * u, 26, '#ffd76a', 620 * u, 3.6 * u, 0.55);
-          this.stagePop('破防', '#ffd76a', 1);
+          this.stagePop('방어 파괴', '#ffd76a', 1);
           this.fx.kick(15);
           this.fx.hitstop = 0.09;
           break;
@@ -240,7 +240,7 @@ export class Renderer {
           break;
         case 'cheerFull':
           this.fx.paper(L.cx, L.stageH * 0.98, 18, 380 * u);
-          this.stagePop('叫好！', '#ffe08a', 0.8);
+          this.stagePop('환호!', '#ffe08a', 0.8);
           break;
         case 'burst':
           this.boss.move = 'stagger';
@@ -248,7 +248,7 @@ export class Renderer {
           this.boss.dur = 0.3;
           this.fx.ring(L.cx, L.floorY - 120 * u, Math.max(L.w, L.h) * 0.5, '#ffe08a', 12 * u, 0.6);
           this.fx.paper(L.cx, L.stageH * 0.98, 70, 620 * u);
-          this.stagePop('急急风', '#ffe08a', 1.25);
+          this.stagePop('급급풍', '#ffe08a', 1.25);
           this.fx.kick(12);
           this.fx.flash = 0.3;
           this.fx.flashColor = '#ffe9a8';
@@ -258,7 +258,7 @@ export class Renderer {
           this.boss.t = 0;
           this.boss.dur = 0.95;
           this.fx.ring(L.bossX, L.floorY - 140 * u, 260 * u, '#ff7a52', 9 * u, 0.55);
-          this.stagePop(`换段 · ${boardName(e.bpm)}`, '#ff9a6a', 1);
+          this.stagePop(`단 전환 · ${boardName(e.bpm)}`, '#ff9a6a', 1);
           this.fx.kick(11);
           break;
         case 'banner':
@@ -273,7 +273,7 @@ export class Renderer {
           this.hero.dur = 2.4;
           this.fx.paper(L.cx, L.stageH * 0.98, 90, 700 * u);
           this.fx.ring(L.bossX, L.floorY - 130 * u, 320 * u, '#ffe08a', 12 * u, 0.7);
-          this.stagePop('满堂彩', '#ffe08a', 1.4);
+          this.stagePop('만당 갈채', '#ffe08a', 1.4);
           this.fx.kick(18);
           this.fx.flash = 0.35;
           this.fx.flashColor = '#fff3c4';

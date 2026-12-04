@@ -65,7 +65,7 @@ function getLazyAppComponent(
 
 const AppLoadingView: React.FC<{ title: string }> = ({ title }) => (
   <div className="w-full h-full flex items-center justify-center bg-[#FAF8F4] text-[#1C1917]">
-    <div className="text-sm font-medium text-[#78716C]">正在加载 {title}…</div>
+    <div className="text-sm font-medium text-[#78716C]">불러오는 중{title}…</div>
   </div>
 );
 
@@ -91,8 +91,8 @@ export default function App() {
 
   useEffect(() => {
     document.title = activeApp
-      ? `${activeApp.title} · 43gg 大游戏`
-      : '43gg 大游戏';
+      ? `${activeApp.title} · 43gg 대형 게임`
+      : '43gg 대형 게임';
     if (activeApp) {
       recordLastPlayedApp(activeApp.id);
     }
@@ -137,7 +137,7 @@ export default function App() {
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-[#F2EFE9] border border-[#D6D0C4] focus:outline-none focus-visible:border-[#C2410C] text-xs font-semibold text-[#1C1917] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>43gg 大厅</span>
+            <span>43gg 로비</span>
           </button>
 
           <span className="text-sm font-bold text-[#1C1917] truncate">
@@ -149,11 +149,11 @@ export default function App() {
           type="button"
           data-testid="reload-active-app"
           onClick={() => setReloadToken((n) => n + 1)}
-          title="重新加载当前应用"
+          title="현재 앱 다시 불러오기"
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-[#F2EFE9] border border-[#E4DFD5] focus:outline-none focus-visible:border-[#C2410C] text-xs font-medium text-[#57534E] hover:text-[#1C1917] focus-visible:text-[#1C1917] transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <RotateCw className="w-3 h-3" />
-          <span>刷新</span>
+          <span>새로고침</span>
         </button>
       </header>
 

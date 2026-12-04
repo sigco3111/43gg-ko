@@ -74,7 +74,7 @@ export function getEncounterDef(index: number, endlessEncore = 0): EncounterDef 
   const scale = 1 + endlessEncore * 0.28;
   return {
     ...base,
-    name: `${base.name} · 返场 +${endlessEncore}`,
+    name: `${base.name} · 앙코르 +${endlessEncore}`,
     bossMaxHp: Math.round(base.bossMaxHp * scale),
   };
 }

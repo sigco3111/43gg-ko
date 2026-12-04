@@ -633,7 +633,7 @@ function incrementCombo(state: InkBladeRunState, amount = 1): void {
     state.player.hp < state.player.maxHp
   ) {
     state.player.hp += 1;
-    addCallout(state, state.player.x, state.player.y - 26, '血墨归元 +1', '#B91C1C');
+    addCallout(state, state.player.x, state.player.y - 26, '혈묵 귀원 +1', '#B91C1C');
   }
 }
 
@@ -691,7 +691,7 @@ function damageEnemy(
       colorHex: '#B91C1C',
       lineWidth: 5,
     });
-    addCallout(state, enemy.x, enemy.y - 38, '狂澜破甲 · 二段觉醒', '#B91C1C');
+    addCallout(state, enemy.x, enemy.y - 38, '광란 파갑 · 2단 각성', '#B91C1C');
   }
 
   if (enemy.hp <= 0) {
@@ -792,7 +792,7 @@ function detonatePowderJar(
     colorHex: '#1C1917',
   });
 
-  addCallout(state, jar.x, jar.y - 22, '火瓮轰烈!', '#EA580C');
+  addCallout(state, jar.x, jar.y - 22, '화약 항아리 폭렬!', '#EA580C');
 
   // Shatter nearby destructible lanterns
   state.obstacles = state.obstacles.filter((obs) => {
@@ -831,7 +831,7 @@ function detonatePowderJar(
       if (enemy.frontalShield && !enemy.shieldBroken) {
         enemy.shieldBroken = true;
         events.shieldBrokenCount += 1;
-        addCallout(state, enemy.x, enemy.y - 30, '玄甲震碎!', '#D97706');
+        addCallout(state, enemy.x, enemy.y - 30, '현갑 박살!', '#D97706');
       }
       const ang = Math.atan2(enemy.y - jar.y, enemy.x - jar.x);
       const killed = damageEnemy(state, enemy, 3, ang, 340, events, false);
@@ -947,7 +947,7 @@ export function executeSlashDash(
         enemy.hasAttackToken = false;
         events.shieldBrokenCount += 1;
         triggeredReset = true;
-        addCallout(state, enemy.x, enemy.y - 30, '断岳破甲!', '#D97706');
+        addCallout(state, enemy.x, enemy.y - 30, '단악 파갑!', '#D97706');
         const killed = damageEnemy(
           state,
           enemy,
@@ -965,7 +965,7 @@ export function executeSlashDash(
         state.cameraTrauma = Math.min(1, state.cameraTrauma + 0.22);
         p.vx = -Math.cos(angle) * 210;
         p.vy = -Math.sin(angle) * 210;
-        addCallout(state, enemy.x, enemy.y - 28, '正面玄甲 · 宜绕背!', '#78716C');
+        addCallout(state, enemy.x, enemy.y - 28, '정면 현갑 · 뒤로 돌아라!', '#78716C');
       }
       continue;
     }
@@ -977,7 +977,7 @@ export function executeSlashDash(
       events.shieldBrokenCount += 1;
       finalDmg += 1;
       triggeredReset = true;
-      addCallout(state, enemy.x, enemy.y - 32, '背袭破甲!', '#C2410C');
+      addCallout(state, enemy.x, enemy.y - 32, '등 뒤 기습 파갑!', '#C2410C');
     } else if (
       hasBoon(state, 'iron_breaker') &&
       (enemy.archetype === 'ironclad' || enemy.archetype === 'shogun_boss')
@@ -998,7 +998,7 @@ export function executeSlashDash(
     events.chainResetTriggered = true;
     state.hitstopTimer = Math.max(state.hitstopTimer, 0.048);
     state.cameraTrauma = Math.min(1, state.cameraTrauma + 0.36);
-    addCallout(state, p.x, p.y - 30, '一闪刷新!', '#C2410C');
+    addCallout(state, p.x, p.y - 30, '일섬 갱신!', '#C2410C');
   } else {
     state.cameraTrauma = Math.min(1, state.cameraTrauma + 0.14);
   }
@@ -1139,7 +1139,7 @@ function triggerDeflectReward(
     }
   }
 
-  addCallout(state, p.x, p.y - 34, '刹那弹反!', '#D97706');
+  addCallout(state, p.x, p.y - 34, '찰나 패링!', '#D97706');
 }
 
 function deflectNearbyProjectiles(
@@ -1764,7 +1764,7 @@ function updateProjectiles(
             enemy.phaseTimer = 1.25;
             enemy.hasAttackToken = false;
             events.shieldBrokenCount += 1;
-            addCallout(state, enemy.x, enemy.y - 30, '返矢破甲!', '#D97706');
+            addCallout(state, enemy.x, enemy.y - 30, '되돌린 화살 파갑!', '#D97706');
           }
           const boltAng = Math.atan2(proj.vy, proj.vx);
           const killed = damageEnemy(
@@ -2086,7 +2086,7 @@ export function stepSimulation(
           state,
           p.x,
           p.y - 36,
-          `第 ${state.waveIndex + 1} 阵肃清`,
+          `제 ${state.waveIndex + 1} 진 숙청`,
           '#0F766E',
         );
       } else {

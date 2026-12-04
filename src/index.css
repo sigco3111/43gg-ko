@@ -2,9 +2,9 @@
 
 @layer base {
   :root {
-    --font-display: 'Barlow Condensed', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Noto Sans SC', ui-monospace, SFMono-Regular, monospace;
+    --font-display: 'Barlow Condensed', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', ui-monospace, SFMono-Regular, monospace;
 
     --bg-paper: #faf8f4;
     --bg-card: #ffffff;

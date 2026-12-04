@@ -87,8 +87,8 @@ export function getStageDef(stageIndex: number): StageDef {
   return {
     ...template,
     index: stageIndex,
-    name: `无尽熔炉 · 第 ${stageIndex + 1} 阵`,
-    subtitle: `第 ${cycle + 1} 轮劫火考验`,
+    name: `무한 용광로 · 제 ${stageIndex + 1} 진`,
+    subtitle: `제 ${cycle + 1} 바퀴 겁화 시련`,
     isBoss: stageIndex % 3 === 2,
   };
 }
@@ -931,7 +931,7 @@ function triggerPegEffect(
   if (peg.frozen) {
     peg.frozen = false;
     peg.flashTimer = 0.25;
-    addCallout(state, peg.x, peg.y - 12, '破冰!', '#38BDF8', 0.95);
+    addCallout(state, peg.x, peg.y - 12, '얼음 깨짐!', '#38BDF8', 0.95);
     events.pegHits.push({
       x: peg.x,
       y: peg.y,
@@ -975,7 +975,7 @@ function triggerPegEffect(
       state.hitstopTimer = Math.max(state.hitstopTimer, 0.045);
       state.shakeTrauma = Math.min(1, state.shakeTrauma + 0.36);
       addShockwave(state, peg.x, peg.y, 68, '#FDE047');
-      addCallout(state, peg.x, peg.y - 14, '暴击 ×2!', '#FDE047', 1.2);
+      addCallout(state, peg.x, peg.y - 14, '치명타 ×2!', '#FDE047', 1.2);
     } else {
       state.shotTally.multiplier += 0.35;
       addCallout(state, peg.x, peg.y - 14, '+0.35x', '#FDE047', 1.0);
@@ -1000,7 +1000,7 @@ function triggerPegEffect(
     state.shield += shieldGain;
     state.shotTally.shieldGained += shieldGain;
     addShockwave(state, peg.x, peg.y, 48, '#60A5FA');
-    addCallout(state, peg.x, peg.y - 12, `盾 +${shieldGain}`, '#60A5FA', 0.95);
+    addCallout(state, peg.x, peg.y - 12, `보호막 +${shieldGain}`, '#60A5FA', 0.95);
   } else if (peg.kind === 'wind') {
     state.bellowsCharges = Math.min(
       state.maxBellowsCharges + 1,
@@ -1008,7 +1008,7 @@ function triggerPegEffect(
     );
     ball.vy = Math.min(ball.vy, -420);
     addShockwave(state, peg.x, peg.y, 62, '#2DD4BF');
-    addCallout(state, peg.x, peg.y - 12, '鼓风 +1', '#2DD4BF', 1.05);
+    addCallout(state, peg.x, peg.y - 12, '송풍 +1', '#2DD4BF', 1.05);
   } else if (peg.kind === 'prism' && !fromChain && state.balls.length < 5) {
     // Spawn a split orb!
     const clone: ActiveBall = {
@@ -1030,7 +1030,7 @@ function triggerPegEffect(
     };
     state.balls.push(clone);
     addShockwave(state, peg.x, peg.y, 66, '#818CF8');
-    addCallout(state, peg.x, peg.y - 14, '分光分裂!', '#A5B4FC', 1.15);
+    addCallout(state, peg.x, peg.y - 14, '분광 분열!', '#A5B4FC', 1.15);
   } else if (peg.kind === 'bomb' && !fromChain) {
     detonateBlast(state, peg.x, peg.y, ball, events);
   }
@@ -1078,7 +1078,7 @@ function detonateBlast(
 
   events.bombsDetonated.push({ x: cx, y: cy, radius });
   addShockwave(state, cx, cy, radius, '#FF4D4D');
-  addCallout(state, cx, cy - 16, `爆破 +${blastDmg}`, '#FCA5A5', 1.18);
+  addCallout(state, cx, cy - 16, `폭파 +${blastDmg}`, '#FCA5A5', 1.18);
 
   for (const other of state.pegs) {
     if (other.lit && !other.frozen) continue;
@@ -1146,7 +1146,7 @@ export function triggerBellowsPulse(
 
     events.bellowsTriggered.push({ x: ball.x, y: ball.y });
     addShockwave(state, ball.x, ball.y, 88, '#2DD4BF');
-    addCallout(state, ball.x, ball.y - 16, '鼓风磁冲!', '#5EEAD4', 1.1);
+    addCallout(state, ball.x, ball.y - 16, '송풍 자기 충격!', '#5EEAD4', 1.1);
 
     // Shockwave rings nearby unlit pegs
     for (const peg of state.pegs) {
@@ -1326,7 +1326,7 @@ function applyDamageToEnemy(
     state,
     enemy.x,
     enemy.y - 24,
-    isCrit ? `暴击 -${damage}` : `-${damage}`,
+    isCrit ? `치명타 -${damage}` : `-${damage}`,
     isCrit ? '#FDE047' : '#FB923C',
     isCrit ? 1.3 : 1.05,
   );
@@ -1345,7 +1345,7 @@ function applyDamageToEnemy(
       state,
       2,
     );
-    addCallout(state, enemy.x, enemy.y - 44, '玄铁饕餮 · 狂暴二阶段!', '#F59E0B', 1.2);
+    addCallout(state, enemy.x, enemy.y - 44, '현철 도철 · 광폭 2단계!', '#F59E0B', 1.2);
   }
 }
 
@@ -1360,7 +1360,7 @@ function generateForgeRewards(state: ForgeRunState): ForgeRewardOption[] {
   options.push({
     id: `rew_${allocUid(state)}`,
     kind: 'new_orb',
-    title: `锻造 · ${pickedOrb.name}`,
+    title: `단련 · ${pickedOrb.name}`,
     subtitle: pickedOrb.tag,
     description: pickedOrb.description,
     orbTypeId: pickedOrb.id,
@@ -1374,7 +1374,7 @@ function generateForgeRewards(state: ForgeRunState): ForgeRewardOption[] {
     options.push({
       id: `rew_${allocUid(state)}`,
       kind: 'relic',
-      title: `铭刻 · ${pickedRelic.name}`,
+      title: `새김 · ${pickedRelic.name}`,
       subtitle: pickedRelic.tag,
       description: pickedRelic.description,
       relicId: pickedRelic.id,
@@ -1386,9 +1386,9 @@ function generateForgeRewards(state: ForgeRunState): ForgeRewardOption[] {
     options.push({
       id: `rew_${allocUid(state)}`,
       kind: 'upgrade_orb',
-      title: `淬炼 · ${def.name} Lv.${Math.min(3, target.level + 1)}`,
-      subtitle: '弹丸升阶',
-      description: '基础伤害 +2，特殊触发效能显著增强，并修复 15 点炉心血量。',
+      title: `담금질 · ${def.name} Lv.${Math.min(3, target.level + 1)}`,
+      subtitle: '탄환 승급',
+      description: '기본 피해 +2, 특수 발동 효능이 크게 강해지며 화로 중심 체력 15를 회복합니다.',
       targetOrbUid: target.uid,
       orbTypeId: target.typeId,
       healAmount: 15,
@@ -1403,9 +1403,9 @@ function generateForgeRewards(state: ForgeRunState): ForgeRewardOption[] {
     options.push({
       id: `rew_${allocUid(state)}`,
       kind: 'upgrade_orb',
-      title: `精炼 · ${def.name} → Lv.${target.level + 1}`,
-      subtitle: '弹丸强化 + 回血',
-      description: '将该弹丸锻造升阶（每击底伤 +2），同时修复 16 点炉心耐久。',
+      title: `정련 · ${def.name} → Lv.${target.level + 1}`,
+      subtitle: '탄환 강화 + 회복',
+      description: '이 탄환을 단련해 승급시킵니다 (타격당 기본 피해 +2). 동시에 화로 중심 내구도 16을 수리합니다.',
       targetOrbUid: target.uid,
       orbTypeId: target.typeId,
       healAmount: 16,
@@ -1414,9 +1414,9 @@ function generateForgeRewards(state: ForgeRunState): ForgeRewardOption[] {
     options.push({
       id: `rew_${allocUid(state)}`,
       kind: 'temper_furnace',
-      title: '重添旺炭 · 炉心修缮',
-      subtitle: '耐久恢复 + 上限提升',
-      description: '立刻恢复 28 点炉心耐久，并使最大炉心耐久永久 +10。',
+      title: '숯 다시 넣기 · 화로 중심 수선',
+      subtitle: '내구도 회복 + 상한 증가',
+      description: '즉시 화로 중심 내구도 28을 회복하고 최대 화로 중심 내구도를 영구히 +10 올립니다.',
       healAmount: 28,
       bonusMaxHp: 10,
     });
@@ -1534,7 +1534,7 @@ function executeEnemyAction(
       state.shield -= blocked;
       rem -= blocked;
       if (blocked > 0) {
-        addCallout(state, WORLD_W / 2 - 42, CRUCIBLE_Y - 36, `格挡 ${blocked}`, '#60A5FA', 0.95);
+        addCallout(state, WORLD_W / 2 - 42, CRUCIBLE_Y - 36, `막기 ${blocked}`, '#60A5FA', 0.95);
       }
     }
     if (rem > 0) {
@@ -1542,7 +1542,7 @@ function executeEnemyAction(
       state.playerHitFlash = 0.36;
       state.shakeTrauma = Math.min(1, state.shakeTrauma + 0.45);
       events.playerDamaged += rem;
-      addCallout(state, WORLD_W / 2, CRUCIBLE_Y - 24, `炉心 -${rem}`, '#F87171', 1.2);
+      addCallout(state, WORLD_W / 2, CRUCIBLE_Y - 24, `화로 중심 -${rem}`, '#F87171', 1.2);
     }
 
     // Phoenix Ash rescue check
@@ -1552,18 +1552,18 @@ function executeEnemyAction(
       for (const e of getLivingEnemies(state)) {
         e.shield = 0;
       }
-      addCallout(state, WORLD_W / 2, WORLD_H / 2, '涅槃炉灰触发!', '#FDE047', 1.35);
+      addCallout(state, WORLD_W / 2, WORLD_H / 2, '열반 화로 재 발동!', '#FDE047', 1.35);
     }
   } else if (intent.kind === 'defend') {
     enemy.shield += intent.value;
-    addCallout(state, enemy.x, enemy.y - 24, `护甲 +${intent.value}`, '#60A5FA', 1.0);
+    addCallout(state, enemy.x, enemy.y - 24, `방어구 +${intent.value}`, '#60A5FA', 1.0);
   } else if (intent.kind === 'heal') {
     const allies = getLivingEnemies(state);
     for (const ally of allies) {
       const gain = Math.min(ally.maxHp - ally.hp, intent.value);
       ally.hp += gain;
     }
-    addCallout(state, enemy.x, enemy.y - 24, `修补 +${intent.value}`, '#34D399', 1.0);
+    addCallout(state, enemy.x, enemy.y - 24, `보수 +${intent.value}`, '#34D399', 1.0);
   } else if (intent.kind === 'freeze') {
     const candidates = state.pegs.filter((p) => !p.frozen && !p.lit);
     let count = Math.min(intent.value, candidates.length);
@@ -1575,7 +1575,7 @@ function executeEnemyAction(
       addShockwave(state, picked.x, picked.y, 38, '#38BDF8');
       count -= 1;
     }
-    addCallout(state, enemy.x, enemy.y - 24, '冰封符钉!', '#38BDF8', 1.05);
+    addCallout(state, enemy.x, enemy.y - 24, '동결 못!', '#38BDF8', 1.05);
   }
 
   enemy.chilled = false;
@@ -1598,7 +1598,7 @@ function beginNextPlayerTurn(state: ForgeRunState): void {
       peg.lit = false;
       peg.hitCount = 0;
     }
-    addCallout(state, WORLD_W / 2, 340, '符钉重燃!', '#F59E0B', 1.15);
+    addCallout(state, WORLD_W / 2, 340, '못 재점화!', '#F59E0B', 1.15);
   }
 
   // Carry over half of unused shield + double_anvil bonus
@@ -1789,7 +1789,7 @@ export function stepSimulation(
             state.shotTally.shieldGained += 6;
             events.crucibleCaught = true;
             addShockwave(state, ball.x, CRUCIBLE_Y, 72, '#FBBF24');
-            addCallout(state, state.crucibleX, CRUCIBLE_Y - 26, '金盂接火 +35%!', '#FDE047', 1.2);
+            addCallout(state, state.crucibleX, CRUCIBLE_Y - 26, '금동이 불 받기 +35%!', '#FDE047', 1.2);
           }
 
           if (
@@ -1802,7 +1802,7 @@ export function stepSimulation(
             ball.vy = -560;
             ball.vx = ball.vx * 0.8 + (ball.x > WORLD_W / 2 ? -80 : 80);
             addShockwave(state, ball.x, CRUCIBLE_Y, 54, '#F97316');
-            addCallout(state, ball.x, CRUCIBLE_Y - 20, '炉底回弹!', '#FB923C', 1.05);
+            addCallout(state, ball.x, CRUCIBLE_Y - 20, '바닥 반동!', '#FB923C', 1.05);
           } else {
             ball.alive = false;
           }
@@ -1842,7 +1842,7 @@ export function stepSimulation(
           if (v.leechRatio > 0) {
             const heal = Math.max(1, Math.round(v.damage * v.leechRatio));
             state.hp = Math.min(state.maxHp, state.hp + heal);
-            addCallout(state, WORLD_W / 2, CRUCIBLE_Y - 30, `虹吸 +${heal}`, '#FB7185', 1.0);
+            addCallout(state, WORLD_W / 2, CRUCIBLE_Y - 30, `사이펀 +${heal}`, '#FB7185', 1.0);
           }
         }
         state.volleys.splice(i, 1);

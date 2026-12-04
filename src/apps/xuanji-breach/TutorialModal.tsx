@@ -29,15 +29,15 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
               id="xuanji-tutorial-title"
               className="text-lg sm:text-xl font-bold tracking-tight text-[#FEF3C7]"
             >
-              璇玑破阵 · 三分钟上手要诀
+              선기파진 · 3분 입문 요령
             </h2>
             <p className="text-xs text-[#A8A29E] mt-0.5">
-              全明牌零随机战棋：看清红线弹道、旋转青铜罗盘、巧借地形击退四两拨千斤
+              전체 공개 무작위 없는 전략: 붉은 선 탄도를 확인하고, 청동 나침반을 돌리고, 지형으로 밀어내 사량발천근
             </p>
           </div>
           <button
             type="button"
-            aria-label="关闭新手指引"
+            aria-label="초보 가이드 닫기"
             onClick={onClose}
             className="p-2 rounded bg-[#292118] hover:bg-[#382D20] border border-[#6B563E] text-[#E7E0D0] cursor-pointer focus:outline-none focus-visible:border-[#F59E0B]"
           >
@@ -79,10 +79,10 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
             </div>
             <div className="space-y-1.5">
               <h3 className="text-sm font-bold text-[#FEF3C7]">
-                第一步 · 读懂荒兽红线，守护「九州灵脉塔」
+                1단계 · 황수의 붉은 선을 읽고 「구주 영맥탑」 지키기
               </h3>
               <p className="text-xs text-[#D6D0C4] leading-relaxed">
-                敌方荒兽每回合都会提前亮出<strong className="text-[#FCA5A5]"> 红色弹道线与右上角出手顺位（1、2、3）</strong>。只要守住金色的<strong>「九州灵脉塔」</strong>不被轰击、坚持完 <strong>4 个回合</strong>即可大捷！我方神机即使受创倒地，下回合也会自动修复重返战场。
+                적 황수는 매 턴 미리 드러냅니다.<strong className="text-[#FCA5A5]"> 붉은 탄도선과 오른쪽 위 공격 순서 (1, 2, 3)</strong>를 지키세요. 금색<strong>「구주 영맥탑」</strong>이 공격받지 않고 <strong>4턴</strong>을 버티면 대승입니다! 아군 신기는 쓰러져도 다음 턴에 자동으로 수리되어 전장에 돌아옵니다.
               </p>
             </div>
           </section>
@@ -116,16 +116,16 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                   fontSize="10"
                   fontWeight="700"
                 >
-                  90° 移星换向
+                  90° 이성 방향 전환
                 </text>
               </svg>
             </div>
             <div className="space-y-1.5">
               <h3 className="text-sm font-bold text-[#FDE68A]">
-                第二步 · 旋转中央 3×3「青铜璇玑环」，借刀杀人
+                2단계 · 중앙 3×3 「청동 선기환」을 돌려 차도살인
               </h3>
               <p className="text-xs text-[#D6D0C4] leading-relaxed">
-                棋盘正中央镶有金色刻度的 3×3 区域为<strong>「青铜璇玑环」</strong>。点击底部<strong>【顺旋】</strong>或<strong>【逆旋】</strong>，环上所有敌我单位会随罗盘旋转 90°，<strong>且荒兽已锁定的攻击朝向也会同步偏转 90°</strong>——既能瞬间化解攻城危机，更能让荒兽把炮火轰向自己的同伴！
+                판 한가운데 금색 눈금이 새겨진 3×3 구역은<strong>「청동 선기환」</strong>입니다. 아래의<strong>[시계 회전]</strong>또는<strong>[반시계 회전]</strong>을 누르면 환 위의 모든 적과 아군이 나침반과 함께 90° 돌고,<strong>황수가 이미 정한 공격 방향도 함께 90° 꺾입니다</strong>공성 위기를 순식간에 풀 수 있고, 황수가 같은 편에게 포격하게 만들 수도 있습니다!
               </p>
             </div>
           </section>
@@ -171,19 +171,19 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                   fontSize="10"
                   fontWeight="700"
                 >
-                  碰撞 · 落水 · 坠渊
+                  충돌 · 물 빠짐 · 심연 추락
                 </text>
               </svg>
             </div>
             <div className="space-y-1.5">
               <h3 className="text-sm font-bold text-[#34D399]">
-                第三步 · 地形秒杀、司南锦囊与键鼠/触屏操作
+                3단계 · 지형 즉사, 나침 비책과 키보드·마우스/터치 조작
               </h3>
               <p className="text-xs text-[#D6D0C4] leading-relaxed">
-                善用重锤击退、曲射震爆与乾坤换位：将荒兽推撞山体或其他单位可造成<strong> +1 双向碰撞伤害</strong>；推入<strong>沧澜水脉</strong>令非飞行荒兽当场<strong>短路熄火</strong>取消攻击；推入<strong>千丈深渊</strong>直接秒杀！
+                중망치 밀치기, 곡사 진동탄, 건곤 위치 교환을 잘 써 보세요. 황수를 산이나 다른 유닛에 밀어 부딪히면<strong> +1 양방향 충돌 피해</strong>가 나며, 밀어 넣으면<strong>창란 수맥</strong>비행 불가 황수는 즉시<strong>합선 시동 꺼짐</strong>으로 공격이 취소되고, 밀어 넣으면<strong>천 길 심연</strong>에서 즉사합니다!
               </p>
               <p className="text-xs text-[#A7F3D0] leading-relaxed">
-                <strong>多端操作</strong>：电脑端鼠标悬停即显示全因果预演、单击执行；<strong>手机/平板触屏首次轻点方格先锁定预演，再次轻点同一格（或点【确认执行】）落子</strong>，绝不误触！拿不准时随时点右上角<strong>【司南推演】</strong>获取妙手提示。
+                <strong>다중 기기 조작</strong>: PC는 마우스를 올리면 전체 인과 미리보기가 나오며 클릭하면 실행; 모바일/태블릿 터치는 칸을 처음 가볍게 누르면 미리보기가 고정되고, 같은 칸을 다시 누르거나 [확정 실행]을 눌러야 수를 둡니다<strong>, 오터치 없음! 확신이 없을 때는 언제든 오른쪽 위</strong>[나침 추론]<strong>을 눌러 묘수 힌트를 받으세요.</strong>4단계 실전 튜토리얼 시작
               </p>
             </div>
           </section>
@@ -197,7 +197,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#112A26] hover:bg-[#163832] border border-[#10B981] text-xs font-bold text-[#A7F3D0] cursor-pointer"
           >
             <Compass className="w-3.5 h-3.5" />
-            <span>开启四步实战带教</span>
+            <span>요령을 알았으니 모래판으로</span>
           </button>
 
           <button
@@ -207,7 +207,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
             className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-[#D97706] hover:bg-[#B45309] text-xs font-bold text-white cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
-            <span>知晓要领，进入沙盘</span>
+            <span>실전 튜토리얼 1/4 · 선기 이성</span>
           </button>
         </div>
       </div>

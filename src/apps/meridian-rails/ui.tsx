@@ -174,7 +174,7 @@ export function Modal({
             <button
               type="button"
               onClick={onClose}
-              aria-label="关闭"
+              aria-label="닫기"
               className="rounded-lg p-1.5 text-(--mer-paper-400) transition hover:bg-white/[0.06] hover:text-(--mer-paper-100) cursor-pointer"
             >
               <X className="size-4" />
@@ -243,7 +243,7 @@ export function TrainCard({
           className="relative z-[1] mt-0.5 max-w-full truncate px-0.5 text-center font-bold leading-none tracking-tight"
           style={{ fontSize: size === 'lg' ? 10 : size === 'md' ? 8 : 6, color: textColor[color] }}
         >
-          {color === 'LOCOMOTIVE' ? '万能牌' : CARD_COLOR_NAME[color]}
+          {color === 'LOCOMOTIVE' ? '와일드 카드' : CARD_COLOR_NAME[color]}
         </span>
       )}
       {typeof count === 'number' && count > 0 && <span className="card-count">{count}</span>}
@@ -337,7 +337,7 @@ export function MiniMap({
 }
 
 export const LONG_TICKET_HINT =
-  '长途车票：开局每人只发 1 张，分值高（18–20 分），两端隔着大半张版图。连通能拿高分，没连通倒扣同样的分；开局没留下的长途票直接出局。';
+  '장거리 승차권: 시작할 때 사람마다 1장만 주어지며 점수가 높고 (18~20점) 두 끝이 지도의 대부분을 사이에 두고 떨어져 있습니다. 연결하면 높은 점수를 얻고, 못 하면 같은 점수를 잃으며, 시작 때 남기지 않은 장거리 승차권은 바로 제외됩니다.';
 
 export function TicketCard({
   ticket,
@@ -364,7 +364,7 @@ export function TicketCard({
     onFocus: onHover ? () => onHover(true) : undefined,
     onBlur: onHover ? () => onHover(false) : undefined,
     title: ticket.isLong ? LONG_TICKET_HINT : undefined,
-    'aria-label': `${ticket.isLong ? '长途车票，' : ''}${cityName(ticket.from)} 到 ${cityName(ticket.to)}，${ticket.points} 分${completed ? '，已完成' : ''}${note ? `，${note}` : ''}`,
+    'aria-label': `${ticket.isLong ? '장거리 승차권,' : ''}${cityName(ticket.from)} 에서 ${cityName(ticket.to)}，${ticket.points} 점${completed ? ', 완료됨' : ''}${note ? `，${note}` : ''}`,
     className: cn(
       'ticket-card relative flex w-full overflow-hidden rounded-lg text-left transition',
       ticket.isLong && 'is-long',
@@ -387,7 +387,7 @@ export function TicketCard({
           <div className="min-w-0">
             {ticket.isLong && (
               <span className="mb-1 inline-flex rounded-sm bg-[#2f5f80] px-1.5 py-px text-[9px] font-black tracking-[0.12em] text-white">
-                长途车票
+                장거리 승차권
               </span>
             )}
             <p className={cn('mer-display leading-tight text-stone-900', compact ? 'text-[13px]' : 'text-base')}>
@@ -409,7 +409,7 @@ export function TicketCard({
                 ? 'border-emerald-700/40 bg-emerald-600 text-white'
                 : 'border-stone-700/30 bg-stone-900/10 text-stone-900',
             )}
-            aria-label={`${ticket.points} 分`}
+            aria-label={`${ticket.points} 점`}
           >
             {completed ? <Check className="size-4" /> : ticket.points}
           </span>
@@ -468,9 +468,9 @@ export function SoundControl({ className, align = 'right' }: { className?: strin
             ? 'border-red-400/25 bg-red-400/10 text-red-200'
             : 'border-white/10 bg-white/[0.04] text-(--mer-paper-200) hover:border-(--mer-brass-400)/40 hover:text-(--mer-brass-200)',
         )}
-        aria-label={settings.muted ? '声音已关闭，点击调整' : '声音设置'}
+        aria-label={settings.muted ? '소리가 꺼졌습니다. 눌러서 조절하세요' : '소리 설정'}
         aria-expanded={open}
-        title="声音"
+        title="소리"
       >
         <Icon className="size-4" />
       </button>
@@ -481,10 +481,10 @@ export function SoundControl({ className, align = 'right' }: { className?: strin
             align === 'right' ? 'right-0' : 'left-0',
           )}
           role="dialog"
-          aria-label="声音设置"
+          aria-label="소리 설정"
         >
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-(--mer-paper-50)">声音</p>
+            <p className="text-sm font-semibold text-(--mer-paper-50)">소리</p>
             <Switch
               checked={!settings.muted}
               onChange={(on) => {
@@ -494,13 +494,13 @@ export function SoundControl({ className, align = 'right' }: { className?: strin
                   sound.play('select');
                 }
               }}
-              label={settings.muted ? '已静音' : '已开启'}
+              label={settings.muted ? '음소거됨' : '켜짐'}
             />
           </div>
           <div className={cn('mt-4 space-y-4', settings.muted && 'pointer-events-none opacity-40')}>
             <label className="block">
               <span className="flex items-center justify-between text-xs text-(--mer-paper-300)">
-                音量 <span className="tabular-nums text-(--mer-paper-400)">{percent}%</span>
+                음량 <span className="tabular-nums text-(--mer-paper-400)">{percent}%</span>
               </span>
               <input
                 type="range"
@@ -513,16 +513,16 @@ export function SoundControl({ className, align = 'right' }: { className?: strin
                 onKeyUp={() => sound.play('cardDraw')}
                 className="volume mt-2 w-full"
                 style={{ ['--fill' as string]: `${percent}%` }}
-                aria-label="音量"
+                aria-label="음량"
               />
             </label>
             <div className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2 text-xs text-(--mer-paper-300)">
-                <Music2 className="size-3.5 text-(--mer-paper-400)" /> 列车环境音
+                <Music2 className="size-3.5 text-(--mer-paper-400)" /> 열차 환경음
               </span>
               <Switch checked={settings.ambient} onChange={(on) => sound.update({ ambient: on })} label="" />
             </div>
-            <p className="text-[11px] leading-5 text-(--mer-paper-500)">纯 Web Audio 合成音效，全程离线播放。</p>
+            <p className="text-[11px] leading-5 text-(--mer-paper-500)">순수 Web Audio 합성 효과음으로, 처음부터 끝까지 오프라인에서 재생됩니다.</p>
           </div>
         </div>
       )}

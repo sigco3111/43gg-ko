@@ -310,7 +310,7 @@ export default function SymphonyRaidApp() {
 
     const hero = getLiveHero(run);
     if (hero) {
-      const skillText = hero.skillCooldown > 0.05 ? `${hero.skillCooldown.toFixed(1)}s` : '就绪';
+      const skillText = hero.skillCooldown > 0.05 ? `${hero.skillCooldown.toFixed(1)}s` : '준비됨';
       if (cache.skillText !== skillText) {
         cache.skillText = skillText;
         if (skillCooldownTextRef.current) skillCooldownTextRef.current.textContent = skillText;
@@ -888,12 +888,12 @@ export default function SymphonyRaidApp() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B101D]/92 hover:bg-[#162036] border border-[#B4823E]/50 focus:outline-none focus-visible:border-[#F59E0B] text-xs font-medium text-[#FEF3C7] cursor-pointer whitespace-nowrap"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
-              <span>战术总谱</span>
+              <span>전술 총보</span>
             </button>
             <button
               type="button"
               onClick={handleToggleMute}
-              aria-label={meta.muted ? '取消静音' : '静音'}
+              aria-label={meta.muted ? '음소거 해제' : '음소거'}
               className="w-8 h-8 rounded-lg bg-[#0B101D]/92 hover:bg-[#162036] border border-[#B4823E]/50 focus:outline-none focus-visible:border-[#F59E0B] flex items-center justify-center text-[#FEF3C7] cursor-pointer shrink-0"
             >
               {meta.muted ? (
@@ -910,22 +910,22 @@ export default function SymphonyRaidApp() {
               <SymphonyRaidEmblemSvg className="w-15 h-15 sm:w-17 sm:h-17 shrink-0" />
               <div>
                 <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#FEF3C7]">
-                  回响圣咏
+                  회향성가
                 </h1>
                 <p className="mt-1 text-xs text-[#D4A359] font-medium">
-                  一人成军 · 3D 圣堂四重奏时空首领讨伐战
+                  일인 군대 · 3D 성당 사중주 시공 보스 토벌전
                 </p>
               </div>
             </div>
 
             <p className="mt-3 text-xs sm:text-[13px] text-[#CBD5E1] leading-relaxed">
-              每轮 16 秒乐章将你的走位与特技化作金色时空残影；集结圣卫、猎手、司祭、星导四重奏同台合击，共破圣堂巨像。
+              한 라운드 16초의 악장이 이동과 기술을 금빛 시공 잔상으로 바꿉니다. 성위, 사냥꾼, 사제, 별길잡이 사중주를 모아 함께 합공해 성당의 거상을 격파하세요.
             </p>
 
             {/* Movement / Boss Encounter Selector */}
             <div
               role="group"
-              aria-label="选择讨伐乐章"
+              aria-label="토벌 악장 선택"
               className="mt-4 w-full flex flex-col gap-2 text-left"
             >
               {ENCOUNTER_DEFS.map((enc) => {
@@ -966,7 +966,7 @@ export default function SymphonyRaidApp() {
                     {!unlocked ? (
                       <span className="inline-flex items-center gap-1 text-[11px] text-[#64748B] shrink-0">
                         <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>前章解锁</span>
+                        <span>이전 장 해금</span>
                       </span>
                     ) : (
                       <span
@@ -974,7 +974,7 @@ export default function SymphonyRaidApp() {
                           selected ? 'text-[#FDE047]' : 'text-[#94A3B8]'
                         }`}
                       >
-                        {selected ? '台上预览中' : '切换'}
+                        {selected ? '무대 위 미리보기 중' : '전환'}
                       </span>
                     )}
                   </button>
@@ -986,7 +986,7 @@ export default function SymphonyRaidApp() {
             <div className="mt-3.5 w-full flex flex-col items-center lg:items-start">
               <div
                 role="group"
-                aria-label="选择难度档位"
+                aria-label="난이도 단계 선택"
                 className="inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl bg-[#0B101D]/92 border border-[#B4823E]/40"
               >
                 {DIFFICULTY_ORDER.map((tier) => {
@@ -1004,7 +1004,7 @@ export default function SymphonyRaidApp() {
                           : 'text-[#CBD5E1] hover:text-[#FEF3C7]'
                       }`}
                     >
-                      {def.name} · {def.loopBudget}轨
+                      {def.name} · {def.loopBudget}트랙
                     </button>
                   );
                 })}
@@ -1024,7 +1024,7 @@ export default function SymphonyRaidApp() {
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] focus:outline-none focus-visible:border-[#FEF08A] text-sm sm:text-base font-bold text-[#090D16] shadow-[0_8px_24px_rgba(245,158,11,0.3)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>开始讨伐</span>
+                <span>토벌 시작</span>
               </button>
 
               {meta.tutorialCompleted && (
@@ -1033,22 +1033,22 @@ export default function SymphonyRaidApp() {
                   onClick={() => startEncounter(0, meta.preferredDifficulty, true)}
                   className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-[#0E1629]/92 hover:bg-[#17223B] border border-[#B4823E]/45 text-xs sm:text-sm font-semibold text-[#FEF3C7] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>重温实战带教</span>
+                  <span>실전 튜토리얼 다시 보기</span>
                 </button>
               )}
             </div>
 
             {meta.runsPlayed > 0 && (
               <p className="mt-2.5 text-xs text-[#CBD5E1] tabular-nums">
-                已凯旋 {meta.victories} 次 · 最高交响分 {meta.bestScore}
-                {meta.bestEncore > 0 ? ` · 最高返场 +${meta.bestEncore}` : ''}
+                개선함 {meta.victories} 회 · 최고 교향 점수 {meta.bestScore}
+                {meta.bestEncore > 0 ? ` · 최고 앙코르 +${meta.bestEncore}` : ''}
               </p>
             )}
           </div>
 
           {/* Flat Single-Line Control Hint in Bottom Safe Margin */}
           <div className="text-center lg:text-left lg:ml-3 text-[11px] text-[#CBD5E1]/85 shrink-0">
-            WASD / 方向键走位 · 鼠标瞄准 · Space / 右键释放职业特技 · R 提前叠影下一轨 · Z 重录上一轨 · P 暂停
+            WASD / 방향키 이동 · 마우스 조준 · Space / 우클릭 직업 기술 · R 다음 트랙 미리 겹치기 · Z 이전 트랙 다시 녹화 · P 일시정지
           </div>
         </div>
       )}
@@ -1065,11 +1065,11 @@ export default function SymphonyRaidApp() {
               <div className="pointer-events-auto rounded-xl bg-[#0A0F1D]/92 border border-[#B4823E]/48 px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-3 shadow-[0_10px_28px_rgba(0,0,0,0.55)] min-w-0">
                 <div className="flex flex-col shrink-0">
                   <span className="text-[10px] font-semibold text-[#D4A359] leading-none">
-                    时空乐章轨
+                    시공 악장 트랙
                   </span>
                   <div className="mt-1 flex items-baseline gap-1 sm:gap-1.5 tabular-nums">
                     <span className="text-xs sm:text-lg font-bold text-[#FEF08A] leading-none whitespace-nowrap">
-                      第 {Math.min(hud.loopBudget, hud.totalLoopsCommitted + 1)}/{hud.loopBudget} 轨
+                      제 {Math.min(hud.loopBudget, hud.totalLoopsCommitted + 1)}/{hud.loopBudget} 트랙
                     </span>
                     <span
                       ref={loopClockTextRef}
@@ -1085,11 +1085,11 @@ export default function SymphonyRaidApp() {
                 <div className="flex flex-col min-w-0">
                   <span className="text-[10px] font-semibold text-[#CBD5E1] leading-none truncate">
                     {activeHeroDef.name}
-                    {hud.heroDowned ? ' · 灵体待救' : ''}
+                    {hud.heroDowned ? ' · 영체 구조 대기' : ''}
                   </span>
                   <div
                     className="mt-1 sm:mt-1.5 flex items-center gap-0.5 sm:gap-1"
-                    aria-label="当前英雄生命格"
+                    aria-label="현재 영웅 생명 칸"
                   >
                     {Array.from({ length: TOTAL_VITALITY_PIPS }, (_, i) => {
                       const pipState =
@@ -1111,7 +1111,7 @@ export default function SymphonyRaidApp() {
 
                 <div className="hidden sm:flex flex-col pl-1">
                   <span className="text-[10px] font-semibold text-[#D4A359] leading-none">
-                    交响评分
+                    교향 점수
                   </span>
                   <span
                     ref={scoreValueRef}
@@ -1127,8 +1127,8 @@ export default function SymphonyRaidApp() {
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-[#FEF3C7] truncate">
                     {activeEncounterDef.name}
-                    {hud.bossPhase === 2 ? ' · 二阶段' : ''}
-                    {hud.bossArmorBroken ? ' · 破甲易伤 ×2.0' : ''}
+                    {hud.bossPhase === 2 ? ' · 2단계' : ''}
+                    {hud.bossArmorBroken ? ' · 방어 파괴 취약 ×2.0' : ''}
                   </span>
                   <span
                     ref={bossHpNumRef}
@@ -1166,8 +1166,8 @@ export default function SymphonyRaidApp() {
                     e.currentTarget.blur();
                     setShowHandbook(true);
                   }}
-                  aria-label="打开战术总谱"
-                  title="战术总谱"
+                  aria-label="전술 총보 열기"
+                  title="전술 총보"
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0A0F1D]/92 hover:bg-[#17223B] border border-[#B4823E]/48 flex items-center justify-center text-[#FEF3C7] cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4A359]" aria-hidden="true" />
@@ -1176,8 +1176,8 @@ export default function SymphonyRaidApp() {
                   type="button"
                   tabIndex={-1}
                   onClick={handleToggleMute}
-                  aria-label={meta.muted ? '取消静音 [M]' : '静音 [M]'}
-                  title="静音切换 [M]"
+                  aria-label={meta.muted ? '음소거 해제 [M]' : '음소거 [M]'}
+                  title="음소거 전환 [M]"
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0A0F1D]/92 hover:bg-[#17223B] border border-[#B4823E]/48 flex items-center justify-center text-[#FEF3C7] cursor-pointer"
                 >
                   {meta.muted ? (
@@ -1193,8 +1193,8 @@ export default function SymphonyRaidApp() {
                     e.currentTarget.blur();
                     startEncounter(hud.encounterIndex, hud.difficulty, false, hud.endlessEncore);
                   }}
-                  aria-label="重新开始本战"
-                  title="重新开始本战"
+                  aria-label="이번 전투 다시 시작"
+                  title="이번 전투 다시 시작"
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0A0F1D]/92 hover:bg-[#17223B] border border-[#B4823E]/48 flex items-center justify-center text-[#FEF3C7] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4A359]" aria-hidden="true" />
@@ -1210,8 +1210,8 @@ export default function SymphonyRaidApp() {
                     screenModeRef.current = next;
                     setScreenMode(next);
                   }}
-                  aria-label={screenMode === 'paused' ? '继续战斗 [P]' : '暂停战斗 [P]'}
-                  title="暂停 [P / Esc]"
+                  aria-label={screenMode === 'paused' ? '전투 계속 [P]' : '전투 일시정지 [P]'}
+                  title="일시정지 [P / Esc]"
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0A0F1D]/92 hover:bg-[#17223B] border border-[#B4823E]/48 flex items-center justify-center text-[#FEF3C7] cursor-pointer"
                 >
                   {screenMode === 'paused' ? (
@@ -1228,10 +1228,10 @@ export default function SymphonyRaidApp() {
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-bold text-[#FEF3C7] truncate">
                   {activeEncounterDef.name}
-                  {hud.bossArmorBroken ? ' · 破甲 ×2.0' : ''}
+                  {hud.bossArmorBroken ? ' · 파갑 ×2.0' : ''}
                 </span>
                 <span className="text-[#D4A359] tabular-nums shrink-0">
-                  已录 {hud.echoClasses.length} 道残影
+                  녹화됨 {hud.echoClasses.length} 개의 잔상
                 </span>
               </div>
               <div className="mt-1 relative h-2 w-full rounded-full bg-[#192236] overflow-hidden">
@@ -1248,7 +1248,7 @@ export default function SymphonyRaidApp() {
             {onboardingStep !== null && screenMode === 'playing' && (
               <div
                 role="region"
-                aria-label="实战新手指引"
+                aria-label="실전 초보 가이드"
                 className="pointer-events-auto max-w-2xl mx-auto w-full rounded-xl bg-[#0D1426]/95 border border-[#F59E0B]/75 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xl"
               >
                 <div className="min-w-0">
@@ -1272,7 +1272,7 @@ export default function SymphonyRaidApp() {
                     onClick={markTutorialCompleted}
                     className="px-2 py-1 rounded-md bg-[#192236] hover:bg-[#273449] text-[#CBD5E1] text-xs cursor-pointer whitespace-nowrap"
                   >
-                    跳过
+                    건너뛰기
                   </button>
                 </div>
               </div>
@@ -1308,8 +1308,8 @@ export default function SymphonyRaidApp() {
                     onClick={() => handleCommitLoopEarly()}
                     className="h-13 px-3.5 rounded-full bg-[#0E172C]/95 active:bg-[#1E293B] border-2 border-[#38BDF8] text-xs font-bold text-[#BAE6FD] flex flex-col items-center justify-center cursor-pointer whitespace-nowrap"
                   >
-                    <span>叠影下一轨</span>
-                    <span className="text-[10px] text-[#94A3B8]">封存残影</span>
+                    <span>다음 트랙 겹치기</span>
+                    <span className="text-[10px] text-[#94A3B8]">잔상 봉인</span>
                   </button>
 
                   <button
@@ -1321,7 +1321,7 @@ export default function SymphonyRaidApp() {
                         : 'bg-[#172033]/92 border-[#475569] text-[#94A3B8]'
                     }`}
                   >
-                    <span>特技</span>
+                    <span>기술</span>
                     <span className="text-[10px] truncate max-w-15">
                       {activeHeroDef.skillName.slice(0, 4)}
                     </span>
@@ -1335,7 +1335,7 @@ export default function SymphonyRaidApp() {
               {/* 4 Specialist Class Slots (4-column fit on 390px mobile, flex row on sm+) */}
               <div
                 role="group"
-                aria-label="四重奏职业专精切换"
+                aria-label="사중주 직업 전문화 전환"
                 className="grid grid-cols-4 sm:flex items-center gap-1 sm:gap-1.5 w-full sm:w-auto"
               >
                 {HERO_CLASS_ORDER.map((cls, idx) => {
@@ -1390,7 +1390,7 @@ export default function SymphonyRaidApp() {
                     ref={skillCooldownTextRef}
                     className="font-mono text-[11px] tabular-nums"
                   >
-                    就绪
+                    준비됨
                   </span>
                 </button>
 
@@ -1401,18 +1401,18 @@ export default function SymphonyRaidApp() {
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#121E36] hover:bg-[#1B2B4B] border border-[#38BDF8]/70 text-xs font-semibold text-[#BAE6FD] cursor-pointer whitespace-nowrap"
                 >
                   <Rewind className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>叠影下一轨 [R]</span>
+                  <span>다음 트랙 겹치기 [R]</span>
                 </button>
 
                 <button
                   type="button"
                   disabled={hud.echoClasses.length === 0}
                   onClick={handleUndoEcho}
-                  title="撤销并重新录制上一条时间轨 [Z]"
+                  title="이전 시간 트랙을 취소하고 다시 녹화 [Z]"
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#11192C] hover:bg-[#1B263E] disabled:opacity-40 disabled:cursor-not-allowed border border-[#B4823E]/40 text-xs font-medium text-[#CBD5E1] cursor-pointer whitespace-nowrap"
                 >
                   <Undo2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>重录 [Z]</span>
+                  <span>다시 녹화 [Z]</span>
                 </button>
               </div>
             </div>
@@ -1427,13 +1427,13 @@ export default function SymphonyRaidApp() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="战斗已暂停"
+          aria-label="전투 일시정지됨"
           className="absolute inset-0 bg-black/75 flex items-center justify-center p-4"
         >
           <div className="w-full max-w-sm rounded-xl bg-[#0D1322] border border-[#B4823E]/55 p-6 text-center shadow-2xl">
-            <h2 className="text-xl font-bold text-[#FEF3C7]">乐章暂停</h2>
+            <h2 className="text-xl font-bold text-[#FEF3C7]">악장 일시정지</h2>
             <p className="mt-1 text-xs text-[#D4A359]">
-              {activeEncounterDef.name} · 第 {Math.min(hud.loopBudget, hud.totalLoopsCommitted + 1)} / {hud.loopBudget} 轨
+              {activeEncounterDef.name} · 제 {Math.min(hud.loopBudget, hud.totalLoopsCommitted + 1)} / {hud.loopBudget} 트랙
             </p>
 
             <div className="mt-5 flex flex-col gap-2.5">
@@ -1445,7 +1445,7 @@ export default function SymphonyRaidApp() {
                 }}
                 className="w-full py-2.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-sm font-bold text-[#090D16] cursor-pointer"
               >
-                继续讨伐
+                토벌 계속
               </button>
               {hud.echoClasses.length > 0 && (
                 <button
@@ -1453,7 +1453,7 @@ export default function SymphonyRaidApp() {
                   onClick={handleUndoEcho}
                   className="w-full py-2.5 rounded-lg bg-[#162036] hover:bg-[#1E293B] border border-[#B4823E]/45 text-xs font-semibold text-[#FEF3C7] cursor-pointer"
                 >
-                  撤销并重录上一轨
+                  이전 트랙 취소하고 다시 녹화
                 </button>
               )}
               <button
@@ -1463,7 +1463,7 @@ export default function SymphonyRaidApp() {
                 }
                 className="w-full py-2.5 rounded-lg bg-[#162036] hover:bg-[#1E293B] border border-[#B4823E]/45 text-xs font-semibold text-[#E2E8F0] cursor-pointer"
               >
-                从第 1 轨重新开战
+                1번 트랙부터 다시 전투
               </button>
               <button
                 type="button"
@@ -1474,7 +1474,7 @@ export default function SymphonyRaidApp() {
                 }}
                 className="w-full py-2.5 rounded-lg bg-transparent hover:bg-[#162036] border border-[#334155] text-xs font-medium text-[#94A3B8] hover:text-white cursor-pointer"
               >
-                返回乐章标题页
+                악장 타이틀 화면으로 돌아가기
               </button>
             </div>
           </div>
@@ -1488,7 +1488,7 @@ export default function SymphonyRaidApp() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={hud.summary.outcome === 'victory' ? '讨伐成功结算' : '讨伐未竟结算'}
+          aria-label={hud.summary.outcome === 'victory' ? '토벌 성공 결산' : '토벌 미완 결산'}
           className="absolute inset-0 bg-black/78 flex items-center justify-center p-4"
         >
           <div className="w-full max-w-md rounded-xl bg-[#0D1322] border border-[#B4823E]/55 p-6 shadow-2xl">
@@ -1498,34 +1498,34 @@ export default function SymphonyRaidApp() {
                   hud.summary.outcome === 'victory' ? 'text-[#FDE047]' : 'text-[#FDA4AF]'
                 }`}
               >
-                {hud.summary.outcome === 'victory' ? '圣咏凯旋 · 巨像击破' : '乐章终了 · 讨伐未竟'}
+                {hud.summary.outcome === 'victory' ? '성가 개선 · 거상 격파' : '악장 종료 · 토벌 미완'}
               </h2>
               <p className="mt-1 text-xs text-[#D4A359]">
-                {hud.summary.encounterName} · {DIFFICULTY_DEFS[hud.summary.difficulty].name}难度
+                {hud.summary.encounterName} · {DIFFICULTY_DEFS[hud.summary.difficulty].name}난이도
               </p>
             </div>
 
             <div className="mt-5 grid grid-cols-3 gap-2.5 text-center tabular-nums">
               <div className="rounded-lg bg-[#131C31] border border-[#B4823E]/35 p-3">
                 <div className="text-[11px] text-[#94A3B8]">
-                  {hud.summary.outcome === 'victory' ? '所用时间轨' : '首领残余生命'}
+                  {hud.summary.outcome === 'victory' ? '사용한 시간 트랙' : '보스 남은 생명'}
                 </div>
                 <div className="mt-1 text-lg font-bold text-[#F8FAFC]">
                   {hud.summary.outcome === 'victory'
-                    ? `${hud.summary.loopsUsed}/${hud.summary.loopBudget}轨`
+                    ? `${hud.summary.loopsUsed}/${hud.summary.loopBudget}트랙`
                     : `${hud.summary.bossHpRemainingPct}%`}
                 </div>
               </div>
 
               <div className="rounded-lg bg-[#131C31] border border-[#B4823E]/35 p-3">
-                <div className="text-[11px] text-[#94A3B8]">双印破甲 / 逆命</div>
+                <div className="text-[11px] text-[#94A3B8]">이중 인장 파갑 / 역명</div>
                 <div className="mt-1 text-lg font-bold text-[#38BDF8]">
                   {hud.summary.sealsBroken} / {hud.summary.causalRevives}
                 </div>
               </div>
 
               <div className="rounded-lg bg-[#131C31] border border-[#B4823E]/35 p-3">
-                <div className="text-[11px] text-[#94A3B8]">本局交响分</div>
+                <div className="text-[11px] text-[#94A3B8]">이번 판 교향 점수</div>
                 <div className="mt-1 text-base font-bold text-[#FDE68A]">
                   {hud.summary.score}
                 </div>
@@ -1549,8 +1549,8 @@ export default function SymphonyRaidApp() {
                   className="w-full py-2.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-sm font-bold text-[#090D16] cursor-pointer"
                 >
                   {hud.summary.encounterIndex + 1 < ENCOUNTER_DEFS.length
-                    ? '进军下一乐章'
-                    : `挑战无尽返场 +${hud.summary.endlessEncore + 1}`}
+                    ? '다음 악장으로 진군'
+                    : `무한 앙코르 도전 +${hud.summary.endlessEncore + 1}`}
                 </button>
               ) : (
                 <>
@@ -1560,7 +1560,7 @@ export default function SymphonyRaidApp() {
                       onClick={handleUndoEcho}
                       className="w-full py-2.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-sm font-bold text-[#090D16] cursor-pointer"
                     >
-                      撤销重录最后一轨
+                      마지막 트랙 취소하고 다시 녹화
                     </button>
                   )}
                   <button
@@ -1576,7 +1576,7 @@ export default function SymphonyRaidApp() {
                     }
                     className="w-full py-2.5 rounded-lg bg-[#162036] hover:bg-[#1E293B] border border-[#B4823E]/45 text-sm font-bold text-[#F8FAFC] cursor-pointer"
                   >
-                    重新讨伐本乐章
+                    이 악장 다시 토벌
                   </button>
                 </>
               )}
@@ -1590,7 +1590,7 @@ export default function SymphonyRaidApp() {
                 }}
                 className="w-full py-2 rounded-lg bg-transparent hover:bg-[#162036] border border-[#334155] text-xs font-medium text-[#94A3B8] hover:text-white cursor-pointer"
               >
-                返回乐章标题页
+                악장 타이틀 화면으로 돌아가기
               </button>
             </div>
           </div>

@@ -594,10 +594,10 @@ export default function LuckyLandlordApp() {
               <LuckyLedgerEmblemSvg className="w-16 h-16 sm:w-20 sm:h-20 shrink-0" />
               <div className="space-y-2">
                 <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1C1917]">
-                  吉星包租公
+                  길성 임대왕
                 </h1>
                 <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-xl">
-                  四乘五账本滚轮构筑，融合主动调换控盘、单列重摇、永久房型改造与三连金卡升星的策略收租肉鸽。
+                  4×5 장부 릴을 돌려 쌓는 로그라이크. 능동 교환 통제, 단일 열 재굴림, 영구 방 개조, 3장 합성 금카드 승급으로 월세를 모읍니다.
                 </p>
               </div>
             </div>
@@ -612,7 +612,7 @@ export default function LuckyLandlordApp() {
                 className="px-5 py-3.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <Play className="w-4 h-4 fill-current" />
-                <span>开张新账本（以{chosenLandlord.name}开局）</span>
+                <span>새 장부 열기 ({chosenLandlord.name}로 시작)</span>
               </button>
 
               {savedRunPreview && (
@@ -622,8 +622,8 @@ export default function LuckyLandlordApp() {
                   onClick={resumeSavedRun}
                   className="px-5 py-2.5 rounded-lg bg-white hover:bg-[#F2EFE9] border border-[#D6D0C4] text-[#1C1917] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap text-center tabular-nums"
                 >
-                  继续未完账本（{LANDLORDS_BY_ID[savedRunPreview.landlordId].name} · 第{' '}
-                  {savedRunPreview.cycle} 期 · {savedRunPreview.coins} 金币）
+                  미완 장부 이어하기 ({LANDLORDS_BY_ID[savedRunPreview.landlordId].name} · 제{' '}
+                  {savedRunPreview.cycle} 기 · {savedRunPreview.coins} 골드)
                 </button>
               )}
 
@@ -634,7 +634,7 @@ export default function LuckyLandlordApp() {
                 className="px-5 py-2.5 rounded-lg bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
-                <span>新手指引（30秒上手）</span>
+                <span>초보 가이드 (30초 입문)</span>
               </button>
 
               <button
@@ -644,7 +644,7 @@ export default function LuckyLandlordApp() {
                 className="px-5 py-2.5 rounded-lg bg-[#F2EFE9] hover:bg-[#E7E2D8] text-[#1C1917] text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>查阅全图鉴与收租榜单</span>
+                <span>전체 도감과 월세 순위 보기</span>
               </button>
             </div>
           </section>
@@ -653,11 +653,11 @@ export default function LuckyLandlordApp() {
           <section className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-base font-bold text-[#1C1917]">
-                选择当家房东与初始产业
+                담당 집주인과 시작 사업 고르기
               </h2>
               <div className="flex items-center gap-2 text-xs text-[#57534E]">
                 <label htmlFor="ascension-select" className="font-medium">
-                  挑战难度曲线：
+                  난이도 곡선 도전:
                 </label>
                 <select
                   id="ascension-select"
@@ -667,7 +667,7 @@ export default function LuckyLandlordApp() {
                   className="px-2.5 py-1 rounded border border-[#D6D0C4] bg-white text-[#1C1917] font-mono-num text-xs"
                 >
                   <option value={0}>
-                    难度 0（轻松休闲 · 租金 -18% + 赠调度令）
+                    난이도 0 (편하게 즐기기 · 월세 -18% + 조도령 증정)
                   </option>
                   {Array.from({ length: 10 }, (_, idx) => idx + 1).map((lvl) => (
                     <option
@@ -675,12 +675,12 @@ export default function LuckyLandlordApp() {
                       value={lvl}
                       disabled={lvl > meta.unlockedAscension}
                     >
-                      难度 {lvl}{' '}
+                      난이도 {lvl}{' '}
                       {lvl > meta.unlockedAscension
-                        ? '（通关前一阶梯解锁）'
+                        ? '(클리어 전 단계가 해금됩니다)'
                         : lvl === 1
-                          ? '（标准推荐）'
-                          : `（宗师阶梯 · 租金 +${(lvl - 1) * 9}%）`}
+                          ? '(표준 추천)'
+                          : `(종사 단계 · 월세 +${(lvl - 1) * 9}%）`}
                     </option>
                   ))}
                 </select>
@@ -711,7 +711,7 @@ export default function LuckyLandlordApp() {
                           </span>
                         </div>
                         <span className="text-xs font-semibold text-[#C2410C]">
-                          {active ? '已选定' : '点击选用'}
+                          {active ? '선택됨' : '눌러서 선택'}
                         </span>
                       </div>
                       <p className="text-xs text-[#78716C]">{ll.motto}</p>
@@ -720,7 +720,7 @@ export default function LuckyLandlordApp() {
                       </p>
                     </div>
                     <div className="pt-2.5 border-t border-[#F2EFE9] text-[11px] text-[#57534E]">
-                      初始班底：
+                      시작 멤버:
                       {ll.starterDeckIds
                         .map((id) => SYMBOLS_BY_ID[id]?.name)
                         .join(' · ')}
@@ -734,10 +734,10 @@ export default function LuckyLandlordApp() {
           {/* Flat Single-Line Control Hint */}
           <footer className="pt-4 border-t border-[#E4DFD5] flex flex-wrap items-center justify-between gap-2 text-xs text-[#78716C]">
             <span>
-              快捷键：Space 摇动账本或跳过选牌 · 1/2/3 招募候选 · L 锁定格子 · S 相邻调换 · R 单列重摇 · B 装修 · P 暂停
+              단축키: Space 장부 돌리기 또는 선택 건너뛰기 · 1/2/3 후보 영입 · L 칸 잠금 · S 인접 교환 · R 단일 열 재굴림 · B 인테리어 · P 일시정지
             </span>
             <span className="font-mono-num">
-              最高纪录：第 {meta.highestCycle} 期 · 单轮 +{meta.highestSingleSpin}
+              최고 기록: 제 {meta.highestCycle} 기 · 한 라운드 +{meta.highestSingleSpin}
             </span>
           </footer>
         </div>
@@ -787,7 +787,7 @@ export default function LuckyLandlordApp() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 space-y-2.5">
         {/* Top Unified Ledger Perimeter Bar */}
         <section
-          aria-label="当期账单与控盘资源"
+          aria-label="이번 기 청구서와 통제 자원"
           className="bg-white border border-[#E4DFD5] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
         >
           {/* Left: Cycle & Rent Progress */}
@@ -795,10 +795,10 @@ export default function LuckyLandlordApp() {
             <div>
               <div className="text-[11px] text-[#78716C]">
                 {landlordDef.name} ·{' '}
-                {run.ascension === 0 ? '轻松休闲' : `阶梯 ${run.ascension}`} ·{' '}
+                {run.ascension === 0 ? '편하게 즐기기' : `단계 ${run.ascension}`} ·{' '}
                 {run.isEndless
-                  ? `无尽第 ${run.cycle} 期`
-                  : `第 ${run.cycle}/${VICTORY_CYCLE} 期账单`}
+                  ? `무한 제 ${run.cycle} 기`
+                  : `제 ${run.cycle}/${VICTORY_CYCLE} 기 청구서`}
               </div>
               <div className="flex items-baseline gap-2 mt-0.5 font-mono-num">
                 <span
@@ -810,7 +810,7 @@ export default function LuckyLandlordApp() {
                   {run.coins}
                 </span>
                 <span className="text-sm text-[#78716C]">
-                  / {run.rentTarget} 租金目标
+                  / {run.rentTarget} 월세 목표
                 </span>
                 <span
                   className={`text-xs font-sans font-semibold ${
@@ -818,8 +818,8 @@ export default function LuckyLandlordApp() {
                   }`}
                 >
                   {rentMet
-                    ? '（已攒够本期房租）'
-                    : `（还差 ${run.rentTarget - run.coins}）`}
+                    ? '(이번 기 월세를 모두 모았습니다)'
+                    : `(부족분 ${run.rentTarget - run.coins}）`}
                 </span>
               </div>
               <div className="w-52 sm:w-64 h-1.5 bg-[#F2EFE9] rounded-full overflow-hidden mt-1.5">
@@ -835,20 +835,20 @@ export default function LuckyLandlordApp() {
             {/* Spins Remaining & Dispatch Tokens */}
             <div className="flex items-center gap-4 border-l border-[#E4DFD5] pl-4">
               <div>
-                <div className="text-[11px] text-[#78716C]">交租剩余轮数</div>
+                <div className="text-[11px] text-[#78716C]">납부까지 남은 라운드</div>
                 <div
                   data-testid="hud-spins-left"
                   className="text-xl font-bold font-mono-num text-[#1C1917]"
                 >
                   {run.spinsLeftInCycle}{' '}
                   <span className="text-xs font-normal text-[#78716C]">
-                    / {run.spinsPerCycle} 轮
+                    / {run.spinsPerCycle} 라운드
                   </span>
                 </div>
               </div>
 
               <div>
-                <div className="text-[11px] text-[#78716C]">主动调度令</div>
+                <div className="text-[11px] text-[#78716C]">능동 조도령</div>
                 <div
                   data-testid="hud-dispatch-tokens"
                   className="flex items-center gap-1.5 mt-0.5"
@@ -863,8 +863,8 @@ export default function LuckyLandlordApp() {
               </div>
 
               <div className="hidden sm:block text-xs text-[#57534E] font-mono-num">
-                <div>装修券：{run.renovationTickets}</div>
-                <div>移除券：{run.removeTokens}</div>
+                <div>인테리어권:{run.renovationTickets}</div>
+                <div>제거권:{run.removeTokens}</div>
               </div>
             </div>
           </div>
@@ -881,7 +881,7 @@ export default function LuckyLandlordApp() {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F2EFE9] hover:bg-[#E7E2D8] text-xs font-semibold text-[#1C1917] transition-colors cursor-pointer whitespace-nowrap"
             >
               <Layers className="w-3.5 h-3.5" />
-              <span className="tabular-nums">牌库 ({run.deck.length})</span>
+              <span className="tabular-nums">덱 ({run.deck.length})</span>
             </button>
 
             <button
@@ -894,7 +894,7 @@ export default function LuckyLandlordApp() {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F2EFE9] hover:bg-[#E7E2D8] text-xs font-semibold text-[#1C1917] transition-colors cursor-pointer whitespace-nowrap"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>图鉴</span>
+              <span>도감</span>
             </button>
 
             <button
@@ -907,7 +907,7 @@ export default function LuckyLandlordApp() {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F59E0B] text-xs font-bold text-[#92400E] transition-colors cursor-pointer whitespace-nowrap"
             >
               <HelpCircle className="w-3.5 h-3.5" />
-              <span>指引</span>
+              <span>가이드</span>
             </button>
 
             <button
@@ -916,8 +916,8 @@ export default function LuckyLandlordApp() {
                 e.currentTarget.blur();
                 setPrefs((p) => ({ ...p, fastSpin: !p.fastSpin }));
               }}
-              aria-label={prefs.fastSpin ? '切换标准转速' : '切换极速落位'}
-              title={prefs.fastSpin ? '极速落位已开启' : '标准滚轮节奏'}
+              aria-label={prefs.fastSpin ? '표준 회전 속도로 전환' : '초고속 배치로 전환'}
+              title={prefs.fastSpin ? '초고속 배치 켜짐' : '표준 릴 속도'}
               className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                 prefs.fastSpin
                   ? 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]'
@@ -933,8 +933,8 @@ export default function LuckyLandlordApp() {
                 e.currentTarget.blur();
                 setPrefs((p) => ({ ...p, muted: !p.muted }));
               }}
-              aria-label={prefs.muted ? '开启音效' : '静音'}
-              title="静音切换 [M]"
+              aria-label={prefs.muted ? '효과음 켜기' : '음소거'}
+              title="음소거 전환 [M]"
               className="p-2 rounded-lg bg-white border border-[#E4DFD5] text-[#57534E] hover:text-[#1C1917] transition-colors cursor-pointer"
             >
               {prefs.muted ? (
@@ -951,8 +951,8 @@ export default function LuckyLandlordApp() {
                 e.currentTarget.blur();
                 setScreenState('paused');
               }}
-              aria-label="暂停游戏"
-              title="暂停 [P]"
+              aria-label="게임 일시정지"
+              title="일시정지 [P]"
               className="p-2 rounded-lg bg-white border border-[#E4DFD5] text-[#57534E] hover:text-[#1C1917] transition-colors cursor-pointer"
             >
               <Pause className="w-4 h-4" />
@@ -966,18 +966,18 @@ export default function LuckyLandlordApp() {
             {activeMarketEvent && (
               <div>
                 <span className="font-bold text-[#1C1917]">
-                  当期街区行情 · {activeMarketEvent.name}：
+                  이번 기 동네 시세 · {activeMarketEvent.name}：
                 </span>
                 <span>{activeMarketEvent.desc}</span>
               </div>
             )}
             {run.activeContracts.length > 0 && (
               <div className="text-[#9A3412] font-medium">
-                生效契约：
+                적용 중인 계약:
                 {run.activeContracts
                   .map(
                     (ac) =>
-                      `${CONTRACTS_BY_ID[ac.contractId]?.name}（余 ${ac.remainingCycles} 期）`,
+                      `${CONTRACTS_BY_ID[ac.contractId]?.name}(남은 ${ac.remainingCycles} 기)`,
                   )
                   .join(' · ')}
               </div>
@@ -998,25 +998,25 @@ export default function LuckyLandlordApp() {
                 <div className="space-y-1 text-xs">
                   <div className="font-bold text-[#92400E]">
                     {onboardingStep === 0
-                      ? '实战带教 1/4 · 摇动账本自动收租'
+                      ? '실전 안내 1/4 · 장부를 돌려 자동으로 월세 걷기'
                       : onboardingStep === 1
-                        ? '实战带教 2/4 · 试试「主动调度令」控盘改命'
+                        ? '실전 안내 2/4 · 「능동 조도령」으로 판을 바꿔 보세요'
                         : onboardingStep === 2
-                          ? '实战带教 3/4 · 三选一精选连携租客（不贪杂牌）'
+                          ? '실전 안내 3/4 · 연계되는 세입자 3택 1 (잡카드는 욕심내지 마세요)'
                           : run.phase === 'rent_due'
-                            ? '实战带教 4/4 · 账单达标！选枚传家宝印章缴租过关'
-                            : '实战带教 4/4 · 善用免费装修券改造旺铺，攒够左上角房租'}
+                            ? '실전 안내 4/4 · 청구서 달성! 가보 도장을 하나 골라 월세를 내고 통과하세요'
+                            : '실전 안내 4/4 · 무료 인테리어권으로 명당 가게를 만들어 왼쪽 위 월세를 채우세요'}
                   </div>
                   <p className="text-[#57534E] leading-relaxed">
                     {onboardingStep === 0
-                      ? '点击棋盘下方的橙色按钮【摇动账本收租】（或按空格键），租客会落入 20 间房并自动结算相邻 8 格连携加成。'
+                      ? '보드 아래 주황 버튼 【장부 돌려 월세 걷기】 (또는 스페이스 키)를 누르면 세입자가 20개 방에 들어가고 인접 8칸 연계 보너스가 자동 정산됩니다.'
                       : onboardingStep === 1
-                        ? '若两个有配合的租客差一格没挨着，点【相邻调换】挪到一起即可当场补领连携差额（也可点【单列重摇】或直接选牌进入下一步）。'
+                        ? '호흡이 맞는 세입자 둘이 한 칸 떨어져 있다면 【인접 교환】으로 붙여서 그 자리에서 연계 차액을 받으세요 (【단일 열 재굴림】이나 바로 카드 선택으로 다음 단계로 가도 됩니다).'
                         : onboardingStep === 2
-                          ? '从下方 3 张候选卡挑选 1 张能配合当前流派的租客入驻；若无合适配合，果断点击【跳过招募领 +2 补贴】精简牌库。'
+                          ? '아래 후보 3장 중 현재 계열과 맞는 세입자 1장을 입주시키세요. 맞는 것이 없으면 과감히 【영입 건너뛰고 +2 보조금】을 눌러 덱을 줄이세요.'
                           : run.phase === 'rent_due'
-                            ? '下方挑选 1 枚传家宝印章并点击绿色按钮【缴清房租进入下一期】即可完成首轮实战结业！'
-                            : '盯着左上角剩余轮数与租金目标：有免费装修券时可点【格子装修】打造收益翻倍的临街旺铺，凑齐 3 张同名卡还能一键升 2★！'}
+                            ? '아래에서 가보 도장 1개를 고르고 초록 버튼 【월세 내고 다음 기로】를 누르면 첫 실전 안내가 끝납니다!'
+                            : '왼쪽 위 남은 라운드와 월세 목표를 보세요. 무료 인테리어권이 있으면 【칸 인테리어】로 수익 두 배 명당 가게를 만들 수 있고, 같은 이름 카드 3장은 한 번에 2★로 승급됩니다!'}
                   </p>
                 </div>
 
@@ -1027,7 +1027,7 @@ export default function LuckyLandlordApp() {
                       onClick={handleSpin}
                       className="px-2.5 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-xs font-bold text-white cursor-pointer whitespace-nowrap"
                     >
-                      立即摇动账本
+                      지금 장부 돌리기
                     </button>
                   )}
                   {onboardingStep === 1 &&
@@ -1043,7 +1043,7 @@ export default function LuckyLandlordApp() {
                         }}
                         className="px-2.5 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-xs font-bold text-white cursor-pointer whitespace-nowrap"
                       >
-                        开启相邻调换
+                        인접 교환 켜기
                       </button>
                     )}
                   {onboardingStep === 3 &&
@@ -1058,7 +1058,7 @@ export default function LuckyLandlordApp() {
                         }}
                         className="px-2.5 py-1.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-xs font-bold text-white cursor-pointer whitespace-nowrap"
                       >
-                        开启格子装修
+                        칸 인테리어 켜기
                       </button>
                     )}
                   <button
@@ -1066,7 +1066,7 @@ export default function LuckyLandlordApp() {
                     onClick={() => setShowTutorialModal(true)}
                     className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F4] border border-[#D6D0C4] text-xs font-semibold text-[#1C1917] cursor-pointer whitespace-nowrap"
                   >
-                    图文详解
+                    그림 설명
                   </button>
                   <button
                     type="button"
@@ -1074,7 +1074,7 @@ export default function LuckyLandlordApp() {
                     onClick={handleDismissOnboarding}
                     className="px-2.5 py-1.5 rounded-lg bg-[#EDE9E0] hover:bg-[#E2DDD1] text-xs font-medium text-[#57534E] hover:text-[#1C1917] cursor-pointer whitespace-nowrap"
                   >
-                    {onboardingStep === 3 ? '完成带教' : '跳过指引'}
+                    {onboardingStep === 3 ? '안내 마치기' : '가이드 건너뛰기'}
                   </button>
                 </div>
               </div>
@@ -1098,7 +1098,7 @@ export default function LuckyLandlordApp() {
                   }`}
                 >
                   <Lock className="w-3.5 h-3.5" />
-                  <span>锁定格子 [L] · 1令</span>
+                  <span>칸 잠금 [L] · 1령</span>
                 </button>
 
                 <button
@@ -1119,7 +1119,7 @@ export default function LuckyLandlordApp() {
                   }`}
                 >
                   <ArrowLeftRight className="w-3.5 h-3.5" />
-                  <span>相邻调换 [S] · 1令</span>
+                  <span>인접 교환 [S] · 1령</span>
                 </button>
 
                 <button
@@ -1147,7 +1147,7 @@ export default function LuckyLandlordApp() {
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>
-                    单列重摇 [R] · {isFreeColReroll ? '首抽免费' : '1令'}
+                    단일 열 재굴림 [R] · {isFreeColReroll ? '첫 뽑기 무료' : '1령'}
                   </span>
                 </button>
 
@@ -1168,9 +1168,9 @@ export default function LuckyLandlordApp() {
                 >
                   <Hammer className="w-3.5 h-3.5" />
                   <span>
-                    格子装修 [B]
+                    칸 인테리어 [B]
                     {run.renovationTickets > 0
-                      ? ` · 免费券(${run.renovationTickets})`
+                      ? ` · 무료권 (${run.renovationTickets})`
                       : ''}
                   </span>
                 </button>
@@ -1186,7 +1186,7 @@ export default function LuckyLandlordApp() {
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>
-                    三连升星：{SYMBOLS_BY_ID[mergeableDefIds[0]]?.name} → 2★
+                    3장 합성 승급:{SYMBOLS_BY_ID[mergeableDefIds[0]]?.name} → 2★
                   </span>
                 </button>
               )}
@@ -1197,22 +1197,22 @@ export default function LuckyLandlordApp() {
               <div className="p-3 rounded-xl bg-white border border-[#86EFAC] space-y-2">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-[#15803D]">
-                    选择房型图纸后点击下方任意棋盘格子永久改造：
+                    방 유형 도면을 고른 뒤 아래 보드의 칸을 눌러 영구 개조하세요:
                   </span>
                   <button
                     type="button"
                     onClick={() => setTacticalMode('none')}
                     className="text-[#78716C] hover:text-[#1C1917] cursor-pointer"
                   >
-                    完成装修
+                    인테리어 완료
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {UPGRADEABLE_ROOMS.map((rm) => {
                     const cost =
                       run.renovationTickets > 0
-                        ? '免券 1 张'
-                        : `${getRenovationCoinCost(run, rm.id)} 金币`;
+                        ? '권 1장 면제'
+                        : `${getRenovationCoinCost(run, rm.id)} 골드`;
                     const selected = selectedRoomBrush === rm.id;
                     return (
                       <button
@@ -1243,8 +1243,8 @@ export default function LuckyLandlordApp() {
               <div className="px-3.5 py-2 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] flex items-center justify-between">
                 <span>
                   {swapAnchorIdx === null
-                    ? '相邻调换模式：请点击棋盘上第一个要移动的格子。'
-                    : `已选定第 #${swapAnchorIdx + 1} 格，请点击高亮相邻格完成对调并实时重算连携（Esc 取消）。`}
+                    ? '인접 교환 모드: 보드에서 처음 옮길 칸을 눌러 주세요.'
+                    : `선택됨 제 #${swapAnchorIdx + 1} 칸, 강조된 인접 칸을 눌러 맞바꾸면 연계가 실시간으로 다시 계산됩니다 (Esc 취소).`}
                 </span>
                 <button
                   type="button"
@@ -1254,7 +1254,7 @@ export default function LuckyLandlordApp() {
                   }}
                   className="font-semibold underline cursor-pointer"
                 >
-                  取消
+                  취소
                 </button>
               </div>
             )}
@@ -1262,14 +1262,14 @@ export default function LuckyLandlordApp() {
             {tacticalMode === 'lock' && (
               <div className="px-3.5 py-2 rounded-lg bg-[#F2EFE9] border border-[#D6D0C4] text-xs text-[#1C1917] flex items-center justify-between">
                 <span>
-                  锁定模式：点击任意有符号的格子将其锚定，下次摇动账本时该符号将留在原格不动（再次点击退还调度令）。
+                  잠금 모드: 심볼이 있는 칸을 누르면 고정되어, 다음에 장부를 돌릴 때 그 심볼이 제자리에 남습니다 (다시 누르면 조도령 환급).
                 </span>
                 <button
                   type="button"
                   onClick={() => setTacticalMode('none')}
                   className="font-semibold underline cursor-pointer"
                 >
-                  退出锁定
+                  잠금 종료
                 </button>
               </div>
             )}
@@ -1287,7 +1287,7 @@ export default function LuckyLandlordApp() {
                       key={col}
                       className="flex items-center justify-between px-1 text-[11px] text-[#78716C]"
                     >
-                      <span className="font-mono-num">第 {col + 1} 列</span>
+                      <span className="font-mono-num">제 {col + 1} 열</span>
                       {run.phase === 'post_spin' && (
                         <button
                           type="button"
@@ -1295,8 +1295,8 @@ export default function LuckyLandlordApp() {
                           onClick={() => handleColumnReroll(col)}
                           title={
                             isFreeColReroll
-                              ? '免费重摇此列'
-                              : '消耗 1 调度令重摇此列'
+                              ? '이 열 무료 재굴림'
+                              : '조도령 1개로 이 열 재굴림'
                           }
                           className={`inline-flex items-center gap-0.5 font-semibold transition-colors ${
                             canReroll
@@ -1305,7 +1305,7 @@ export default function LuckyLandlordApp() {
                           }`}
                         >
                           <RefreshCw className="w-2.5 h-2.5" />
-                          <span>重摇</span>
+                          <span>재굴림</span>
                         </button>
                       )}
                     </div>
@@ -1379,7 +1379,7 @@ export default function LuckyLandlordApp() {
                         {cell.locked && (
                           <span className="inline-flex items-center gap-0.5 font-bold text-[#1C1917]">
                             <Lock className="w-2.5 h-2.5" />
-                            <span>锁</span>
+                            <span>잠금</span>
                           </span>
                         )}
                       </div>
@@ -1409,7 +1409,7 @@ export default function LuckyLandlordApp() {
                         </div>
                       ) : (
                         <div className="flex-1 flex items-center justify-center text-[11px] text-[#CBC4B6]">
-                          空置
+                          빈 칸
                         </div>
                       )}
 
@@ -1417,11 +1417,11 @@ export default function LuckyLandlordApp() {
                       <div className="w-full flex items-center justify-between text-[10px] font-mono-num leading-none">
                         {inst && symDef?.countdown ? (
                           <span className="text-[#78716C]">
-                            计 {inst.counter}/{symDef.countdown}
+                            합계 {inst.counter}/{symDef.countdown}
                           </span>
                         ) : inst && inst.permBonus > 0 ? (
                           <span className="text-[#15803D]">
-                            养+{inst.permBonus}
+                            성장+{inst.permBonus}
                           </span>
                         ) : (
                           <span />
@@ -1439,14 +1439,14 @@ export default function LuckyLandlordApp() {
                             }`}
                           >
                             {evalCell.destroyed
-                              ? `拆 ${evalCell.finalCoins >= 0 ? `+${evalCell.finalCoins}` : evalCell.finalCoins}`
+                              ? `철거 ${evalCell.finalCoins >= 0 ? `+${evalCell.finalCoins}` : evalCell.finalCoins}`
                               : evalCell.finalCoins > 0
                                 ? `+${evalCell.finalCoins}`
                                 : evalCell.finalCoins}
                           </span>
                         ) : symDef && inst ? (
                           <span className="text-[#78716C]">
-                            基准{' '}
+                            기준{' '}
                             {getSymbolBaseCoins(symDef.id, inst.stars) +
                               inst.permBonus}
                           </span>
@@ -1463,7 +1463,7 @@ export default function LuckyLandlordApp() {
               <div className="bg-white border border-[#E4DFD5] rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-xs text-[#57534E] space-y-0.5">
                   <div className="font-semibold text-[#1C1917]">
-                    {run.lastTurnSummary[0] ?? '账本待命'}
+                    {run.lastTurnSummary[0] ?? '장부 대기'}
                   </div>
                   {run.lastTurnSummary[1] && <div>{run.lastTurnSummary[1]}</div>}
                 </div>
@@ -1474,7 +1474,7 @@ export default function LuckyLandlordApp() {
                   onClick={handleSpin}
                   className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  摇动账本收租 [Space]
+                  장부 돌려 월세 걷기 [Space]
                 </button>
               </div>
             )}
@@ -1487,14 +1487,14 @@ export default function LuckyLandlordApp() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="text-sm font-bold text-[#1C1917]">
-                      本轮账面实收{' '}
+                      이번 라운드 장부 실수입{' '}
                       <span className="font-mono-num text-base text-[#15803D]">
                         +{run.currentEval.totalCoins}
                       </span>{' '}
-                      金币
+                      골드
                     </span>
                     <span className="text-xs text-[#78716C] ml-2">
-                      · 可先用【相邻调换 / 单列重摇】改命，再招募 1 项入驻结算
+                      · 먼저 【인접 교환 / 단일 열 재굴림】으로 판을 바꾸고 1개를 영입해 정산할 수 있습니다
                     </span>
                   </div>
 
@@ -1504,7 +1504,7 @@ export default function LuckyLandlordApp() {
                     onClick={() => handleDraftPick(null)}
                     className="px-3 py-1.5 rounded-lg bg-[#EDE9E0] hover:bg-[#E2DDD1] text-xs font-semibold text-[#1C1917] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    跳过招募领 +2 补贴 [Space]
+                    영입 건너뛰고 +2 보조금 [Space]
                   </button>
                 </div>
 
@@ -1555,7 +1555,7 @@ export default function LuckyLandlordApp() {
                             <span style={{ color: rar.colorHex }}>
                               {rar.label}
                             </span>
-                            <span> · 基准 </span>
+                            <span> · 기준 </span>
                             <span className="font-mono-num font-semibold text-[#1C1917]">
                               {def.baseCoins >= 0
                                 ? `+${def.baseCoins}`
@@ -1564,7 +1564,7 @@ export default function LuckyLandlordApp() {
                             {ownedCopies > 0 && (
                               <span className="text-[#B45309] font-semibold">
                                 {' '}
-                                · 已拥 {ownedCopies}/3
+                                · 보유 중 {ownedCopies}/3
                               </span>
                             )}
                           </div>
@@ -1588,14 +1588,14 @@ export default function LuckyLandlordApp() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E4DFD5] pb-3">
                   <div>
                     <h2 className="text-base font-bold text-[#15803D]">
-                      第 {run.cycle} 期物业账单核验通过（应缴 {run.rentTarget} 金币）
+                      제 {run.cycle} 기 건물 청구서 검증 통과 (납부액 {run.rentTarget} 골드)
                     </h2>
                     <p className="text-xs text-[#57534E] mt-0.5">
-                      请选择 1 枚传家宝印章奖励，并可自愿签署 1 份下周期对赌契约。
+                      가보 도장 보상 1개를 고르고, 원하면 다음 주기 도박 계약 1건에 서명할 수 있습니다.
                     </p>
                   </div>
                   <span className="text-xs font-mono-num text-[#1C1917]">
-                    缴后结余：{run.coins - run.rentTarget} 金币
+                    납부 후 잔액:{run.coins - run.rentTarget} 골드
                   </span>
                 </div>
 
@@ -1603,7 +1603,7 @@ export default function LuckyLandlordApp() {
                 {run.pendingRelicChoices.length > 0 && (
                   <div className="space-y-2">
                     <div className="text-xs font-bold text-[#1C1917]">
-                      第一步：挑选传家宝印章（三选一）
+                      1단계: 가보 도장 고르기 (3택 1)
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {run.pendingRelicChoices.map((rId) => {
@@ -1643,7 +1643,7 @@ export default function LuckyLandlordApp() {
                 {run.pendingContractChoices.length > 0 && (
                   <div className="space-y-2">
                     <div className="text-xs font-bold text-[#1C1917]">
-                      第二步：可选风险收益契约（可不签）
+                      2단계: 위험 수익 계약 (선택, 안 해도 됨)
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {run.pendingContractChoices.map((cId) => {
@@ -1659,10 +1659,10 @@ export default function LuckyLandlordApp() {
                                 {cDef.name}
                               </div>
                               <div className="text-[#15803D]">
-                                收益：{cDef.rewardDesc}
+                                수익:{cDef.rewardDesc}
                               </div>
                               <div className="text-[#B45309]">
-                                代价：{cDef.riskDesc}
+                                대가:{cDef.riskDesc}
                               </div>
                             </div>
                             <button
@@ -1675,7 +1675,7 @@ export default function LuckyLandlordApp() {
                                   : 'bg-[#1C1917] hover:bg-[#3F3A36] text-white cursor-pointer'
                               }`}
                             >
-                              {run.signedContractThisCycle ? '已签约' : '盖章签约'}
+                              {run.signedContractThisCycle ? '서명 완료' : '도장 찍고 서명'}
                             </button>
                           </div>
                         );
@@ -1691,7 +1691,7 @@ export default function LuckyLandlordApp() {
                     onClick={handlePayRent}
                     className="px-6 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    缴清房租进入下一期 [Space]
+                    월세 내고 다음 기로 [Space]
                   </button>
                 </div>
               </div>
@@ -1704,12 +1704,12 @@ export default function LuckyLandlordApp() {
             <section className="bg-white border border-[#E4DFD5] rounded-xl p-4 space-y-3">
               <div className="flex items-baseline justify-between border-b border-[#F2EFE9] pb-2">
                 <h2 className="text-xs font-bold text-[#78716C]">
-                  账本检视栏
+                  장부 점검란
                 </h2>
                 <span className="text-[11px] font-mono-num text-[#78716C]">
                   {inspectedDraftDefId
-                    ? '候选招募预览'
-                    : `格位 #${inspectedCell.index + 1} · ${ROOMS_BY_ID[inspectedCell.room].name}`}
+                    ? '후보 영입 미리보기'
+                    : `칸 #${inspectedCell.index + 1} · ${ROOMS_BY_ID[inspectedCell.room].name}`}
                 </span>
               </div>
 
@@ -1732,7 +1732,7 @@ export default function LuckyLandlordApp() {
                         {inspectedDef.name}{' '}
                         {!inspectedDraftDefId &&
                           inspectedBoardInst?.stars === 2 && (
-                            <span className="text-xs text-[#B45309]">2★精装</span>
+                            <span className="text-xs text-[#B45309]">2★ 고급</span>
                           )}
                       </div>
                       <div className="text-xs text-[#78716C]">
@@ -1762,14 +1762,14 @@ export default function LuckyLandlordApp() {
                     inspectedEvalCell &&
                     inspectedEvalCell.notes.length > 0 && (
                       <div className="pt-2 border-t border-[#F2EFE9] text-xs text-[#15803D] font-medium">
-                        本轮触发：{inspectedEvalCell.notes.join(' · ')}
+                        이번 라운드 발동:{inspectedEvalCell.notes.join(' · ')}
                       </div>
                     )}
                 </div>
               ) : (
                 <div className="text-xs text-[#57534E] space-y-1">
                   <div className="font-semibold text-[#1C1917]">
-                    {ROOMS_BY_ID[inspectedCell.room].name}（当前空置）
+                    {ROOMS_BY_ID[inspectedCell.room].name}(현재 빈 칸)
                   </div>
                   <p className="leading-relaxed">
                     {ROOMS_BY_ID[inspectedCell.room].desc}
@@ -1781,11 +1781,11 @@ export default function LuckyLandlordApp() {
             {/* Turn Revenue Ledger Stream */}
             <section className="bg-white border border-[#E4DFD5] rounded-xl p-4 space-y-2.5">
               <div className="flex items-baseline justify-between border-b border-[#F2EFE9] pb-2">
-                <h2 className="text-xs font-bold text-[#78716C]">本轮连携流水</h2>
+                <h2 className="text-xs font-bold text-[#78716C]">이번 라운드 연계 내역</h2>
                 <span className="text-xs font-mono-num font-bold text-[#15803D]">
                   {run.currentEval
-                    ? `合计 +${run.currentEval.totalCoins}`
-                    : `上轮小结`}
+                    ? `합계 +${run.currentEval.totalCoins}`
+                    : `지난 라운드 요약`}
                 </span>
               </div>
 
@@ -1800,7 +1800,7 @@ export default function LuckyLandlordApp() {
                       >
                         <span className="truncate">
                           #{c.cellIndex + 1}{' '}
-                          {c.defId ? SYMBOLS_BY_ID[c.defId]?.name : '驿站'}{' '}
+                          {c.defId ? SYMBOLS_BY_ID[c.defId]?.name : '역참'}{' '}
                           {c.notes.length > 0 ? `(${c.notes.join(' / ')})` : ''}
                         </span>
                         <span className="font-mono-num font-semibold text-[#1C1917] shrink-0">
@@ -1813,7 +1813,7 @@ export default function LuckyLandlordApp() {
                       key={idx}
                       className="text-[#9A3412] font-medium pt-1 border-t border-[#F2EFE9]"
                     >
-                      全局结算：{gn}
+                      전체 정산:{gn}
                     </div>
                   ))}
                   {run.currentEval.cells.every(
@@ -1821,7 +1821,7 @@ export default function LuckyLandlordApp() {
                   ) &&
                     run.currentEval.globalNotes.length === 0 && (
                       <div className="text-[#78716C]">
-                        基础租金结算完毕，招募连携符号或装修格子可触发高倍流水。
+                        기본 월세 정산 완료. 연계 심볼을 영입하거나 칸을 개조하면 높은 배율의 수입이 나옵니다.
                       </div>
                     )}
                 </div>
@@ -1838,15 +1838,15 @@ export default function LuckyLandlordApp() {
             <section className="bg-white border border-[#E4DFD5] rounded-xl p-4 space-y-2">
               <div className="flex items-baseline justify-between border-b border-[#F2EFE9] pb-2">
                 <h2 className="text-xs font-bold text-[#78716C]">
-                  持有传家宝印章
+                  보유 가보 도장
                 </h2>
                 <span className="text-xs font-mono-num text-[#78716C]">
-                  {run.relicIds.length} 枚
+                  {run.relicIds.length} 개
                 </span>
               </div>
               {run.relicIds.length === 0 ? (
                 <p className="text-xs text-[#78716C]">
-                  每缴清一期房租即可免费挑选 1 枚传家宝印章。
+                  월세를 한 기 낼 때마다 가보 도장 1개를 무료로 고릅니다.
                 </p>
               ) : (
                 <div className="space-y-1.5 max-h-40 overflow-y-auto">
@@ -1874,14 +1874,14 @@ export default function LuckyLandlordApp() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="游戏已暂停"
+          aria-label="게임 일시정지"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1C1917]/45"
         >
           <div className="w-full max-w-sm bg-[#FAF8F4] border border-[#D6D0C4] rounded-xl p-6 space-y-4">
-            <h2 className="text-xl font-bold text-[#1C1917]">账本已暂歇</h2>
+            <h2 className="text-xl font-bold text-[#1C1917]">장부 휴식 중</h2>
             <p className="text-xs text-[#57534E] tabular-nums">
-              当前进度已自动保存：第 {run.cycle} 期 · 存款 {run.coins} /{' '}
-              {run.rentTarget} 金币
+              현재 진행 상황이 자동 저장되었습니다: 제 {run.cycle} 기 · 예금 {run.coins} /{' '}
+              {run.rentTarget} 골드
             </p>
             <div className="flex flex-col gap-2.5 pt-1">
               <button
@@ -1889,14 +1889,14 @@ export default function LuckyLandlordApp() {
                 onClick={() => setScreenState('playing')}
                 className="w-full py-2.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold cursor-pointer"
               >
-                继续收租
+                월세 계속 걷기
               </button>
               <button
                 type="button"
                 onClick={handleReplayOnboarding}
                 className="w-full py-2.5 rounded-lg bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-bold cursor-pointer"
               >
-                重温四步实战带教
+                4단계 실전 안내 다시 보기
               </button>
               <button
                 type="button"
@@ -1906,7 +1906,7 @@ export default function LuckyLandlordApp() {
                 }}
                 className="w-full py-2.5 rounded-lg bg-white hover:bg-[#F2EFE9] border border-[#D6D0C4] text-[#1C1917] text-xs font-semibold cursor-pointer"
               >
-                查阅图文新手指引 [H]
+                그림 가이드 보기 [H]
               </button>
               <button
                 type="button"
@@ -1914,14 +1914,14 @@ export default function LuckyLandlordApp() {
                 className="w-full py-2.5 rounded-lg bg-white hover:bg-[#F2EFE9] border border-[#D6D0C4] text-[#1C1917] text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>重新开张本局</span>
+                <span>이번 판 다시 시작</span>
               </button>
               <button
                 type="button"
                 onClick={() => setScreenState('title')}
                 className="w-full py-2.5 rounded-lg bg-[#F2EFE9] hover:bg-[#E7E2D8] text-[#57534E] hover:text-[#1C1917] text-xs font-semibold cursor-pointer"
               >
-                返回角色选择台
+                캐릭터 선택대로 돌아가기
               </button>
             </div>
           </div>
@@ -1933,7 +1933,7 @@ export default function LuckyLandlordApp() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={run.phase === 'victory' ? '收租通关结算' : '账期断租结算'}
+          aria-label={run.phase === 'victory' ? '월세 클리어 정산' : '정산기 월세 미납 정산'}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1C1917]/50"
         >
           <div className="w-full max-w-md bg-[#FAF8F4] border border-[#D6D0C4] rounded-xl p-6 space-y-5">
@@ -1944,31 +1944,31 @@ export default function LuckyLandlordApp() {
                 }`}
               >
                 {run.phase === 'victory'
-                  ? '十二期房租圆满结清！'
-                  : '本期物业账单未能凑齐'}
+                  ? '열두 기의 월세를 완벽히 냈습니다!'
+                  : '이번 기 건물 청구서를 채우지 못했습니다:'}
               </h2>
               <p className="text-xs text-[#57534E]">
                 {run.phase === 'victory'
-                  ? `已解锁阶梯难度 ${meta.unlockedAscension}！你可以就此光荣封账，或进入无尽阶梯冲击极限单轮纪录。`
-                  : `最终止步于第 ${run.cycle} 期（差 ${Math.max(0, run.rentTarget - run.coins)} 金币交租）。合理利用锁定格子与三连升星能显著稳定后期收益。`}
+                  ? `해금된 단계 난이도 ${meta.unlockedAscension}! 여기서 영광스럽게 장부를 닫거나, 무한 단계에 들어가 한 라운드 최고 기록에 도전할 수 있습니다.`
+                  : `최종적으로 멈춘 곳: 제 ${run.cycle} 기 (부족분 ${Math.max(0, run.rentTarget - run.coins)} 골드로 월세 납부 실패). 칸 잠금과 3장 합성 승급을 잘 쓰면 후반 수입이 크게 안정됩니다.`}
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">到达账期</div>
+                <div className="text-[11px] text-[#78716C]">도달 정산기</div>
                 <div className="text-lg font-bold font-mono-num text-[#1C1917] mt-0.5">
-                  第 {run.cycle} 期
+                  제 {run.cycle} 기
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">单轮最高</div>
+                <div className="text-[11px] text-[#78716C]">한 라운드 최고</div>
                 <div className="text-lg font-bold font-mono-num text-[#C2410C] mt-0.5">
                   +{run.bestSingleSpin}
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-white border border-[#E4DFD5]">
-                <div className="text-[11px] text-[#78716C]">累计总营收</div>
+                <div className="text-[11px] text-[#78716C]">누적 총수익</div>
                 <div className="text-lg font-bold font-mono-num text-[#1C1917] mt-0.5">
                   {run.totalCoinsEarned}
                 </div>
@@ -1982,7 +1982,7 @@ export default function LuckyLandlordApp() {
                   onClick={handleEnterEndless}
                   className="w-full py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold cursor-pointer"
                 >
-                  转入无尽阶梯模式继续冲分
+                  무한 단계 모드로 계속 점수 도전
                 </button>
               )}
               <button
@@ -1991,14 +1991,14 @@ export default function LuckyLandlordApp() {
                 onClick={startFreshRun}
                 className="w-full py-3 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold cursor-pointer"
               >
-                再来一局新账本
+                새 장부로 한 판 더
               </button>
               <button
                 type="button"
                 onClick={() => setScreenState('title')}
                 className="w-full py-2.5 rounded-lg bg-white hover:bg-[#F2EFE9] border border-[#D6D0C4] text-[#1C1917] text-xs font-semibold cursor-pointer"
               >
-                返回房东选择台
+                집주인 선택대로 돌아가기
               </button>
             </div>
           </div>

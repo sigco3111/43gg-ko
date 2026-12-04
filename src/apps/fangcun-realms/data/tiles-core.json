@@ -1,7 +1,7 @@
 {
  "module": "BASE",
- "name_zh": "基础地块",
- "note": "地块拓扑：edges 依次为北、东、南、西（C 城池 / R 道路 / F 田野 / S 河道）；internal_connectivity 描述地块内部哪些边相连。",
+ "name_zh": "기본 타일",
+ "note": "타일 위상: edges는 순서대로 북, 동, 남, 서 (C 성 / R 길 / F 밭 / S 강줄기); internal_connectivity는 타일 안에서 어느 변이 이어지는지를 설명합니다.",
  "tiles": [
   {
    "tile_type": "BASE_01",

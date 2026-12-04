@@ -39,7 +39,7 @@ export function createGen(): GenState {
 
 export function parseBar(bar: string): string[] {
   const tokens = bar.trim().split(/\s+/);
-  if (tokens.length !== SLOTS) throw new Error(`一小节必须是 ${SLOTS} 个十六分位：${bar}`);
+  if (tokens.length !== SLOTS) throw new Error(`한 마디는 반드시 ${SLOTS} 개의 16분음표여야 합니다:${bar}`);
   return tokens;
 }
 
@@ -89,7 +89,7 @@ export function barCells(tokens: string[], thin: DifficultyDef['thin'], minGap: 
       continue;
     }
     const taps = /^([1-4])([1-4])?$/.exec(tok);
-    if (!taps) throw new Error(`无法识别的鼓点：${tok}`);
+    if (!taps) throw new Error(`알 수 없는 북점:${tok}`);
     const lanes: Lane[] = taps[2] && thin !== 'eighths' ? [laneOf(taps[1]), laneOf(taps[2])] : [laneOf(taps[1])];
     for (const lane of lanes) {
       if (thin === 'eighths' && i % 2 === 1) continue;

@@ -280,7 +280,7 @@ export class Effects {
       const k = 1 - p.t / p.life;
       const pop = 1 + Math.max(0, 0.12 - p.t) * 4;
       ctx.globalAlpha = clamp(k * 2.4, 0, 1);
-      ctx.font = `800 ${p.size * pop}px "Barlow Condensed", "Noto Sans SC", sans-serif`;
+      ctx.font = `800 ${p.size * pop}px "Barlow Condensed", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
       ctx.textAlign = 'center';
       ctx.lineWidth = 4;
       ctx.strokeStyle = 'rgba(14,8,28,0.85)';

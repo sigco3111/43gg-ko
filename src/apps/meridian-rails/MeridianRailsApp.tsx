@@ -304,7 +304,7 @@ export default function MeridianRailsApp() {
 
     if (prevLastRound.current !== undefined && prevLastRound.current === null && pub.lastRoundTurnsRemaining !== null) {
       sound.play('lastRound');
-      showSplash({ title: '最后一轮！', sub: '有人的车厢只剩 2 节以内，每人还能再行动一次', tone: 'red' });
+      showSplash({ title: '누군가의 객차가 2량 이하입니다. 모두 한 번씩 더 행동할 수 있습니다', sub: '당신 차례입니다', tone: 'red' });
     }
     prevLastRound.current = pub.lastRoundTurnsRemaining;
 
@@ -314,8 +314,8 @@ export default function MeridianRailsApp() {
       if (pub.status === 'IN_PROGRESS' && pub.activePlayerId === self.playerId) {
         if (!firstLoad) scheduleTimeout(() => sound.play('yourTurn'), 300);
         showSplash({
-          title: '轮到你了',
-          sub: pub.lastRoundTurnsRemaining !== null ? '这是你最后一次行动' : '选择一个行动',
+          title: '이번이 마지막 행동입니다',
+          sub: pub.lastRoundTurnsRemaining !== null ? '행동 하나 선택' : '승차권 완성:',
           tone: 'brass',
         });
       }
@@ -345,7 +345,7 @@ export default function MeridianRailsApp() {
     if (finished.length === 0) return;
     scheduleTimeout(() => sound.play('ticketComplete'), 500);
     for (const ticket of finished) {
-      toast(`车票完成：${ticketTitle(ticket)}，结算时 +${ticket.points} 分`, 'success');
+      toast(`, 정산 때 +${ticketTitle(ticket)}튜토리얼을 마쳤습니다. 이 리듬대로 노선을 놓아 손에 든 승차권을 모두 연결하세요.${ticket.points} 점`, 'success');
     }
   }, [ticketPlans, self, toast, scheduleTimeout]);
 
@@ -420,7 +420,7 @@ export default function MeridianRailsApp() {
     setMeta(updateMerPreferences({ tutorialCompleted: true }));
     if (completed) {
       sound.play('ticketComplete');
-      toast('引导完成。接着照这个节奏修线，把手里的车票都连起来。', 'success');
+      toast('점령함', 'success');
     }
   }, [toast]);
 
@@ -538,7 +538,7 @@ export default function MeridianRailsApp() {
     if (!next) return;
     setInspect(null);
     if (next.state.turnPhase !== 'AWAITING_TUNNEL_PAYMENT') {
-      toast(`占领了 ${routeTitle(route)}，+${route.points} 分`, 'success');
+      toast(`역을 지었습니다 ${routeTitle(route)}，+${route.points} 점`, 'success');
     }
   };
 
@@ -549,7 +549,7 @@ export default function MeridianRailsApp() {
     if (next) {
       setSelectedStationCity(null);
       setStationMode(false);
-      toast(`在${cityName(cityId)}建好了车站`, 'success');
+      toast(`에${cityName(cityId)}역 짓는 중: 빛나는 도시를 누르거나 “역 짓기 취소”를 누르세요.`, 'success');
     }
   };
 
@@ -617,7 +617,7 @@ export default function MeridianRailsApp() {
       if (!route || !pub || !self) return;
       sound.unlock();
       if (stationMode) {
-        toast('正在建车站：请点击发光的城市，或点“取消建站”。', 'info');
+        toast('이미', 'info');
         return;
       }
       const owners = ownerByRoute(pub.claims);
@@ -625,19 +625,19 @@ export default function MeridianRailsApp() {
       if (ownerId) {
         const owner = pub.players.find((player) => player.id === ownerId);
         toast(
-          `${routeTitle(route)} 已经是${ownerId === self.playerId ? '你' : ` ${owner?.displayName ?? '其他玩家'} `}的路线了。`,
+          `${routeTitle(route)} 다른 플레이어${ownerId === self.playerId ? '완성' : ` ${owner?.displayName ?? '의 노선입니다.'} `}2~3인 대국에서는 복선 중 하나만 쓸 수 있고 다른 하나는 이미 점령되었습니다.`,
           'info',
         );
         return;
       }
       let reason: string | null = null;
       const blocked = validateRouteAvailability(route, self.playerId, pub.players.length, owners);
-      if (blocked === 'DOUBLE_ROUTE_CLOSED') reason = '2–3 人对局里，双线只能用其中一条，另一条已经被占了。';
-      else if (blocked === 'DOUBLE_ROUTE_SAME_PLAYER') reason = '双线的另一条已经是你的了，同一个人不能两条都占。';
-      else if (pub.status !== 'IN_PROGRESS') reason = '对局开始后才能占领路线。';
-      else if (!isMyTurn) reason = `现在是 ${active?.displayName ?? '对手'} 的回合，轮到你时才能占领。`;
-      else if (pub.turnPhase === 'DRAWING_SECOND_CARD') reason = '你这回合已经摸了 1 张牌，只能再摸 1 张，不能占领路线。';
-      else if (pub.turnPhase !== 'STANDBY') reason = '先完成当前的行动。';
+      if (blocked === 'DOUBLE_ROUTE_CLOSED') reason = '복선의 다른 하나는 이미 당신의 것이므로, 한 사람이 둘 다 점령할 수 없습니다.';
+      else if (blocked === 'DOUBLE_ROUTE_SAME_PLAYER') reason = '대국이 시작된 뒤에야 노선을 점령할 수 있습니다.';
+      else if (pub.status !== 'IN_PROGRESS') reason = '지금은';
+      else if (!isMyTurn) reason = `상대 ${active?.displayName ?? '의 차례이며, 당신 차례가 되어야 점령할 수 있습니다.'} 이번 턴에 이미 카드를 1장 뽑았으니 1장만 더 뽑을 수 있고 노선은 점령할 수 없습니다.`;
+      else if (pub.turnPhase === 'DRAWING_SECOND_CARD') reason = '먼저 현재 행동을 끝내세요.';
+      else if (pub.turnPhase !== 'STANDBY') reason = '이미';
       sound.play('select');
       setInspect({ route, reason });
     },
@@ -654,12 +654,12 @@ export default function MeridianRailsApp() {
       if (stationMode && isMyTurn) {
         if (stationOwner) {
           sound.play('error');
-          toast(`${cityName(cityId)}已经有 ${stationOwner.displayName} 的车站了，每座城市只能有一座。`, 'error');
+          toast(`${cityName(cityId)}의 역이 있어, 도시마다 역은 하나만 둘 수 있습니다. ${stationOwner.displayName} 역을 지을 손패가 부족합니다.`, 'error');
           return;
         }
         if (!routeSets.cities.has(cityId)) {
           sound.play('error');
-          toast('手牌不够建车站。', 'error');
+          toast('): 이어진', 'error');
           return;
         }
         sound.play('select');
@@ -668,7 +668,7 @@ export default function MeridianRailsApp() {
       }
       const adjacent = ROUTES.filter((route) => route.city1 === cityId || route.city2 === cityId).length;
       toast(
-        `${city?.nameZh ?? cityId}（${city?.name ?? cityId}）：连着 ${adjacent} 条路线${stationOwner ? `，有 ${stationOwner.displayName} 的车站` : ''}`,
+        `${city?.nameZh ?? cityId}（${city?.name ?? cityId}개 노선 ${adjacent} , 있음${stationOwner ? `의 역 ${stationOwner.displayName} 지금은 역을 지을 수 없습니다: 같은 색 카드가 충분해야 하고 아직 짓지 않은 역이 있어야 합니다.` : ''}`,
         'info',
       );
     },
@@ -683,7 +683,7 @@ export default function MeridianRailsApp() {
     }
     if (!isMyTurn || !valid.has('BUILD_STATION') || routeSets.cities.size === 0) {
       sound.play('error');
-      toast('现在建不了车站：需要足够的同色牌，而且还有没建的车站。', 'error');
+      toast('당신 차례가 되면 카드를 뽑으세요: 먼저 상대가 어느 노선을 놓는지 살펴보세요.', 'error');
       return;
     }
     sound.play('select');
@@ -708,7 +708,7 @@ export default function MeridianRailsApp() {
         setMobileTab('market');
         drawCard('DECK');
       } else {
-        toast('等轮到你再摸牌：先看看对手在修哪条线。', 'info');
+        toast('손패가 아직 모자라 노선을 점령할 수 없으니 계속 카드를 뽑으세요.', 'info');
       }
       return;
     }
@@ -722,7 +722,7 @@ export default function MeridianRailsApp() {
       affordable.sort((a, b) => (ROUTE_BY_ID.get(b)?.points ?? 0) - (ROUTE_BY_ID.get(a)?.points ?? 0))[0] ??
       pathIds.find((id) => !owners.has(id));
     if (pick) onRouteClick(pick);
-    else toast('手牌还不够占线，先继续摸牌。', 'info');
+    else toast('카드 뽑기', 'info');
   };
 
   if (!match || !pub || !self) {
@@ -759,10 +759,10 @@ export default function MeridianRailsApp() {
   const tickerPlayer = ticker?.playerId ? pub.players.find((player) => player.id === ticker.playerId) : null;
 
   const tabs: { key: MobileTab; label: string; badge?: number }[] = [
-    { key: 'market', label: '摸牌' },
-    { key: 'hand', label: '手牌' },
-    { key: 'tickets', label: '车票', badge: pendingTickets || undefined },
-    { key: 'log', label: '记录' },
+    { key: 'market', label: '손패' },
+    { key: 'hand', label: '승차권' },
+    { key: 'tickets', label: '기록', badge: pendingTickets || undefined },
+    { key: 'log', label: '빛나는 도시를 눌러 역 짓기' },
   ];
 
   return (
@@ -843,13 +843,13 @@ export default function MeridianRailsApp() {
 
             {stationMode && (
               <div className="absolute left-1/2 top-4 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-950/95 py-1 pl-4 pr-1 text-xs font-semibold text-emerald-50 shadow-xl animate-banner-in">
-                点击发光的城市建车站
+                량 ·
                 <button
                   type="button"
                   onClick={() => setStationMode(false)}
                   className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] hover:bg-white/20 cursor-pointer"
                 >
-                  <X className="size-3" /> 取消
+                  <X className="size-3" /> 취소
                 </button>
               </div>
             )}
@@ -859,17 +859,17 @@ export default function MeridianRailsApp() {
                 <div>
                   <p className="font-bold text-(--mer-paper-50)">{routeTitle(hoveredRoute)}</p>
                   <p className="mt-0.5 text-(--mer-paper-400)">
-                    {hoveredRoute.length} 节车厢 · {hoveredRoute.points} 分 · {routeTypeLabel(hoveredRoute)}
+                    {hoveredRoute.length} 당신의 노선 {hoveredRoute.points} 점 · {routeTypeLabel(hoveredRoute)}
                   </p>
                   {hoveredOwner && (
                     <p className="mt-1 flex items-center gap-1.5 text-(--mer-paper-200)">
                       <span className="size-2 rounded-full" style={{ background: PLAYER_COLOR_HEX[hoveredOwner.color] }} />
-                      {hoveredOwner.id === self.playerId ? '你的路线' : `${hoveredOwner.displayName} 的路线`}
+                      {hoveredOwner.id === self.playerId ? '의 노선' : `${hoveredOwner.displayName} 눌러서 점령`}
                     </p>
                   )}
                   {hoverShortfall && (
                     <p className={cn('mt-1', hoverShortfall.affordable ? 'text-emerald-300' : 'text-amber-200')}>
-                      {hoverShortfall.affordable ? '点击即可占领' : hoverShortfall.message}
+                      {hoverShortfall.affordable ? '이미 연결됨' : hoverShortfall.message}
                     </p>
                   )}
                 </div>
@@ -878,14 +878,14 @@ export default function MeridianRailsApp() {
                   <p className="font-bold text-sky-200">{ticketTitle(focusTicket)}</p>
                   <p className="mt-0.5 text-(--mer-paper-400)">
                     {focusPlan.connected
-                      ? '已经连通了'
+                      ? '파란색 강조는 객차를 가장 아끼는 노선이며, 아직 필요:'
                       : focusPlan.reachable
-                        ? `蓝色高亮是最省车厢的路线，还要 ${focusPlan.trainsNeeded} 节车厢`
-                        : '所有路线都被堵住了，可以考虑建车站'}
+                        ? `모든 노선이 막혔습니다. 역 짓기를 고려해 보세요 ${focusPlan.trainsNeeded} 량`
+                        : '지도를 끌어 이동하고 휠로 확대/축소하세요. 노선을 누르면 자세히 볼 수 있습니다'}
                   </p>
                 </div>
               ) : (
-                <p>拖动地图平移，滚轮缩放；点击路线查看详情</p>
+                <p>이 두 도시는 이미 연결했습니다</p>
               )}
             </div>
           </section>
@@ -995,9 +995,9 @@ export default function MeridianRailsApp() {
         acting={acting}
         noteFor={(ticket) => {
           const plan = planTicket(ticket, pub.claims, self.playerId, pub.players.length);
-          if (plan.connected) return '你已经连通了这两座城市';
-          if (!plan.reachable) return '路已被对手堵住，只能靠车站';
-          return `最少需要约 ${plan.trainsNeeded} 节车厢`;
+          if (plan.connected) return '길이 상대에게 막혀 역으로만 이을 수 있습니다';
+          if (!plan.reachable) return '최소 필요 약';
+          return `컴퓨터는 카드를 많이 뽑고 노선을 덜 빼앗으며 갈 만한 길을 자주 남겨, 처음 하기에 알맞습니다 ${plan.trainsNeeded} 량`;
         }}
         onClose={() => setTicketsOpen(false)}
         onConfirm={confirmTickets}

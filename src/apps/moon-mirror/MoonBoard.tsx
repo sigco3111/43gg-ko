@@ -28,7 +28,7 @@ function colorForMask(mask: number): string {
 }
 
 function directionLabel(dir: number): string {
-  return ['向上', '向右', '向下', '向左'][dir] ?? '';
+  return ['위', '오른쪽', '아래', '왼쪽'][dir] ?? '';
 }
 
 export function MoonBoard({
@@ -72,7 +72,7 @@ export function MoonBoard({
       data-testid="moon-board"
       onPointerLeave={onHoverEnd}
     >
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${level.name}光路棋盘`}>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${level.name}빛길 바둑판`}>
         <defs>
           <linearGradient id="mm-water" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#102f34" />
@@ -270,14 +270,14 @@ export function MoonBoard({
           const emitter = level.emitters.find((item) => item.r === r && item.c === c);
           const flower = level.flowers.find((item) => item.r === r && item.c === c);
           const label = piece?.kind === 'mirror'
-            ? `银镜，${piece.orientation === 0 ? '左斜' : '右斜'}${piece.movable ? '，可移动' : '，位置固定'}`
+            ? `은거울,${piece.orientation === 0 ? '왼쪽 대각' : '오른쪽 대각'}${piece.movable ? ', 이동 가능' : ', 위치 고정'}`
             : isTarget
-              ? `移动到第 ${r + 1} 行第 ${c + 1} 列`
+              ? `이동: ${r + 1} 행 ${c + 1} 열`
               : emitter
-                ? `光源，${directionLabel(emitter.dir)}`
+                ? `광원,${directionLabel(emitter.dir)}`
                 : flower
-                  ? `花铃，${litFlowerIds.has(flower.id) ? '已点亮' : '未点亮'}`
-                  : `第 ${r + 1} 行第 ${c + 1} 列`;
+                  ? `꽃방울,${litFlowerIds.has(flower.id) ? '점등됨' : '소등됨'}`
+                  : `제 ${r + 1} 행 ${c + 1} 열`;
           const pendingHere = pendingAction && pendingAction.kind === 'move' && pendingAction.to?.r === r && pendingAction.to.c === c;
           return (
             <button

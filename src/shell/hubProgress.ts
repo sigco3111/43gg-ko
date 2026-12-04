@@ -102,10 +102,10 @@ function summarizeXuanji(storage: StorageReader): string | null {
     typeof meta.highestSectorReached === 'number' ? Math.floor(meta.highestSectorReached) : 0;
 
   if (victories > 0) {
-    return `已破阵通关 ${victories} 次 · 最高 ${bestScore} 分`;
+    return `파진 클리어 ${victories} 회 · 최고 ${bestScore} 점`;
   }
   if (runsPlayed > 0 || highestSector > 0) {
-    return `最高抵达第 ${Math.max(1, highestSector)} 阵 · 累计 ${Math.max(1, runsPlayed)} 局`;
+    return `최고 도달 제 ${Math.max(1, highestSector)} 진 · 누적 ${Math.max(1, runsPlayed)} 판`;
   }
   return null;
 }
@@ -129,10 +129,10 @@ function summarizeInkBlade(storage: StorageReader): string | null {
       : 0;
 
   if (victories > 0) {
-    return `剑破终幕 ${victories} 次 · 最高 ${bestScore} 分`;
+    return `검이 부순 종막 ${victories} 회 · 최고 ${bestScore} 점`;
   }
   if (totalKills > 0 || bestScore > 0 || unlockedStage > 0) {
-    return `解锁至第 ${unlockedStage + 1} 幕 · 累计斩敌 ${totalKills}`;
+    return `해금 제 ${unlockedStage + 1} 막 · 누적 처치 ${totalKills}`;
   }
   return null;
 }
@@ -156,15 +156,15 @@ function summarizeAstralOrrery(storage: StorageReader): string | null {
     run && typeof run.syzygyCount === 'number' ? Math.floor(run.syzygyCount) : 0;
 
   if (completedFinale) {
-    return `已铸就天枢终章 · 重铸 ${ascensions} 次`;
+    return `천추 종장 달성 · 재주조 ${ascensions} 회`;
   }
   if (ascensions > 0) {
-    return `星盘重铸 ${ascensions} 次 · 朔望连珠 ${syzygyCount} 次`;
+    return `성반 재주조 ${ascensions} 회 · 합삭 연주 ${syzygyCount} 회`;
   }
   if (totalLum > 0 || syzygyCount > 0) {
     return syzygyCount > 0
-      ? `星轨运转中 · 朔望连珠 ${syzygyCount} 次`
-      : '星轨工坊存档进行中';
+      ? `별궤도 가동 중 · 합삭 연주 ${syzygyCount} 회`
+      : '별궤도 공방 저장 진행 중';
   }
   return null;
 }
@@ -188,7 +188,7 @@ function summarizeLuckyLandlord(storage: StorageReader): string | null {
     activeRun.cycle >= 1
   ) {
     const coins = typeof activeRun.coins === 'number' ? Math.floor(activeRun.coins) : 0;
-    return `第 ${Math.floor(activeRun.cycle)} 周期收租进行中 · 账面 ${coins} 金`;
+    return `제 ${Math.floor(activeRun.cycle)} 주기 월세 수금 진행 중 · 장부 ${coins} 금`;
   }
 
   if (!meta) return null;
@@ -199,10 +199,10 @@ function summarizeLuckyLandlord(storage: StorageReader): string | null {
     typeof meta.highestCycle === 'number' ? Math.floor(meta.highestCycle) : 1;
 
   if (totalVictories > 0) {
-    return `已缴清通关 ${totalVictories} 次 · 最高第 ${highestCycle} 周期`;
+    return `완납 클리어 ${totalVictories} 회 · 최고 제 ${highestCycle} 주기`;
   }
   if (totalRuns > 0 || highestCycle > 1) {
-    return `最高抵达第 ${highestCycle} 周期 · 累计 ${Math.max(1, totalRuns)} 局`;
+    return `최고 도달 제 ${highestCycle} 주기 · 누적 ${Math.max(1, totalRuns)} 판`;
   }
   return null;
 }
@@ -218,7 +218,7 @@ function summarizeChronoStage(storage: StorageReader): string | null {
   ).length;
 
   if (validCount > 0) {
-    return `已刷新 ${validCount} / 6 站赛段最佳成绩`;
+    return `갱신 ${validCount} / 6개 스테이지 최고 기록`;
   }
   return null;
 }
@@ -233,7 +233,7 @@ function summarizeMeridianRails(storage: StorageReader): string | null {
     activeRun.state.status !== 'ABANDONED'
   ) {
     const turn = typeof activeRun.state.turnNumber === 'number' ? Math.floor(activeRun.state.turnNumber) : 1;
-    return `第 ${Math.max(1, turn)} 回合铺轨中`;
+    return `제 ${Math.max(1, turn)} 라운드 철도 부설 중`;
   }
 
   const meta = safeParseJson<{
@@ -247,10 +247,10 @@ function summarizeMeridianRails(storage: StorageReader): string | null {
   const bestScore = typeof meta.bestScore === 'number' ? Math.floor(meta.bestScore) : 0;
 
   if (victories > 0) {
-    return `已胜出 ${victories} 局 · 最高 ${bestScore} 分`;
+    return `승리 ${victories} 판 · 최고 ${bestScore} 점`;
   }
   if (gamesPlayed > 0) {
-    return `已完赛 ${gamesPlayed} 局 · 最高 ${bestScore} 分`;
+    return `완주 ${gamesPlayed} 판 · 최고 ${bestScore} 점`;
   }
   return null;
 }
@@ -262,7 +262,7 @@ function summarizeFangcunRealms(storage: StorageReader): string | null {
   if (activeRun?.state && activeRun.state.finished === false) {
     const turn =
       typeof activeRun.state.turn?.number === 'number' ? Math.floor(activeRun.state.turn.number) : 1;
-    return `第 ${Math.max(1, turn)} 回合拼地块中`;
+    return `제 ${Math.max(1, turn)} 라운드 타일 맞추는 중`;
   }
 
   const meta = safeParseJson<{
@@ -276,10 +276,10 @@ function summarizeFangcunRealms(storage: StorageReader): string | null {
   const bestScore = typeof meta.bestScore === 'number' ? Math.floor(meta.bestScore) : 0;
 
   if (victories > 0) {
-    return `已胜出 ${victories} 局 · 最高 ${bestScore} 分`;
+    return `승리 ${victories} 판 · 최고 ${bestScore} 점`;
   }
   if (gamesPlayed > 0) {
-    return `已完赛 ${gamesPlayed} 局 · 最高 ${bestScore} 分`;
+    return `완주 ${gamesPlayed} 판 · 최고 ${bestScore} 점`;
   }
   return null;
 }
@@ -300,8 +300,8 @@ function summarizeInchOfShade(storage: StorageReader): string | null {
   if (solved === 0) return null;
   const capped = Math.min(solved, INCH_OF_SHADE_LEVEL_COUNT);
   return seals > 0
-    ? `已叼到 ${capped} / ${INCH_OF_SHADE_LEVEL_COUNT} 条鱼干 · 「妙」印 ${seals}`
-    : `已叼到 ${capped} / ${INCH_OF_SHADE_LEVEL_COUNT} 条鱼干`;
+    ? `물어온 생선 ${capped} / ${INCH_OF_SHADE_LEVEL_COUNT} 마리 · 「묘」 인장 ${seals}`
+    : `물어온 생선 ${capped} / ${INCH_OF_SHADE_LEVEL_COUNT} 마리`;
 }
 
 function summarizeMoonMirror(storage: StorageReader): string | null {
@@ -335,7 +335,7 @@ function summarizeMoonMirror(storage: StorageReader): string | null {
       Number.isFinite(record.stars) &&
       ['casual', 'standard', 'master'].some((tier) => record.completed?.[tier] === true),
   ).length;
-  return completed > 0 ? `已唤醒 ${completed} / 9 座夜庭` : null;
+  return completed > 0 ? `깨운 정원 ${completed} / 9개 밤 정원` : null;
 }
 
 function summarizeMistlight(storage: StorageReader): string | null {
@@ -347,7 +347,7 @@ function summarizeMistlight(storage: StorageReader): string | null {
     (record): record is { stars: number } => record && Number.isInteger(record.stars) && record.stars >= 1 && record.stars <= 3,
   );
   if (!records.length) return null;
-  return `已通航 ${records.length} 片海域 · 收集 ${records.reduce((sum, record) => sum + record.stars, 0)} 枚星`;
+  return `개통한 해역 ${records.length} 곳 · 수집 ${records.reduce((sum, record) => sum + record.stars, 0)} 개 별`;
 }
 
 function summarizeEmberForge(storage: StorageReader): string | null {
@@ -365,7 +365,7 @@ function summarizeEmberForge(storage: StorageReader): string | null {
     active.stageIndex >= 0
   ) {
     const score = typeof active.score === 'number' ? Math.floor(active.score) : 0;
-    return `第 ${Math.floor(active.stageIndex) + 1} 阵锻打中 · ${score} 分`;
+    return `제 ${Math.floor(active.stageIndex) + 1} 진 단련 중 · ${score} 점`;
   }
 
   const meta = safeParseJson<{
@@ -381,10 +381,10 @@ function summarizeEmberForge(storage: StorageReader): string | null {
   const highest = typeof meta.highestStageReached === 'number' ? Math.floor(meta.highestStageReached) : 1;
 
   if (victories > 0) {
-    return `已通关 ${victories} 次 · 最高 ${bestScore} 分`;
+    return `클리어 ${victories} 회 · 최고 ${bestScore} 점`;
   }
   if (runsPlayed > 0 || bestScore > 0 || highest > 1) {
-    return `最高第 ${Math.max(1, highest)} 阵 · 最高 ${bestScore} 分`;
+    return `최고 제 ${Math.max(1, highest)} 진 · 최고 ${bestScore} 점`;
   }
   return null;
 }
@@ -410,11 +410,11 @@ function summarizeSymphonyRaid(storage: StorageReader): string | null {
 
   if (victories > 0) {
     return bestEncore > 0
-      ? `已讨伐通关 ${victories} 次 · 终曲返场 +${bestEncore}`
-      : `已讨伐通关 ${victories} 次 · 最高 ${bestScore} 分`;
+      ? `토벌 클리어 ${victories} 회 · 종곡 앙코르 +${bestEncore}`
+      : `토벌 클리어 ${victories} 회 · 최고 ${bestScore} 점`;
   }
   if (runsPlayed > 0 || bestScore > 0 || unlocked > 0) {
-    return `解锁至第 ${unlocked + 1} 乐章 · 最高 ${bestScore} 分`;
+    return `해금 제 ${unlocked + 1} 악장 · 최고 ${bestScore} 점`;
   }
   return null;
 }
@@ -426,9 +426,9 @@ function summarizeCometFlail(storage: StorageReader): string | null {
   if (!meta) return null;
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
   const victories = num(meta.victories);
-  if (victories > 0) return `追回明月 ${victories} 次 · 最高 ${num(meta.bestScore)} 分`;
+  if (victories > 0) return `되찾은 밝은 달 ${victories} 회 · 최고 ${num(meta.bestScore)} 점`;
   const furthest = num(meta.furthest);
-  if (furthest > 0) return `最远抵达第 ${furthest} 阵 · 最高 ${num(meta.bestScore)} 分`;
+  if (furthest > 0) return `최대 도달 제 ${furthest} 진 · 최고 ${num(meta.bestScore)} 점`;
   return null;
 }
 
@@ -439,9 +439,9 @@ function summarizeJiJiFeng(storage: StorageReader): string | null {
   if (!meta) return null;
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
   const victories = num(meta.victories);
-  if (victories > 0) return `已唱完三折 ${victories} 次 · 最高 ${num(meta.bestScore)} 分`;
+  if (victories > 0) return `세 마당 완창 ${victories} 회 · 최고 ${num(meta.bestScore)} 점`;
   const furthest = num(meta.furthest);
-  if (furthest > 0) return `最远唱到第 ${furthest} 折 · 最高 ${num(meta.bestScore)} 分`;
+  if (furthest > 0) return `최대 도달 제 ${furthest} 마당 · 최고 ${num(meta.bestScore)} 점`;
   return null;
 }
 
@@ -451,7 +451,7 @@ function summarizeDingDongTower(storage: StorageReader): string | null {
   );
   if (run && typeof run.day === 'number' && run.day >= 1) {
     const tips = typeof run.tips === 'number' ? Math.floor(run.tips) : 0;
-    return `第 ${Math.floor(run.day)} 天营业中 · 小费 ${tips}`;
+    return `제 ${Math.floor(run.day)} 일차 영업 중 · 팁 ${tips}`;
   }
 
   const meta = safeParseJson<{
@@ -463,9 +463,9 @@ function summarizeDingDongTower(storage: StorageReader): string | null {
   if (!meta) return null;
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
   const victories = num(meta.victories);
-  if (victories > 0) return `已撑过整周 ${victories} 次 · 最高小费 ${num(meta.bestTips)}`;
+  if (victories > 0) return `한 주 버티기 ${victories} 회 · 최고 팁 ${num(meta.bestTips)}`;
   const bestDay = num(meta.bestDay);
-  if (bestDay > 0) return `最远营业到第 ${bestDay} 天 · 最高小费 ${num(meta.bestTips)}`;
+  if (bestDay > 0) return `최대 영업 제 ${bestDay} 일차 · 최고 팁 ${num(meta.bestTips)}`;
   return null;
 }
 

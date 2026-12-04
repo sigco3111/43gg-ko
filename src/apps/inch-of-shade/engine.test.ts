@@ -48,10 +48,10 @@ test('影长：早晚比高度长一格、巳未相等、正午短一格且朝�
 });
 
 test('parseLevel 拒绝缺猫、缺终点、宽度不齐与未知字符', () => {
-  assert.throws(() => parseLevel(tiny(['...', '..F'])), /缺少猫/);
-  assert.throws(() => parseLevel(tiny(['C..', '...'])), /缺少鱼干架/);
-  assert.throws(() => parseLevel(tiny(['C..', '.F'])), /宽度不一致/);
-  assert.throws(() => parseLevel(tiny(['C.?', '..F'])), /未知字符/);
+  assert.throws(() => parseLevel(tiny(['...', '..F'])), /고양이가 없습니다/);
+  assert.throws(() => parseLevel(tiny(['C..', '...'])), /말린 생선 선반이 없습니다/);
+  assert.throws(() => parseLevel(tiny(['C..', '.F'])), /너비가 일정하지 않습니다/);
+  assert.throws(() => parseLevel(tiny(['C.?', '..F'])), /알 수 없는 문자/);
   const level = parseLevel(tiny(['c=.', 'o.F']));
   assert.equal(level.tiles[0], 'eave');
   assert.deepEqual(level.movableKinds, ['pot']);
