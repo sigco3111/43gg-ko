@@ -1405,7 +1405,7 @@ export interface LobbyState {
 
 export type LobbyResult = { ok: true; lobby: LobbyState } | { ok: false; error: ApiErrorCode };
 
-export const BOT_NAME_PREFIX = '나';
+export const BOT_NAME_PREFIX = '컴퓨터';
 
 function hostOnlyInLobby(lobby: LobbyState, requesterUserId: string): ApiErrorCode | null {
   if (lobby.status !== 'LOBBY') return 'ILLEGAL_PHASE';

@@ -856,7 +856,7 @@ export function createBattleState(
   seedEmergenceCracks(state, initialCracks);
   appendLog(
     state,
-    `: 황수가 이미 탄도를 정했습니다. 신기를 움직이거나 「선기 나침반」을 돌려 위기를 풀어 보세요!${SECTORS[sectorIndex % SECTORS.length].name}의 「옥장 성방패」가 막아 냈습니다`,
+    `진입${SECTORS[sectorIndex % SECTORS.length].name}: 황수가 이미 탄도를 정했습니다. 신기를 움직이거나 「선기 나침반」을 돌려 위기를 풀어 보세요!`,
     'amber',
   );
   saveTurnStartSnapshot(state);
@@ -1023,7 +1023,7 @@ function dealDamageToUnit(
 
   if (target.shielded) {
     target.shielded = false;
-    appendLog(state, `${target.name}피해를!${sourceDesc}정면 중방패가 직격 피해 1을 줄였습니다!`, 'jade');
+    appendLog(state, `${target.name}의 「옥장 성방패」가 막아 냈습니다${sourceDesc}피해를!`, 'jade');
     return 0;
   }
 
@@ -1037,7 +1037,7 @@ function dealDamageToUnit(
     const oppositeFacing = ((target.facing + 2) % 4) as Direction4;
     if (attackFromDir === oppositeFacing) {
       dmg = Math.max(0, dmg - 1);
-      appendLog(state, `${target.name}격파 【`, 'info');
+      appendLog(state, `${target.name}정면 중방패가 직격 피해 1을 줄였습니다!`, 'info');
     }
   }
   if (target.armor > 0 && !isChainOrCollision) {
@@ -1068,7 +1068,7 @@ function dealDamageToUnit(
     }
     appendLog(
       state,
-      `경고: 구주 영맥탑 (${target.name}】（${sourceDesc}）！`,
+      `격파 【${target.name}】（${sourceDesc}）！`,
       isChainOrCollision ? 'amber' : 'jade',
     );
   }
@@ -1104,12 +1104,12 @@ function damageCitadelAt(
   state.objectives.zeroGridDamage = false;
   appendLog(
     state,
-    `) 이(가) 피해를 입었습니다${r + 1},${c + 1}, 영맥 전력 -${reason}구주 영맥이 완전히 고갈되어 방어선이 무너졌습니다!${actual}！`,
+    `경고: 구주 영맥탑 (${r + 1},${c + 1}) 이(가) 피해를 입었습니다${reason}, 영맥 전력 -${actual}！`,
     'danger',
   );
   if (state.gridPower <= 0) {
     state.phase = 'defeat';
-    appendLog(state, '심연 추락!', 'danger');
+    appendLog(state, '구주 영맥이 완전히 고갈되어 방어선이 무너졌습니다!', 'danger');
   }
 }
 
@@ -1130,7 +1130,7 @@ function applyTileHazardAfterDisplacement(
       from: { r: unit.r, c: unit.c },
       to: { r: unit.r, c: unit.c },
       colorHex: '#EF4444',
-      label: '】 이(가) 천 길 심연에 떨어져 그 자리에서 산산조각 났습니다!',
+      label: '심연 추락!',
     });
     if (unit.team === 'enemy') {
       state.totalKills += 1;
@@ -1138,9 +1138,9 @@ function applyTileHazardAfterDisplacement(
       state.objectives.chainKillsAchieved += 1;
       state.score += 200;
       triggerVampiricRelicIfUnlocked(state);
-      appendLog(state, `【${unit.name}】 이(가) 심연에 떨어져 중상을 입었습니다!`, 'amber');
+      appendLog(state, `【${unit.name}】 이(가) 천 길 심연에 떨어져 그 자리에서 산산조각 났습니다!`, 'amber');
     } else {
-      appendLog(state, `【${unit.name}】 이(가) 창란 수맥에 빠져 기관이 합선으로 꺼졌고 이번 턴 공격이 취소되었습니다!`, 'danger');
+      appendLog(state, `【${unit.name}】 이(가) 심연에 떨어져 중상을 입었습니다!`, 'danger');
     }
     return;
   }
@@ -1159,7 +1159,7 @@ function applyTileHazardAfterDisplacement(
         unit.intent = null;
         appendLog(
           state,
-          `【${unit.name}용암 지화 화상`,
+          `【${unit.name}】 이(가) 창란 수맥에 빠져 기관이 합선으로 꺼졌고 이번 턴 공격이 취소되었습니다!`,
           'jade',
         );
       }
@@ -1170,7 +1170,7 @@ function applyTileHazardAfterDisplacement(
 
   if (tile.terrain === 'magma' || tile.onFire) {
     unit.burning = true;
-    dealDamageToUnit(state, unit, 1, '경계 석벽 충돌', true, null);
+    dealDamageToUnit(state, unit, 1, '용암 지화 화상', true, null);
   }
 }
 
@@ -1190,7 +1190,7 @@ export function pushUnitInDirection(
 
   // Out of board edge acts as wall collision
   if (!isInBounds(nr, nc)) {
-    dealDamageToUnit(state, unit, collisionDmg, '와(과)', true, null);
+    dealDamageToUnit(state, unit, collisionDmg, '경계 석벽 충돌', true, null);
     displacements.push({
       unitUid: unit.uid,
       from: fromCoord,
@@ -1212,7 +1212,7 @@ export function pushUnitInDirection(
       state,
       unit,
       collisionDmg,
-      `격렬히 충돌${otherUnit.name}이(가)`,
+      `와(과)${otherUnit.name}격렬히 충돌`,
       true,
       null,
     );
@@ -1220,7 +1220,7 @@ export function pushUnitInDirection(
       state,
       otherUnit,
       collisionDmg,
-      `에게 부딪힘${unit.name}충돌`,
+      `이(가)${unit.name}충돌`,
       true,
       null,
     );
@@ -1723,7 +1723,7 @@ export function executeTacticalActionInPlace(
         from: uFrom,
         to: oFrom,
         colorHex: '#06B6D4',
-        label: '4칸 안 임의의 유닛과 위치 교환',
+        label: '건곤 이성',
       });
     } else if (weapon.pattern === 'aegis_pulse') {
       const targetTile = state.board[action.target.r][action.target.c];

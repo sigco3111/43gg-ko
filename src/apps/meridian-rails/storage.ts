@@ -10,7 +10,7 @@ const DEFAULT_META: MerMetaSave = {
   gamesPlayed: 0,
   victories: 0,
   bestScore: 0,
-  preferredName: '경위철도',
+  preferredName: '나그네',
   preferredDifficulty: 'MEDIUM',
   preferredBotCount: 2,
   tutorialCompleted: false,
@@ -91,7 +91,7 @@ export function loadMerMeta(storage: Storage | null = getStorage()): MerMetaSave
       gamesPlayed: typeof parsed.gamesPlayed === 'number' && parsed.gamesPlayed >= 0 ? Math.floor(parsed.gamesPlayed) : 0,
       victories: typeof parsed.victories === 'number' && parsed.victories >= 0 ? Math.floor(parsed.victories) : 0,
       bestScore: typeof parsed.bestScore === 'number' ? Math.floor(parsed.bestScore) : 0,
-      preferredName: typeof parsed.preferredName === 'string' && parsed.preferredName.trim() ? parsed.preferredName.trim().slice(0, 16) : '경위철도',
+      preferredName: typeof parsed.preferredName === 'string' && parsed.preferredName.trim() ? parsed.preferredName.trim().slice(0, 16) : '나그네',
       preferredDifficulty: diff,
       preferredBotCount: botCount,
       tutorialCompleted: parsed.tutorialCompleted === true,
@@ -135,7 +135,7 @@ export function updateMerPreferences(
   const prev = loadMerMeta(storage);
   const next: MerMetaSave = {
     ...prev,
-    ...(patch.preferredName !== undefined ? { preferredName: patch.preferredName.trim().slice(0, 16) || '경위철도' } : {}),
+    ...(patch.preferredName !== undefined ? { preferredName: patch.preferredName.trim().slice(0, 16) || '나그네' } : {}),
     ...(patch.preferredDifficulty !== undefined ? { preferredDifficulty: patch.preferredDifficulty } : {}),
     ...(patch.preferredBotCount !== undefined
       ? { preferredBotCount: Math.min(4, Math.max(1, Math.floor(patch.preferredBotCount))) }

@@ -55,10 +55,10 @@ export function routeShortfall(route: RouteDefinition, hand: CardCounts, trainsR
     const colorText =
       route.color === 'GRAY'
         ? best.color
-          ? `${CARD_COLOR_NAME[best.color]}와 같아서 추가로 내야 합니다:`
+          ? `${CARD_COLOR_NAME[best.color]}카드`
           : '아무 색 카드 한 종류'
-        : `${CARD_COLOR_NAME[route.color]}와 같아서 추가로 내야 합니다:`;
-    message = `아직 모자란 수: ${best.missing} 목적지 승차권 고르기${colorText}(와일드 카드는 어떤 색이든 대신할 수 있습니다).`;
+        : `${CARD_COLOR_NAME[route.color]}카드`;
+    message = `아직 모자란 수: ${best.missing} 장${colorText}(와일드 카드는 어떤 색이든 대신할 수 있습니다).`;
     if (route.requiredLocomotives > locomotives) {
       message += `여객선에는 최소 ${route.requiredLocomotives} 장의 와일드 카드가 필요합니다.`;
     }

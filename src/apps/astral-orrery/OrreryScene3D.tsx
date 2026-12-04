@@ -166,7 +166,7 @@ function createBranchBadgeTexture(
   ctx.stroke();
 
   ctx.fillStyle = isMeridian ? '#FEF08A' : '#F8FAFC';
-  ctx.font = '700 62px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+  ctx.font = '700 62px "Noto Sans SC", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(branch, 64, 67);

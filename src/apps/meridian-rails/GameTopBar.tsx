@@ -22,7 +22,7 @@ export function PlayerPill({
           : 'border-white/[0.06] bg-white/[0.02]',
         self && !active && 'border-(--mer-paper-300)/25',
       )}
-      title={`${player.displayName}${self ? '점, 남은' : ''}：${player.score} 량 객차, ${player.trainCarsRemaining} 장 손패,${player.trainCardCount} 장 승차권,${player.ticketCount} 개 역${player.stationsRemaining} 누군가의 객차가 2량 이하라서, 모두 한 번씩 더 행동할 수 있습니다`}
+      title={`${player.displayName}${self ? '(나)' : ''}：${player.score} 점, 남은 ${player.trainCarsRemaining} 량 객차,${player.trainCardCount} 장 손패,${player.ticketCount} 장 승차권,${player.stationsRemaining} 개 역`}
     >
       <span
         className="relative grid size-7 shrink-0 place-items-center rounded-full border-2 text-[11px] font-black text-white shadow"
@@ -33,7 +33,7 @@ export function PlayerPill({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1">
           <span className="max-w-20 sm:max-w-28 truncate text-[11px] font-bold text-(--mer-paper-100)">{player.displayName}</span>
-          {self && <span className="rounded bg-(--mer-brass-400)/20 px-1 text-[9px] font-bold text-(--mer-brass-200)">완성</span>}
+          {self && <span className="rounded bg-(--mer-brass-400)/20 px-1 text-[9px] font-bold text-(--mer-brass-200)">나</span>}
         </div>
         <div className="mt-0.5 flex items-center gap-2 text-[10px] tabular-nums text-(--mer-paper-400)">
           <span className="font-bold text-(--mer-paper-100)">
@@ -73,7 +73,7 @@ export function GameTopBar({
     <header className="relative z-30 shrink-0 border-b border-white/[0.07] bg-(--mer-ink-950)/90">
       <div className="flex h-[54px] items-center gap-2 sm:gap-3 px-2.5 sm:px-4">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto mer-no-scrollbar" aria-label="점령한 노선 점수">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto mer-no-scrollbar" aria-label="플레이어">
             {ordered.map((player) => (
               <div key={player.id} className="shrink-0">
                 <PlayerPill
@@ -89,9 +89,9 @@ export function GameTopBar({
         {pub.lastRoundTurnsRemaining !== null && pub.status === 'IN_PROGRESS' && (
           <span
             className="hidden shrink-0 rounded-full border border-red-400/40 bg-red-500/15 px-2.5 py-1 text-[11px] font-bold text-red-100 md:inline"
-            title="마지막 라운드"
+            title="누군가의 객차가 2량 이하라서, 모두 한 번씩 더 행동할 수 있습니다"
           >
-            튜토리얼 다시 보기
+            마지막 라운드
           </span>
         )}
 
@@ -100,8 +100,8 @@ export function GameTopBar({
             type="button"
             onClick={onHelp}
             className="grid size-8 sm:size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-(--mer-paper-200) transition hover:border-(--mer-brass-400)/40 hover:text-(--mer-brass-200) cursor-pointer"
-            aria-label="그림 설명서"
-            title="그림 설명서"
+            aria-label="튜토리얼 다시 보기"
+            title="튜토리얼 다시 보기"
           >
             <HelpCircle className="size-4" />
           </button>
@@ -109,8 +109,8 @@ export function GameTopBar({
             type="button"
             onClick={onRules}
             className="grid size-8 sm:size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-(--mer-paper-200) transition hover:border-(--mer-brass-400)/40 hover:text-(--mer-brass-200) cursor-pointer"
-            aria-label="다시 시작 또는 설정 조정"
-            title="다시 시작 또는 설정 조정"
+            aria-label="그림 설명서"
+            title="그림 설명서"
           >
             <BookOpen className="size-4" />
           </button>
@@ -119,8 +119,8 @@ export function GameTopBar({
             type="button"
             onClick={onNewSetup}
             className="grid size-8 sm:size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-(--mer-paper-200) transition hover:border-(--mer-brass-400)/40 hover:text-(--mer-brass-200) cursor-pointer"
-            aria-label="튜토리얼"
-            title="튜토리얼"
+            aria-label="다시 시작 또는 설정 조정"
+            title="다시 시작 또는 설정 조정"
           >
             <RotateCcw className="size-4" />
           </button>

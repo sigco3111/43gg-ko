@@ -266,13 +266,13 @@ export function StationDialog({
             </span>
             <div className="text-xs leading-5 text-(--mer-paper-300)">
               <p className="font-semibold text-emerald-100">{cityName(cityId)} 아직 역이 없습니다</p>
-              <p className="text-(--mer-paper-400)">정산 때 이 역은 상대의 노선 하나를 빌려 쓸 수 있어 승차권 연결을 도와줍니다. {cityName(cityId)} 손패가 부족합니다: 제</p>
+              <p className="text-(--mer-paper-400)">정산 때 이 역은  {cityName(cityId)} 에 연결된 상대 노선 하나를 빌려 승차권 연결을 도울 수 있습니다.</p>
             </div>
           </div>
           <p className="mb-2 text-xs font-semibold text-(--mer-paper-200)">어떤 카드로 낼지 선택</p>
           {options.length === 0 ? (
             <div className="rounded-xl border border-red-400/20 bg-red-400/[0.05] p-4 text-sm text-red-100/90">
-              번째 역은 {4 - me.stationsRemaining} 장의 같은 색 카드가 필요합니다. {cost} 장
+              손패가 부족합니다: 제 {4 - me.stationsRemaining} 번째 역은 {cost} 장의 같은 색 카드가 필요합니다.
             </div>
           ) : (
             <div className="space-y-2">
@@ -289,7 +289,7 @@ export function StationDialog({
                   )}
                 >
                   <PaymentCardRow payment={option} />
-                  <span className="text-[10px] text-(--mer-paper-400)">{countCards(option)} 목적지 승차권 고르기</span>
+                  <span className="text-[10px] text-(--mer-paper-400)">{countCards(option)} 장</span>
                 </button>
               ))}
             </div>
@@ -344,24 +344,24 @@ export function TicketDialog({
       open={open && offer.length > 0}
       onClose={onClose}
       closable={!initial}
-      title={initial ? '남길 승차권 고르기' : '승차권은 이번 판의 목표입니다: 자신의 철도로 승차권에 적힌 두 도시를 연결하세요.'}
+      title={initial ? '목적지 승차권 고르기' : '남길 승차권 고르기'}
       subtitle={
         initial
-          ? '새로 뽑은'
-          : `장의 승차권 중 최소 1장을 남기고 나머지는 승차권 더미 맨 아래에 돌려놓으세요. ${offer.length} 선택됨`
+          ? '승차권은 이번 판의 목표입니다: 자신의 철도로 승차권에 적힌 두 도시를 연결하세요.'
+          : `새로 뽑은 ${offer.length} 장의 승차권 중 최소 1장을 남기고 나머지는 승차권 더미 맨 아래에 돌려놓으세요.`
       }
       size="lg"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-[11px] text-(--mer-paper-400)">
-            (총 <b className="text-(--mer-brass-200)">{selected.length}</b> 목적지 승차권 고르기
-            {selected.length > 0 && <>점) {keptPoints} · 최소 더 골라야 함:</>}
-            {selected.length < need && <span className="text-(--mer-paper-500)"> 나중에 고르기 {need - selected.length} 목적지 승차권 고르기</span>}
+            선택됨 <b className="text-(--mer-brass-200)">{selected.length}</b> 장
+            {selected.length > 0 && <>(총 {keptPoints} 점)</>}
+            {selected.length < need && <span className="text-(--mer-paper-500)"> · 최소 더 골라야 함: {need - selected.length} 장</span>}
           </p>
           <div className="flex gap-2">
             {!initial && (
               <Button variant="ghost" onClick={onClose}>
-                이 승차권 남기기
+                나중에 고르기
               </Button>
             )}
             <Button
@@ -369,7 +369,7 @@ export function TicketDialog({
               loading={acting}
               onClick={() => onConfirm(selected)}
             >
-              <Ticket className="size-4" /> 게임 종료 때 두 도시가 연결되어 있으면 승차권의 점수를 얻습니다. {selected.length} 목적지 승차권 고르기
+              <Ticket className="size-4" /> 이 승차권 남기기 {selected.length} 장
             </Button>
           </div>
         </div>
@@ -378,11 +378,11 @@ export function TicketDialog({
       <div className="mb-4 grid gap-2 text-xs leading-5 text-(--mer-paper-300) sm:grid-cols-2">
         <div className="flex gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.05] p-3">
           <span className="font-bold text-emerald-300">+</span>
-          <span>연결되지 않으면 같은 점수를 잃습니다. 욕심내지 말고 길이 맞는 것을 고르세요.</span>
+          <span>게임 종료 때 두 도시가 연결되어 있으면 승차권의 점수를 얻습니다.</span>
         </div>
         <div className="flex gap-2 rounded-xl border border-red-400/20 bg-red-400/[0.05] p-3">
           <span className="font-bold text-red-300">−</span>
-          <span>파란색은 장거리 승차권입니다.</span>
+          <span>연결되지 않으면 같은 점수를 잃습니다. 욕심내지 말고 길이 맞는 것을 고르세요.</span>
         </div>
       </div>
 
@@ -390,7 +390,7 @@ export function TicketDialog({
         <div className="mb-4 flex gap-2.5 rounded-xl border border-sky-400/30 bg-sky-400/[0.07] p-3 text-xs leading-5 text-sky-50/90">
           <Info className="mt-0.5 size-4 shrink-0 text-sky-300" />
           <span>
-            <b className="text-sky-200">작은 팁: 도시가 가깝고 방향이 같은 승차권이 함께 완성하기 쉽습니다.</b>
+            <b className="text-sky-200">파란색은 장거리 승차권입니다.</b>
             {LONG_TICKET_HINT}
           </span>
         </div>
@@ -409,13 +409,13 @@ export function TicketDialog({
       </div>
 
       <p className="mt-3 text-[11px] text-(--mer-paper-500)">
-        시작 때 남기지 않은 승차권은 게임에서 바로 제외됩니다.
-        {initial ? '이미 가진 승차권:' : ''}
+        작은 팁: 도시가 가깝고 방향이 같은 승차권이 함께 완성하기 쉽습니다.
+        {initial ? '시작 때 남기지 않은 승차권은 게임에서 바로 제외됩니다.' : ''}
       </p>
 
       {current.length > 0 && (
         <div className="mt-5 border-t border-white/[0.07] pt-4">
-          <p className="mb-2 text-[11px] font-semibold text-(--mer-paper-400)">장 {current.length} 터널은 추가로 내야 합니다:</p>
+          <p className="mb-2 text-[11px] font-semibold text-(--mer-paper-400)">이미 가진 승차권: {current.length} 장</p>
           <div className="flex flex-wrap gap-2">
             {current.map((ticket) => (
               <span
@@ -467,26 +467,26 @@ export function TunnelDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title={challenge.surcharge > 0 ? `장 ${challenge.surcharge} 터널이 무사히 뚫렸습니다` : '터널 노선'}
-      subtitle={ROUTE_BY_ID.get(challenge.routeId) ? routeTitle(ROUTE_BY_ID.get(challenge.routeId)!) : '포기하고 낸 카드 되찾기'}
+      title={challenge.surcharge > 0 ? `터널은 추가로 내야 합니다: ${challenge.surcharge} 장` : '터널이 무사히 뚫렸습니다'}
+      subtitle={ROUTE_BY_ID.get(challenge.routeId) ? routeTitle(ROUTE_BY_ID.get(challenge.routeId)!) : '터널 노선'}
       footer={
         <div className="flex items-center justify-between gap-3">
           <Button variant="secondary" onClick={onCancel} disabled={acting}>
-            추가로 내기:
+            포기하고 낸 카드 되찾기
           </Button>
           <Button disabled={!extra || acting} loading={acting} onClick={() => extra && onConfirm(extra)}>
-            장, 노선 점령 {challenge.surcharge} 더미에서 뒤집은 카드:
+            추가로 내기: {challenge.surcharge} 장, 노선 점령
           </Button>
         </div>
       }
     >
       <div className="rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-4">
         <div className="flex items-center gap-2 text-sm font-semibold text-amber-100">
-          <Mountain className="size-4" /> 더미가 비어서 이번에는 추가로 내지 않아도 됩니다. {challenge.revealed.length} 터널이 무사히 뚫렸습니다
+          <Mountain className="size-4" /> 더미에서 뒤집은 카드: {challenge.revealed.length} 장
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           {challenge.revealed.length === 0 ? (
-            <p className="text-xs text-(--mer-paper-400)">+1이 표시된 카드는 당신이 낸</p>
+            <p className="text-xs text-(--mer-paper-400)">더미가 비어서 이번에는 추가로 내지 않아도 됩니다.</p>
           ) : (
             challenge.revealed.map((card, index) => (
               <div key={index} className="relative">
@@ -501,24 +501,24 @@ export function TunnelDialog({
           )}
         </div>
         <p className="mt-3 text-xs text-(--mer-paper-300)">
-          카드{challenge.setColor === 'LOCOMOTIVE' ? '와일드 카드' : <b className="text-(--mer-paper-50)">{route}와 같아서 추가로 내야 합니다:</b>}와일드 카드.{' '}
-          <span className="font-bold text-amber-200">{challenge.surcharge} 목적지 승차권 고르기</span>
-          {challenge.setColor === 'LOCOMOTIVE' ? '카드 (또는 와일드 카드).' : `${route}이미 낸 카드`}
+          +1이 표시된 카드는 당신이 낸{challenge.setColor === 'LOCOMOTIVE' ? '와일드 카드' : <b className="text-(--mer-paper-50)">{route}카드</b>}와 같아서 추가로 내야 합니다:{' '}
+          <span className="font-bold text-amber-200">{challenge.surcharge} 장</span>
+          {challenge.setColor === 'LOCOMOTIVE' ? '와일드 카드.' : `${route}카드 (또는 와일드 카드).`}
         </p>
       </div>
 
       <div className="mt-4 rounded-xl border border-white/[0.07] bg-black/15 p-3">
-        <p className="text-[11px] font-semibold text-(--mer-paper-400)">어떤 카드로 추가로 낼지 선택</p>
+        <p className="text-[11px] font-semibold text-(--mer-paper-400)">이미 낸 카드</p>
         <div className="mt-2">
           <PaymentCardRow payment={challenge.laidDown} />
         </div>
       </div>
 
       <div className="mt-4">
-        <p className="mb-2 text-xs font-semibold text-(--mer-paper-200)">손패가 부족해 추가로 낼 수 없으니 이 터널은 포기해야 합니다. 낸 카드는 손으로 돌아옵니다.</p>
+        <p className="mb-2 text-xs font-semibold text-(--mer-paper-200)">어떤 카드로 추가로 낼지 선택</p>
         {options.length === 0 ? (
           <div className="rounded-xl border border-red-400/20 bg-red-400/[0.05] p-3 text-xs text-red-100/90">
-            종착역 · 최종 정산
+            손패가 부족해 추가로 낼 수 없으니 이 터널은 포기해야 합니다. 낸 카드는 손으로 돌아옵니다.
           </div>
         ) : (
           <div className="space-y-2">
@@ -535,7 +535,7 @@ export function TunnelDialog({
                 )}
               >
                 <PaymentCardRow payment={option} />
-                <span className="text-[10px] text-(--mer-paper-400)">{countCards(option)} 목적지 승차권 고르기</span>
+                <span className="text-[10px] text-(--mer-paper-400)">{countCards(option)} 장</span>
               </button>
             ))}
           </div>
@@ -573,24 +573,24 @@ export function FinalScoreDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title="공동 승리"
+      title="종착역 · 최종 정산"
       subtitle={
         winners.length > 1
-          ? `${winners.map((player) => player.displayName).join('、')} 승리 달성`
-          : `${winners[0]?.displayName ?? '—'} 상대 설정 조정`
+          ? `${winners.map((player) => player.displayName).join('、')} 공동 승리`
+          : `${winners[0]?.displayName ?? '—'} 승리 달성`
       }
       size="xl"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button variant="ghost" onClick={onNewSetup}>
-            지도 보기
+            상대 설정 조정
           </Button>
           <div className="flex gap-2">
             <Button variant="secondary" onClick={onClose}>
-              한 판 더
+              지도 보기
             </Button>
             <Button onClick={onRematch}>
-              <TrainFront className="size-4" /> 당신과 상대가 공동 1위입니다!
+              <TrainFront className="size-4" /> 한 판 더
             </Button>
           </div>
         </div>
@@ -602,12 +602,12 @@ export function FinalScoreDialog({
         </span>
         <div>
           <p className="mer-display text-xl text-(--mer-paper-50)">
-            {iWon ? (winners.length > 1 ? '당신이 이겼습니다!' : '승리') : winners.length > 1 ? '승리 달성' : `${winners[0]?.displayName ?? ''} 획득 점수:`}
+            {iWon ? (winners.length > 1 ? '당신과 상대가 공동 1위입니다!' : '당신이 이겼습니다!') : winners.length > 1 ? '공동 승리' : `${winners[0]?.displayName ?? ''} 승리`}
           </p>
           <p className="text-xs text-(--mer-paper-400)">
             {mine
-              ? `점, 순위 ${mine.total} 위, 완성한 승차권: ${mine.rank} 장. ${mine.completedTicketCount} 대국 종료`
-              : '순위'}
+              ? `획득 점수: ${mine.total} 점, 순위 ${mine.rank} 위, 완성한 승차권: ${mine.completedTicketCount} 장.`
+              : '대국 종료'}
           </p>
         </div>
       </div>
@@ -616,14 +616,14 @@ export function FinalScoreDialog({
         <table className="w-full min-w-[600px] text-left text-xs">
           <thead className="bg-white/[0.04] text-[11px] text-(--mer-paper-400)">
             <tr>
+              <th className="px-3 py-2.5">순위</th>
               <th className="px-3 py-2.5">플레이어</th>
-              <th className="px-3 py-2.5">점령한 노선 점수</th>
-              <th className="px-3 py-2.5 text-right" title="노선">완성한 승차권 점수</th>
-              <th className="px-3 py-2.5 text-right" title="완성한 승차권">미완성 승차권 감점</th>
-              <th className="px-3 py-2.5 text-right" title="미완성">쓰지 않은 역마다 +4</th>
-              <th className="px-3 py-2.5 text-right" title="역">최장 간선 보너스 +10</th>
-              <th className="px-3 py-2.5 text-right" title="최장 간선">총점</th>
-              <th className="px-3 py-2.5 text-right">컴퓨터</th>
+              <th className="px-3 py-2.5 text-right" title="점령한 노선 점수">노선</th>
+              <th className="px-3 py-2.5 text-right" title="완성한 승차권 점수">완성한 승차권</th>
+              <th className="px-3 py-2.5 text-right" title="미완성 승차권 감점">미완성</th>
+              <th className="px-3 py-2.5 text-right" title="쓰지 않은 역마다 +4">역</th>
+              <th className="px-3 py-2.5 text-right" title="최장 간선 보너스 +10">최장 간선</th>
+              <th className="px-3 py-2.5 text-right">총점</th>
             </tr>
           </thead>
           <tbody>
@@ -648,16 +648,16 @@ export function FinalScoreDialog({
                         style={{ background: PLAYER_COLOR_HEX[player.color] }}
                       />
                       <span className="font-semibold text-(--mer-paper-100)">{player.displayName}</span>
-                      {player.isBot && <Badge tone="neutral">나</Badge>}
-                      {player.id === selfPlayerId && <Badge tone="brass">완성</Badge>}
+                      {player.isBot && <Badge tone="neutral">컴퓨터</Badge>}
+                      {player.id === selfPlayerId && <Badge tone="brass">나</Badge>}
                       {score?.hasLongestRoute && (
-                        <span title="최장 간선">
+                        <span title="최장 간선 보너스 +10">
                           <Sparkles className="size-3.5 text-(--mer-brass-300)" />
                         </span>
                       )}
                     </div>
                     <p className="mt-0.5 text-[10px] text-(--mer-paper-500)">
-                      장의 승차권 · 최장 노선 {score?.completedTicketCount ?? 0} 칸 {score?.longestPathLength ?? 0} 의 승차권
+                      완성 {score?.completedTicketCount ?? 0} 장의 승차권 · 최장 노선 {score?.longestPathLength ?? 0} 칸
                     </p>
                   </td>
                   <td className="px-3 py-3 text-right tabular-nums text-(--mer-paper-200)">{score?.routePoints ?? '—'}</td>
@@ -685,7 +685,7 @@ export function FinalScoreDialog({
             <div key={player.id} className="rounded-xl border border-white/[0.07] bg-black/10 p-3">
               <p className="flex items-center gap-2 text-xs font-semibold text-(--mer-paper-200)">
                 <span className="size-2 rounded-full" style={{ background: PLAYER_COLOR_HEX[player.color] }} />
-                {player.displayName} 가진 승차권 없음
+                {player.displayName} 의 승차권
               </p>
               <div className="mt-2 space-y-1">
                 {score.ticketOutcomes.map((outcome) => (
@@ -700,15 +700,15 @@ export function FinalScoreDialog({
                   </div>
                 ))}
                 {score.ticketOutcomes.length === 0 && (
-                  <p className="text-[10px] text-(--mer-paper-500)">역 빌리기:</p>
+                  <p className="text-[10px] text-(--mer-paper-500)">가진 승차권 없음</p>
                 )}
               </div>
               {Object.keys(score.borrowedRouteByCity).length > 0 && (
                 <p className="mt-2 text-[10px] text-amber-200/80">
-                  역에서 빌림{Object.entries(score.borrowedRouteByCity)
+                  역 빌리기:{Object.entries(score.borrowedRouteByCity)
                     .map(([city, routeId]) => {
                       const borrowed = ROUTE_BY_ID.get(String(routeId));
-                      return `${cityName(city)}노선 하나 ${borrowed ? routeTitle(borrowed) : '(나)'}`;
+                      return `${cityName(city)}역에서 빌림 ${borrowed ? routeTitle(borrowed) : '노선 하나'}`;
                     })
                     .join('、')}
                 </p>

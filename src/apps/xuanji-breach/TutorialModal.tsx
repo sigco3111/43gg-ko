@@ -183,7 +183,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                 중망치 밀치기, 곡사 진동탄, 건곤 위치 교환을 잘 써 보세요. 황수를 산이나 다른 유닛에 밀어 부딪히면<strong> +1 양방향 충돌 피해</strong>가 나며, 밀어 넣으면<strong>창란 수맥</strong>비행 불가 황수는 즉시<strong>합선 시동 꺼짐</strong>으로 공격이 취소되고, 밀어 넣으면<strong>천 길 심연</strong>에서 즉사합니다!
               </p>
               <p className="text-xs text-[#A7F3D0] leading-relaxed">
-                <strong>다중 기기 조작</strong>: PC는 마우스를 올리면 전체 인과 미리보기가 나오며 클릭하면 실행; 모바일/태블릿 터치는 칸을 처음 가볍게 누르면 미리보기가 고정되고, 같은 칸을 다시 누르거나 [확정 실행]을 눌러야 수를 둡니다<strong>, 오터치 없음! 확신이 없을 때는 언제든 오른쪽 위</strong>[나침 추론]<strong>을 눌러 묘수 힌트를 받으세요.</strong>4단계 실전 튜토리얼 시작
+                <strong>다중 기기 조작</strong>: PC는 마우스를 올리면 전체 인과 미리보기가 나오며 클릭하면 실행; <strong>모바일/태블릿 터치는 칸을 처음 가볍게 누르면 미리보기가 고정되고, 같은 칸을 다시 누르거나 [확정 실행]을 눌러야 수를 둡니다</strong>, 오터치 없음! 확신이 없을 때는 언제든 오른쪽 위<strong>[나침 추론]</strong>을 눌러 묘수 힌트를 받으세요.
               </p>
             </div>
           </section>
@@ -197,7 +197,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#112A26] hover:bg-[#163832] border border-[#10B981] text-xs font-bold text-[#A7F3D0] cursor-pointer"
           >
             <Compass className="w-3.5 h-3.5" />
-            <span>요령을 알았으니 모래판으로</span>
+            <span>4단계 실전 튜토리얼 시작</span>
           </button>
 
           <button
@@ -207,7 +207,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
             className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-[#D97706] hover:bg-[#B45309] text-xs font-bold text-white cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
-            <span>실전 튜토리얼 1/4 · 선기 이성</span>
+            <span>요령을 알았으니 모래판으로</span>
           </button>
         </div>
       </div>

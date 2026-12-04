@@ -73,10 +73,10 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                 1단계: 3차원 자이로 공면 연주 · 3상태 톱니비 미세 조정
               </div>
               <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                다섯 별궤도가 3D 공간에서 각자 경사 세차 운동을 하며, 별이 정북 12시 방향의<span className="font-semibold text-[#FDE047]">「황금 자오 레이저 문」</span>에 다가갈 때마다 자동으로 공면이 보정되어<strong>별빛</strong>과<strong>별빛 통량</strong>이(가) 생산됩니다. 여러 별이 동시에 문을 지나가면 팩토리얼급<strong>【합삭 연주】</strong>！
+                다섯 별궤도가 3D 공간에서 각자 경사 세차 운동을 하며, 별이 정북 12시 방향의<span className="font-semibold text-[#FDE047]">「황금 자오 레이저 문」</span>에 다가갈 때마다 자동으로 공면이 보정되어<strong>별빛</strong>과<strong>별빛 통량</strong>이(가) 생산됩니다. 여러 별이 동시에 문을 지나가면 팩토리얼급<strong>【합삭 연주】</strong>가 터집니다!
               </p>
               <div className="text-xs text-[#38BDF8]">
-                가 터집니다<strong>고급 메커니즘: 별궤도마다 따로</strong>「중추 (고산출 통량) / 위상 고정 (자기 흡착 연주) / 성궁 순회 (속도 성궁 순회)」
+                고급 메커니즘: 별궤도마다 따로<strong>「중추 (고산출 통량) / 위상 고정 (자기 흡착 연주) / 성궁 순회 (속도 성궁 순회)」</strong>세 가지 기계 톱니비로 전환할 수 있습니다!
               </div>
             </div>
           </section>
@@ -91,16 +91,16 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                 <line x1="24" y1="64" x2="50" y2="36" stroke="#6EE7B7" strokeWidth="2" />
                 <line x1="76" y1="64" x2="50" y2="36" stroke="#67E8F9" strokeWidth="2" />
                 <text x="50" y="92" textAnchor="middle" fill="#67E8F9" fontSize="9.5" fontWeight="700">
-                  세 가지 기계 톱니비로 전환할 수 있습니다!
+                  에테르 3상태 별 화로
                 </text>
               </svg>
             </div>
             <div className="space-y-1.5">
               <div className="text-sm font-bold text-[#F8FAFC]">
-                에테르 3상태 별 화로
+                2단계: 받침 에테르 별 화로 · 초신성 붕괴 펄스 [E]
               </div>
               <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                2단계: 받침 에테르 별 화로 · 초신성 붕괴 펄스 [E]<strong>별빛 통량</strong>천구 받침에는 연금 반응가마 세 개가 떠 있습니다: 주입하면 승급합니다<strong>【요화 융합】</strong>(지수 별빛 배율 구역),<strong>【시간 틈 곡률】</strong>(전체 가속 + 태엽 충전) 그리고<strong>【공진 결정화】</strong>(연주 증폭 + 에테르 자가 합성).
+                천구 받침에는 연금 반응가마 세 개가 떠 있습니다: <strong>별빛 통량</strong>을(를) 주입하면 다음으로 승급합니다: <strong>【요화 융합】</strong>(지수 별빛 배율 구역),<strong>【시간 틈 곡률】</strong>(전체 가속 + 태엽 충전) 그리고<strong>【공진 결정화】</strong>(연주 증폭 + 에테르 자가 합성).
               </p>
               <p className="text-xs text-[#CBD5E1] leading-relaxed">
                 언제든 누르면 <kbd className="px-1.5 py-0.5 rounded bg-[#1B2A47] border border-[#C89B54] font-mono-num text-[11px] text-[#FDE68A]">E</kbd>(또는 하단 바의 【초신성 펄스】 클릭) 능동 기술이 발동해 순식간에 모든 별을 자오문 앞으로 모아 대만관 연주를 터뜨리고 8초 ×2.0 별빛 과부하를 줍니다!

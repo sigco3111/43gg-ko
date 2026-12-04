@@ -99,14 +99,14 @@ export function summarizeEvent(event: PublicEvent, state: AuthoritativeGameState
       return `${name} 더미에서 카드 한 장을 뽑았습니다`;
     }
     case 'CLAIM_ROUTE': {
-      const title = route ? routeTitle(route) : '(나)';
+      const title = route ? routeTitle(route) : '노선 하나';
       const surcharge = typeof event.detail.surcharge === 'number' ? event.detail.surcharge : null;
       if (surcharge !== null && surcharge > 0) {
         return `${name} 터널 뚫기 ${title}, 뒤집은 ${surcharge} 장 추가로 낼 카드`;
       }
       if (surcharge === 0) return `${name} 터널을 무사히 뚫고 점령했습니다 ${title}`;
       return route
-        ? `${name} 역을 지었습니다 ${title}（${ROUTE_COLOR_NAME[route.color]} · ${route.length} 량)`
+        ? `${name} 점령함 ${title}（${ROUTE_COLOR_NAME[route.color]} · ${route.length} 량)`
         : `${name} 노선 하나를 점령했습니다`;
     }
     case 'CONFIRM_TUNNEL':
@@ -166,7 +166,7 @@ export function createLocalMatch(
   }
 
   const humanPlayerId = 'human-1';
-  const humanName = config.playerName.trim() || '경위철도';
+  const humanName = config.playerName.trim() || '나그네';
   const seated: SeatedPlayer[] = [
     {
       id: humanPlayerId,
@@ -182,7 +182,7 @@ export function createLocalMatch(
       isBot: true,
       botLevel: level,
       color: PLAYER_COLORS[index + 1],
-      displayName: `나 ${index + 1} (${BOT_LEVEL_LABELS[level]})`,
+      displayName: `컴퓨터 ${index + 1} (${BOT_LEVEL_LABELS[level]})`,
     })),
   ];
 
@@ -282,8 +282,8 @@ export function applyHumanAction(
       { actionType: 'GAME_OVER', playerId: null, detail: null },
       'SYSTEM',
       winners.length > 1
-        ? `게임 종료,${winners.map((w) => w.displayName).join('、')} 승리 달성`
-        : `게임 종료,${winners[0]?.displayName ?? '—'} 획득 점수:`,
+        ? `게임 종료,${winners.map((w) => w.displayName).join('、')} 공동 승리`
+        : `게임 종료,${winners[0]?.displayName ?? '—'} 승리`,
       nowIso,
     );
   }
@@ -383,8 +383,8 @@ export function stepLocalBot(
       { actionType: 'GAME_OVER', playerId: null, detail: null },
       'SYSTEM',
       winners.length > 1
-        ? `게임 종료,${winners.map((w) => w.displayName).join('、')} 승리 달성`
-        : `게임 종료,${winners[0]?.displayName ?? '—'} 획득 점수:`,
+        ? `게임 종료,${winners.map((w) => w.displayName).join('、')} 공동 승리`
+        : `게임 종료,${winners[0]?.displayName ?? '—'} 승리`,
       nowIso,
     );
   }
