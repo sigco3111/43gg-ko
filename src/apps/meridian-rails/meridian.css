@@ -89,7 +89,7 @@
 }
 
 .mer-app .mer-display {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', 'Noto Serif SC', Georgia, serif, sans-serif;
   letter-spacing: -0.015em;
 }
 

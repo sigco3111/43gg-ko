@@ -27,7 +27,7 @@
                     stroke: #FBF7EE; stroke-width: 3.6px; stroke-linejoin: round; text-anchor: middle; pointer-events: none; }
       .city-node.has-station .city-station-slot { display: inline !important; }
       .panel-card { fill: #F6F1E6; stroke: #3A4A55; stroke-width: 1.2; }
-      .panel-title { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 34px; font-weight: 700; fill: #1E2328; text-anchor: middle; letter-spacing: 6px; }
+      .panel-title { font-family: 'Noto Serif SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', serif, sans-serif; font-size: 34px; font-weight: 700; fill: #1E2328; text-anchor: middle; letter-spacing: 6px; }
       .panel-sub { font-size: 13px; fill: #5C6670; text-anchor: middle; letter-spacing: 2px; }
       .panel-heading { font-size: 15px; font-weight: 700; fill: #1E2328; }
       .panel-score { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; fill: #B4472E; text-anchor: end; }

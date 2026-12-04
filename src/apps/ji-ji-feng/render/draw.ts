@@ -8,7 +8,7 @@ export const CRIMSON = '#8f1622';
 export const JADE = '#3fb8a8';
 export const IVORY = '#f4e6c8';
 export const NIGHT = '#120a0a';
-export const SERIF = "'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif";
+export const SERIF = "'Noto Serif CJK SC', 'Source Han Serif SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', 'STSong', 'SimSun', serif";
 
 export type Pt = [number, number];
 

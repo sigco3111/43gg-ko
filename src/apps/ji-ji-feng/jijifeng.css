@@ -11,7 +11,7 @@
   --jjf-night: #120a0a;
   --jjf-panel: rgba(22, 10, 8, 0.86);
   --jjf-line: rgba(226, 171, 61, 0.38);
-  --jjf-serif: 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --jjf-serif: 'Noto Serif CJK SC', 'Source Han Serif SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', 'STSong', 'SimSun', serif;
   position: relative;
   width: 100%;
   height: 100%;

@@ -196,7 +196,7 @@
 .ml-title-copy h1 {
   position: relative;
   font-family:
-    'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', 'SimSun', serif;
+    'Noto Serif SC', 'Noto Serif CJK SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', 'STSong', 'SimSun', serif;
   font-size: clamp(68px, 6.3vw, 92px);
   line-height: 1.17;
   font-weight: 400;
@@ -308,7 +308,7 @@
 }
 .ml-game-heading h1 {
   font-family:
-    'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
+    'Noto Serif SC', 'Noto Serif CJK SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', 'STSong', serif;
   font-weight: 400;
   font-size: 30px;
   line-height: 1.5;
@@ -678,7 +678,7 @@
   background: #edca880a;
 }
 .ml-victory h2 {
-  font-family: 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', serif;
+  font-family: 'Noto Serif SC', 'Noto Serif CJK SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', serif;
   font-size: 25px;
   font-weight: 400;
   margin: 12px 0 16px;
@@ -743,7 +743,7 @@
   gap: 16px;
 }
 .ml-modal h2 {
-  font-family: 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', serif;
+  font-family: 'Noto Serif SC', 'Noto Serif CJK SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', serif;
   font-size: 25px;
   font-weight: 400;
   margin: 0;

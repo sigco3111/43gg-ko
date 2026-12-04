@@ -863,7 +863,7 @@ export default function InchOfShadeApp() {
   const sealCount = Object.values(meta.records).filter((r) => r.seal).length;
 
   const rootStyle = `
-    .ios-root { --ios-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; }
+    .ios-root { --ios-serif: 'Noto Serif SC', 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'Noto Sans KR', 'Malgun Gothic', 'Songti SC', 'STSong', 'SimSun', serif; }
     .ios-serif { font-family: var(--ios-serif); }
     .ios-btn, .ios-btn-ghost, .ios-btn-primary, .ios-tile { transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease; }
     .ios-btn { background: #FFFBF3; border: 1px solid #E2D4BB; color: #3D3226; }
